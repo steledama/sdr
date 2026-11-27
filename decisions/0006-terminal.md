@@ -48,6 +48,51 @@ For multiplexers, the line went like this:
   - **Ordinary multiplexer too.** It works as a plain tmux replacement when
     no agent is running.
 
+### herdr's theme: the selection must be seen, the text must lead
+
+*Kind:* declared (see [0008](0008-keyboard-shortcuts.md) for the kinds).
+
+The highlighted row in herdr's sidebar is the "you are here" signal. With
+the popular Catppuccin theme it was practically invisible: the active row
+had a contrast of **1.07:1** against the sidebar (**measured**). In Norman's
+terms the system was not showing its state (see
+[0000](0000-human-centered-design.md)). I had worked with it for months
+without noticing why the sidebar felt tiring.
+
+Following the repository's rule (defaults first, customize only when
+necessary) I measured all eleven built-in themes on foot's #242424
+background (**measured**, from the colors herdr actually draws):
+
+- Ten themes give the active row 1.0–1.8:1: catppuccin 1.06, tokyo-night
+  1.04, rose-pine 1.02, gruvbox 1.20, vesper 1.23, kanagawa 1.31, one-dark
+  1.28, dracula 1.43, solarized 1.61, nord 1.80. Soft palettes look
+  beautiful at the visceral level and fail at the behavioral one, where the
+  hours are spent.
+- Only `terminal`, which draws with the terminal's own palette, makes the
+  row visible (2.5:1, white text 6.2:1). But the row is gray, and the number
+  of the active tab is dark gray on bright cyan at 2.3:1.
+
+So the choice is `terminal` with the smallest set of overrides, and every
+override has a reason:
+
+- **The selection in COSMIC's tint, muted.** COSMIC's accent #63d0df is
+  mixed 40% with the background and desaturated to 70%, giving #456367. A
+  first attempt with a saturated blue (#1e7fa0, 3.4:1) was visible but
+  shouted: the eye went to the bar, not to the words. The muted tone is
+  softer against the background (2.4:1, still clearly visible) and leaves
+  white text at 6.5:1, so the attention goes to the text. The bold text and
+  the state icon also mark the selection, so the background does not have
+  to do all the work.
+- **The active tab in the same tint, lighter** (#65a2ab): same hue, same
+  meaning. I tried the dark tone on the tab too, but herdr draws the tab
+  number with the same color as the separators, and no gray reads well on
+  both. The lighter tint keeps the number readable at a glance (2.2:1
+  measured, readable in practice).
+- **A background for inactive tabs** (#3a3a3a), so they still read as tabs.
+
+The result is one signal for "selected" across the whole interface: COSMIC's
+blue, muted, everywhere.
+
 ## Alternatives
 
 - **WezTerm, Alacritty, Ghostty:** good emulators, but each is heavier or
