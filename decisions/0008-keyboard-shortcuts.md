@@ -26,6 +26,27 @@ else stays standard, so any default documentation still applies.
 
 The single page to print is the [shortcuts legend](../sheets/shortcuts-legend.md).
 
+### Three kinds of shortcut
+
+Every shortcut here is one of three kinds, from best to worst:
+
+1. **Default.** The program ships it. There is nothing to do, it works on
+   any machine, and every documentation page already describes it. Defaults
+   are the best kind, and they drive the other choices: a custom shortcut
+   copies a default's gesture where it can, and never takes a combination a
+   default already uses.
+2. **Declared.** Not a default, but written in the NixOS configuration (see
+   [0004](0004-nixos.md)). It is portable, reproducible and versioned: a new
+   machine gets it with the rest of the system. This is one of the great
+   advantages of a declarative environment.
+3. **Manual.** It cannot be declared, because the program keeps it in its
+   own settings (COSMIC's panels, Firefox's `about:keyboard`). It has to be
+   set by hand on each machine or profile. Thanks to this repository it is
+   at least documented and versioned, so setting it is a checklist, not a
+   memory exercise.
+
+Each choice below says its kind, and the legend marks it.
+
 ### One modifier per layer
 
 **Super** acts on windows (COSMIC), **Ctrl+Alt** on panes (herdr panes and
@@ -44,6 +65,8 @@ with Shift. It is one rule to remember instead of a list.
 
 ### Tabs: Ctrl+Tab and Ctrl+Shift+Tab
 
+*Kind:* default in Firefox, declared in herdr.
+
 The combination is native in Firefox and added in herdr on top of its
 defaults. In Firefox the two halves of a split view are tabs side by side,
 so Ctrl+Tab also moves between them.
@@ -52,6 +75,8 @@ so Ctrl+Tab also moves between them.
 terminal is foot ([0006](0006-terminal.md)).
 
 ### Vertical split: Ctrl+Alt+Enter, close with Ctrl+Alt+Shift+Enter
+
+*Kind:* declared in herdr, manual in Firefox.
 
 In Firefox this means "Add to split view" and "Separate split view". In
 herdr it means split the pane vertically and close it. The meaning of
@@ -67,6 +92,8 @@ and ends the program running in it.
 
 ### Between panes: Ctrl+Alt+Left and Ctrl+Alt+Right
 
+*Kind:* declared.
+
 These move between herdr panes side by side, completing the Ctrl+Alt family
 of panes. herdr's prefix keys (h/j/k/l, Tab) still work.
 
@@ -76,6 +103,8 @@ of panes. herdr's prefix keys (h/j/k/l, Tab) still work.
   editor and AI agents.
 
 ### Up and down: workspaces
+
+*Kind:* default in COSMIC, declared in herdr.
 
 The vertical arrows move through workspaces. In COSMIC, Super+Up and
 Super+Down move the focus between windows and, at the edge, continue to the
@@ -90,12 +119,16 @@ right arrows already used for windows and panes.
 
 ### Leaving: Super+Q closes, Ctrl+Q detaches
 
+*Kind:* default in COSMIC, declared in herdr.
+
 In COSMIC, Super+Q closes the window. In herdr, Ctrl+Q detaches the client:
 the session stays alive and comes back with `herdr`, so an accidental
 press costs nothing. Ctrl+Q is free in the shell, the editor and AI agents,
 and the terminal flow control that would use it is turned off.
 
 ### New and close tab stay herdr's defaults
+
+*Kind:* default.
 
 New tab is prefix then `c`, and close tab is prefix then `Shift+X`. They do
 not mirror the browser's Ctrl+T and Ctrl+W.
@@ -106,6 +139,8 @@ Ctrl+W would take word deletion away from the shell and AI agents, and the
 window mode away from the editor.
 
 ### The prefix is F12
+
+*Kind:* declared.
 
 It is a single key, free in the shell, the editor, AI agents, COSMIC and
 foot.
@@ -118,6 +153,8 @@ foot.
 
 ### Two desktop additions
 
+*Kind:* manual, in COSMIC's settings. The screen-off tool they call is declared.
+
 Super+Enter opens the terminal, next to the default Super+T. Super+Shift+O
 turns the screen off. It fires after one second, because the compositor
 wakes the screens on the first input, key release included, and the screen
@@ -125,10 +162,15 @@ turns back on from the keyboard or the mouse.
 
 ## Consequences
 
-- The keys live in three places. herdr's are declared in the NixOS
-  configuration. COSMIC's are desktop settings outside the declaration
-  ([0005](0005-cosmic.md)). Firefox's are per profile in `about:keyboard`,
-  set once per profile, at home and at work.
+- The custom keys live in three places. herdr's are declared in the NixOS
+  configuration. COSMIC's are manual desktop settings outside the
+  declaration ([0005](0005-cosmic.md)). Firefox's are manual, per profile in
+  `about:keyboard`, set once per profile, at home and at work.
+- A configuration that follows this record should declare every declared
+  key exactly as written here, and list its manual keys as a checklist.
+  Divergences are what this repository exists to catch: a different prefix
+  on one machine is the kind of inconsistency that breaks muscle memory at
+  work.
 - `about:keyboard` is experimental. If it changes, the browser half of the
   scheme changes with it.
 - Changing a shortcut means changing this record and the legend together.
