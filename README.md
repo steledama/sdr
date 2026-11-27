@@ -1,7 +1,27 @@
 # Setup Decision Records
 
-The operating system, distribution, desktop, hardware, apps and shortcuts
-I use, each with the reasons why it is, for now, the best choice.
+Every nerd is chasing the holy grail: the perfect setup. The best of the
+best in every corner of the hardware and software mix, productivity through
+the roof, and a desk so beautiful that the audience applauds in admiration.
+
+The truth is that the perfect setup does not exist. The beauty is in the
+search.
+
+This repository is my search, written down. It records the operating
+system, distribution, desktop, hardware, apps and shortcuts I use, each
+with the reasons why it is, for now, the best choice.
+
+## The person in the chair
+
+A workstation is where I spend most of my waking hours. So the first
+criterion is not power or looks but **human-centered design**, in Donald
+Norman's sense. That means natural mapping between gestures and effects,
+feedback that keeps you oriented, one consistent model across layers,
+constraints that make mistakes cheap, and knowledge that is in the world and
+not only in your head. Record [0000](decisions/0000-human-centered-design.md)
+explains how, and every other record applies it.
+
+## Decisions, not a list
 
 Most "what I use" pages list tools. This repository records **decisions**,
 in the spirit of
@@ -13,8 +33,9 @@ record supersedes the old one, and the old one stays as history.
 
 It is also the single source of truth for my own machines. My NixOS
 configurations, at home and at work, follow these records. Each
-configuration declares where and why it diverges, for example because of
-an employer's constraints.
+configuration declares where and why it diverges. Finding those
+divergences is part of the point: an inconsistency between two machines is
+exactly what breaks muscle memory and makes work frustrating.
 
 ## How to read a record
 
@@ -31,6 +52,7 @@ evidence:
 
 ## Records
 
+- [0000 — Human-centered design as the criterion](decisions/0000-human-centered-design.md) (proposed)
 - [0001 — A 34" 21:9 monitor at 3440×1440](decisions/0001-ultrawide-34-monitor.md) (proposed)
 - [0002 — Desktop compute: a laptop first, a mini PC only at the two poles](decisions/0002-desktop-compute.md) (proposed)
 - [0003 — Linux](decisions/0003-linux.md) (proposed)

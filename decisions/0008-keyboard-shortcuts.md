@@ -5,7 +5,10 @@
 
 ## Context
 
-This is the tip of the pyramid. Every record below it shapes the keys:
+This is the tip of the pyramid, and the place where human-centered design
+([0000](0000-human-centered-design.md)) matters most: shortcuts are used
+hundreds of times a day, at the behavioral level, without thinking. Every
+record below it shapes the keys:
 
 - the ultrawide monitor invites vertical splits ([0001](0001-ultrawide-34-monitor.md));
 - COSMIC tiles windows and stacks workspaces ([0005](0005-cosmic.md));
@@ -114,8 +117,10 @@ can be read on the screen: COSMIC's panel stands vertically on the left
 edge with the workspace widget in the middle, so the stack the arrows walk
 is visible in the same direction.
 
-*Rejected:* horizontal workspaces, which would compete with the left and
-right arrows already used for windows and panes.
+*Rejected:* horizontal workspaces. They would compete with the left and
+right arrows already used for windows and panes, break the mapping with the
+vertical widget, and make every switch animation longer on a wide screen
+(see [0005](0005-cosmic.md)).
 
 ### Leaving: Super+Q closes, Ctrl+Q detaches
 

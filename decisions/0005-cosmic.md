@@ -65,6 +65,27 @@ spaces sits on the left too, so the eye finds navigation on the same side
 at both levels. It works well even on a 16:10 laptop screen
 (**measured**), and on a 21:9 it is the natural layout.
 
+### Workspaces: vertical, never horizontal
+
+*Kind:* manual, in COSMIC's settings.
+
+Picture the opposite: a vertical widget while the workspaces slide
+horizontally. The widget says "up and down", the screen moves left and
+right, and every switch asks the brain to translate one into the other. In
+Norman's terms it is a broken *mapping*, a cognitive nightmare repeated many
+times a day (see [0000](0000-human-centered-design.md)).
+
+On a 21:9 screen there is a second cost. Animations are not optional: they
+are *feedback*. A workspace sliding in shows where you came from and where
+you are, and keeps the spatial model in your head up to date. But a
+horizontal slide on a 3440×1440 screen travels 3440 pixels, while a vertical
+one travels 1440, about 2.4 times less (**derived**). With the same
+duration the horizontal motion is 2.4 times faster and harder to follow.
+With the same speed it takes 2.4 times longer, which is time spent waiting
+on every switch. Either way it makes no sense. Vertical workspaces give the
+shortest path, the clearest feedback and the same direction as the widget
+and the keys.
+
 ## Alternatives
 
 - **GNOME:** my long-time favorite and minimalist in look, but elephantine
