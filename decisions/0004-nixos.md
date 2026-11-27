@@ -1,0 +1,120 @@
+# 0004 — NixOS, with flakes and Home Manager
+
+- **Status:** proposed
+- **Area:** distribution
+
+## Context
+
+Success usually comes from several reasons at once. In my view, NixOS has
+become the "big thing" now because some forces are making the solution
+simpler while others are making the problem it solves more common:
+
+- **Containers made the idea familiar.** A system described by a file,
+  rebuilt from scratch and isolated from the host is now everyday practice.
+  NixOS no longer looks exotic. It looks like the same idea, applied to the
+  whole machine.
+- **AI flattened the learning curve.** See the weaknesses below.
+- **Minimal desktops made the problem personal.** Wayland compositors and
+  tiling setups (Hyprland, Niri, COSMIC) are a desirable, minimalist and
+  cutting-edge alternative to traditional desktops. They require a lot of
+  configuration, and the traditional dotfiles approach struggles with it.
+  Keeping a reproducible, consistent configuration across machines used to be
+  a problem for companies managing fleets of PCs. Now it is a problem for a
+  single person with a laptop, a desktop and a server.
+
+## Decision
+
+**NixOS on every machine, configured as a flake with Home Manager.**
+
+A flake with Home Manager is a *replicable, descriptive, atomic* declaration
+of an entire system, both the system and the user space. The technicality
+behind it is not trivial, but its consequence is simple. Once you know a
+whole system can be declared this way, it is hard to justify spending hours
+configuring a machine by hand. The result would depend on so many variables
+that it could not be reproduced or shared. In my view, this step in system
+management makes the imperative way antiquated.
+
+### Strengths
+
+- **Declarative.** The configuration says what the system is, not the steps
+  to reach it. Reading it tells you what is installed and why, and it is the
+  system's documentation.
+- **Reproducible.** The same flake, with its lock file pinning every input,
+  builds the same system on another machine, today or in a year.
+- **Atomic, with rollback.** Every change is a new generation. A failed
+  upgrade rolls back with one command or by picking an older entry at boot.
+  Upgrading stops being a risk.
+- **System and user space together.** Home Manager declares the user's
+  programs and settings in the same language and the same repository, so
+  dotfiles are not a separate problem.
+- **One repository for many machines.** Hosts share modules and differ only
+  where they must (**measured**: my three home machines come from one
+  repository, and the work machines from another one built the same way).
+- **History as code.** Version control gives the system a history. Every
+  change has a commit, a reason and a way back.
+- **No dependency hell.** Each package lives in its own path in the store,
+  so several versions can coexist. Software can be tried without installing
+  it (`nix run`), and development environments are declared per project.
+- **Mixed release channels.** The system can stay on a stable base while a
+  few packages, such as fast-moving AI agents, follow a separate, newer
+  channel and update on their own (**measured**).
+- **The largest package collection.** nixpkgs is one of the largest and
+  freshest software repositories of any distribution (**declared**,
+  Repology).
+
+### Weaknesses, much smaller in the age of AI
+
+The historical weakness of NixOS was its steep learning curve. The Nix
+language, derivations, store paths, scattered documentation and a sprawling
+ecosystem discouraged almost everyone. AI has lowered that step a lot:
+
+- **It translates intent.** "Configure the tiling desktop with these
+  shortcuts" becomes a correct module, without knowing the module system by
+  heart.
+- **It handles complexity.** It reads the documentation, the options and the
+  dependencies, and it follows the best practices.
+- **It debugs.** Errors that used to take hours of searching get resolved in
+  minutes.
+
+It is like having a Nix expert always at hand, and the combination is a
+bomb (**measured**: both of my configurations are maintained day to day
+together with AI agents). What remains is smaller:
+
+- Understanding derivations and the store still pays off when something
+  breaks.
+- Precompiled binaries that expect a traditional filesystem layout need
+  wrappers or packaging. Most of the time someone already packaged them.
+- The store uses disk space, and old generations need periodic garbage
+  collection.
+
+## Alternatives
+
+- **A traditional distribution with a dotfiles manager** (stow, chezmoi):
+  full control, but the system itself stays imperative, and dotfiles cover
+  only the user's files.
+- **Image-based immutable distributions** (Fedora Atomic, bootc): atomic
+  updates and rollbacks, but the system is an image you layer on, not a
+  declaration you compose. Per-user configuration stays outside.
+- **GNU Guix:** the same declarative model, with Scheme instead of Nix. It
+  has a smaller package set and a strict free-software policy that excludes
+  some hardware and apps I need.
+- **A traditional distribution with Ansible or similar:** declarative on
+  paper, but it describes steps that converge a mutable system and does not
+  guarantee its state.
+
+## Consequences
+
+- The configuration becomes a codebase. It deserves the same habits as code:
+  version control, review, small commits. This repository of decisions is
+  part of the same habit.
+- The few things a desktop keeps as its own settings stay outside the
+  declaration (see [0005](0005-cosmic.md)).
+
+## Revisit when
+
+Changing my mind here is hard to imagine, because these reasons are deeply
+rooted. In honesty, these would make me reconsider:
+
+- The Nix project or community splits in a way that stalls nixpkgs.
+- Another system offers the same three properties (replicable, descriptive,
+  atomic, for system and user space together) with a clearly simpler model.

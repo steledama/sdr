@@ -1,0 +1,88 @@
+# 0006 — Terminal: foot with herdr
+
+- **Status:** proposed
+- **Area:** terminal emulator, terminal multiplexer
+
+## Context
+
+Most of my work happens in a terminal: the shell (fish), the editor (Helix)
+and, more and more, AI coding agents such as Claude Code and Codex, often
+several at once. That makes the multiplexer more important than the
+terminal emulator. The multiplexer holds the panes, the tabs and the
+sessions. The emulator only has to draw them fast and stay out of the way.
+
+I tried several emulators: WezTerm, Alacritty and Ghostty. Ghostty was
+huge on disk, bigger than the whole window manager I used at the time
+(**measured**, from memory). I was looking for something lean and
+minimalist.
+
+For multiplexers, the line went like this:
+
+- **tmux** came first. It is the standard, scriptable and very light, but
+  everything about it feels like the 2000s: the prefix-only keys, the
+  configuration and the defaults.
+- **Zellij** improved on it in every way: discoverable keys, good layouts,
+  floating panes and plugins. I fell in love with it.
+- **herdr** made the leap. It is a multiplexer built for the agent era: it
+  knows which pane runs an agent and whether that agent is working, idle or
+  blocked waiting for approval. Agents can drive it through a socket API.
+
+## Decision
+
+**foot as the terminal emulator, herdr as the multiplexer.**
+
+- **foot** is small, fast and Wayland-native, and it does nothing more than
+  draw the terminal. Its keys can be configured and it leaves free the
+  combinations herdr needs, such as Ctrl+Tab (**measured**). COSMIC's own
+  terminal captures Ctrl+Tab and its shortcuts cannot be configured, which
+  is why foot is the one exception to COSMIC's apps (see
+  [0005](0005-cosmic.md)).
+- **herdr** gives me panes, tabs and workspaces, with sessions that survive
+  a closed window and reattach from any terminal. On top of that:
+  - **Agents at a glance.** A sidebar shows each agent's state, so I know
+    which one needs me without visiting every pane.
+  - **Agents talking to agents.** Through herdr's command line, one agent
+    session can pass a message to another, on the same machine or in a
+    pane connected by SSH to another machine (**measured**: this is how my
+    home and work sessions coordinate).
+  - **Ordinary multiplexer too.** It works as a plain tmux replacement when
+    no agent is running.
+
+## Alternatives
+
+- **WezTerm, Alacritty, Ghostty:** good emulators, but each is heavier or
+  does more than I need, since the multiplexer does the real work. Ghostty
+  stood out for its disk footprint.
+- **COSMIC Terminal:** integrated with the desktop, but it captures Ctrl+Tab
+  and its shortcuts cannot be configured.
+- **tmux:** still the gold standard for scripting and remote servers, and
+  the lightest by far, about 6 MB against about 80 MB for Zellij on an empty
+  session in one informal test (**declared**). Its ergonomics have aged.
+- **Zellij:** the best general-purpose multiplexer I have used, but it does
+  not know about agents.
+- **TUIOS:** the newest arrival. It wants to be a *terminal window manager*,
+  a whole workspace with three tiling modes, agent states and alerts, git
+  worktrees and code review with notes (**declared**, by the project's own
+  comparison). Something about it does not convince me: it seems to want to
+  do too much. Tiling is already the desktop's job (0005), and review and
+  worktrees belong to git and the editor. A tool that takes on the layers
+  above and below it is harder to replace when one of them changes. It is
+  young and I found no independent long-term review. *[to evaluate]*
+
+## Consequences
+
+- foot has no tabs or splits of its own, so everything goes through herdr.
+  Without herdr, a bare foot window is a bare terminal.
+- herdr is young and moves fast. It updates on the same channel as the AI
+  agents, independently of the rest of the system (see
+  [0004](0004-nixos.md)).
+- The keys of herdr, the desktop and the browser are designed together so
+  that the same gesture means the same thing (see the future record on
+  shortcuts).
+
+## Revisit when
+
+- herdr stalls, or Zellij or tmux gain real agent awareness.
+- TUIOS matures and proves that a bigger scope does not cost reliability.
+- foot falls behind on a terminal feature I need, such as a graphics
+  protocol for an agent's images.

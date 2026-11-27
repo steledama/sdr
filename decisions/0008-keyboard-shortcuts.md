@@ -1,0 +1,142 @@
+# 0008 — Keyboard shortcuts
+
+- **Status:** proposed
+- **Area:** workflow
+
+## Context
+
+This is the tip of the pyramid. Every record below it shapes the keys:
+
+- the ultrawide monitor invites vertical splits ([0001](0001-ultrawide-34-monitor.md));
+- COSMIC tiles windows and stacks workspaces ([0005](0005-cosmic.md));
+- herdr holds panes, tabs and workspaces in the terminal
+  ([0006](0006-terminal.md));
+- Firefox splits the view and lets its own commands be bound to keys
+  ([0007](0007-firefox.md)).
+
+Daily work moves between three environments: COSMIC, foot with herdr, and
+Firefox. Shortcuts are what turns those separate choices into one workflow.
+
+## Decision
+
+**Keep each program's defaults and customize only a few actions, using the
+same combination wherever the meaning is the same.** Moving from the
+terminal to the browser, the same gestures do the same things. Everything
+else stays standard, so any default documentation still applies.
+
+The single page to print is the [shortcuts legend](../sheets/shortcuts-legend.md).
+
+### One modifier per layer
+
+**Super** acts on windows (COSMIC), **Ctrl+Alt** on panes (herdr panes and
+Firefox split view), and **Ctrl** on herdr's tabs and workspaces. The
+layers stay apart because each family is free in the other programs: COSMIC
+uses Super, and neither foot nor COSMIC binds Ctrl+Alt.
+
+*Rejected:* a single modifier for everything. It would collide with the
+desktop or with the shell, and the hand would no longer tell which layer it
+is acting on.
+
+### Without Shift forward, with Shift back
+
+Every pair goes forward (or does) without Shift, and backward (or undoes)
+with Shift. It is one rule to remember instead of a list.
+
+### Tabs: Ctrl+Tab and Ctrl+Shift+Tab
+
+The combination is native in Firefox and added in herdr on top of its
+defaults. In Firefox the two halves of a split view are tabs side by side,
+so Ctrl+Tab also moves between them.
+
+*Rejected:* COSMIC's terminal, which captures Ctrl+Tab. This is why the
+terminal is foot ([0006](0006-terminal.md)).
+
+### Vertical split: Ctrl+Alt+Enter, close with Ctrl+Alt+Shift+Enter
+
+In Firefox this means "Add to split view" and "Separate split view". In
+herdr it means split the pane vertically and close it. The meaning of
+closing differs: Firefox keeps both tabs open, while herdr closes the pane
+and ends the program running in it.
+
+*Rejected:*
+- One combination that toggles split on and off, because Firefox does not
+  assign the same keys to two commands.
+- Combinations with Backspace. Ctrl+Backspace deletes a word in the shell
+  and in AI agents, and Ctrl+Alt+Backspace can be the X keyboard option
+  that kills the session.
+
+### Between panes: Ctrl+Alt+Left and Ctrl+Alt+Right
+
+These move between herdr panes side by side, completing the Ctrl+Alt family
+of panes. herdr's prefix keys (h/j/k/l, Tab) still work.
+
+*Rejected:*
+- Ctrl+Alt+Tab, more consistent by name but awkward to press.
+- Ctrl+Left and Ctrl+Right alone, which jump by word in the shell, the
+  editor and AI agents.
+
+### Up and down: workspaces
+
+The vertical arrows move through workspaces. In COSMIC, Super+Up and
+Super+Down move the focus between windows and, at the edge, continue to the
+workspace above or below. Super+Ctrl+Up and Super+Ctrl+Down go there
+directly. In herdr the same gesture is Ctrl+Up and Ctrl+Down. The gesture
+can be read on the screen: COSMIC's panel stands vertically on the left
+edge with the workspace widget in the middle, so the stack the arrows walk
+is visible in the same direction.
+
+*Rejected:* horizontal workspaces, which would compete with the left and
+right arrows already used for windows and panes.
+
+### Leaving: Super+Q closes, Ctrl+Q detaches
+
+In COSMIC, Super+Q closes the window. In herdr, Ctrl+Q detaches the client:
+the session stays alive and comes back with `herdr`, so an accidental
+press costs nothing. Ctrl+Q is free in the shell, the editor and AI agents,
+and the terminal flow control that would use it is turned off.
+
+### New and close tab stay herdr's defaults
+
+New tab is prefix then `c`, and close tab is prefix then `Shift+X`. They do
+not mirror the browser's Ctrl+T and Ctrl+W.
+
+*Rejected:* Ctrl+T and Ctrl+W in herdr. herdr catches its direct keys
+before the pane, so Ctrl+T would take file search away from the shell, and
+Ctrl+W would take word deletion away from the shell and AI agents, and the
+window mode away from the editor.
+
+### The prefix is F12
+
+It is a single key, free in the shell, the editor, AI agents, COSMIC and
+foot.
+
+*Rejected:*
+- The key left of 1, which is a dead key on a US international layout and
+  would reach herdr only on the second press.
+- Remapping Caps Lock, which would need a system service for a gain that F12
+  already gives.
+
+### Two desktop additions
+
+Super+Enter opens the terminal, next to the default Super+T. Super+Shift+O
+turns the screen off. It fires after one second, because the compositor
+wakes the screens on the first input, key release included, and the screen
+turns back on from the keyboard or the mouse.
+
+## Consequences
+
+- The keys live in three places. herdr's are declared in the NixOS
+  configuration. COSMIC's are desktop settings outside the declaration
+  ([0005](0005-cosmic.md)). Firefox's are per profile in `about:keyboard`,
+  set once per profile, at home and at work.
+- `about:keyboard` is experimental. If it changes, the browser half of the
+  scheme changes with it.
+- Changing a shortcut means changing this record and the legend together.
+  Any configuration that follows this repository updates in turn.
+
+## Revisit when
+
+- Any record below this one changes: a different desktop, terminal or
+  browser means new free combinations and new collisions.
+- COSMIC's shortcuts become declarable, or Firefox stabilizes or drops
+  `about:keyboard`.
