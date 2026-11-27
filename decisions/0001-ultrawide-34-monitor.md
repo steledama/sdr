@@ -27,7 +27,7 @@ I think of it as a *cognitive* monitor rather than a productivity gadget:
   comfortably: a browser next to an editor, a terminal next to its
   documentation, a spreadsheet next to the notes about it. A tiling desktop
   and a few keyboard shortcuts make those splits instant, and the shortcut
-  workflow grows out of the monitor (see the future record on shortcuts).
+  workflow grows out of the monitor (see [0008](0008-keyboard-shortcuts.md)).
 - **Wide sheets fit.** A wide spreadsheet shows its columns without
   horizontal scrolling. This was the original, practical reason, but in the
   end it was not the most important one.
@@ -54,10 +54,13 @@ Pixel density of each option (**derived** from size and resolution):
 
 ## Consequences
 
+- Panels belong on the side, not on top or bottom: height is the scarce
+  dimension, width is abundant. The desktop's panel stands vertically on
+  the left (see [0005](0005-cosmic.md)).
 - One cable from the laptop. The laptop stays portable and becomes a desktop
   when docked, so there is no second machine to keep in sync.
 - The desktop environment must handle tiling and splits well. This
-  constrains the desktop choice (see the future record on the desktop).
+  constrains the desktop choice (see [0005](0005-cosmic.md)).
 - Some full-screen content, such as 16:9 video and certain games, shows black
   bars at the sides.
 - The laptop's GPU must drive 3440×1440 smoothly, which every modern

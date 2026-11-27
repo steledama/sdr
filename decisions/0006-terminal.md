@@ -77,8 +77,8 @@ For multiplexers, the line went like this:
   agents, independently of the rest of the system (see
   [0004](0004-nixos.md)).
 - The keys of herdr, the desktop and the browser are designed together so
-  that the same gesture means the same thing (see the future record on
-  shortcuts).
+  that the same gesture means the same thing (see
+  [0008](0008-keyboard-shortcuts.md)).
 
 ## Revisit when
 

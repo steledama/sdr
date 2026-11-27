@@ -30,7 +30,7 @@ For me it is the right balance between a full desktop and a window manager:
 - **Floating or tiling, natively.** Traditional floating windows and tiling
   are an integrated, built-in choice, not an extension or a separate
   program. The keyboard-driven workflow of a tiling window manager is there
-  when I want it (see the future record on shortcuts), and floating windows
+  when I want it (see [0008](0008-keyboard-shortcuts.md)), and floating windows
   are one toggle away.
 - **Complete and homogeneous.** The compositor, panel, launcher, login
   screen, settings, display configuration and basic apps (files, images,
@@ -43,6 +43,27 @@ For me it is the right balance between a full desktop and a window manager:
   ships it on its own hardware (**declared**).
 
 In one word: fantastic.
+
+### The panel: vertical, on the left, workspaces in the middle
+
+*Kind:* manual, in COSMIC's settings (see
+[0008](0008-keyboard-shortcuts.md) for the kinds).
+
+The panel stands vertically on the left edge, with the workspace widget in
+the middle. On a wide screen, height is the scarce dimension and width is
+abundant. A horizontal panel takes rows from every window. A vertical one
+takes columns from a dimension the screen has in excess. On a 21:9 monitor
+at 3440×1440, a strip of the same thickness costs about 2.4 times less of
+the screen on the long side than on the short one (**derived**, 3440/1440).
+Nothing is lost in function: clock, tray, launcher and workspaces are all
+still there.
+
+It also matches the keys. The workspaces form a vertical stack, and the up
+and down arrows walk it (see [0008](0008-keyboard-shortcuts.md)), so the
+gesture and the widget point in the same direction. herdr's sidebar of
+spaces sits on the left too, so the eye finds navigation on the same side
+at both levels. It works well even on a 16:10 laptop screen
+(**measured**), and on a 21:9 it is the natural layout.
 
 ## Alternatives
 
