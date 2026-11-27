@@ -65,7 +65,7 @@ them.
 
 - **CHUWI MiniBook X** (Intel N150, 10.5" convertible)
   - Daily use as a docked laptop, media player in bed and always-on server
-    (**measured**).
+    (**measured**). Bought after Riccardo Palombo's review (see Sources).
   - About $379 with 16 GB (**declared**).
   - Verdict: still the best buy for small and portable.
 - **CHUWI MiniBook X U300** (Intel Core 3 U300)
@@ -93,6 +93,7 @@ them.
 - [TechPowerUp — Bosgame M5 review](https://www.techpowerup.com/review/bosgame-m5/)
 - [Computingforgeeks — Ryzen AI Max+ 395 mini PC comparison](https://computingforgeeks.com/ryzen-ai-max-395-mini-pc-comparison/)
 - [Guru3D — Bosgame M5 review](https://www.guru3d.com/review/review-bosgame-m5-ai-mini-desktop-ryzen-ai-395/)
+- [Riccardo Palombo — Cheap but decent: new computers from €200 to €350 (Italian), the review that led me to the MiniBook X](https://www.youtube.com/watch?v=CurHM_pJoWY)
 - [Riccardo Palombo — Beelink EQi review (Italian)](https://www.youtube.com/watch?v=nYojfnVajJw)
 - [Riccardo Palombo — Chuwi AuBox X review (Italian)](https://www.youtube.com/watch?v=4jQEpIBbg2Q)
 - [CHUWI — MiniBook X U300](https://www.chuwi.com/product/items/Chuwi-minibook-x-u300.html)

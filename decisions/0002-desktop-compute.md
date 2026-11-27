@@ -9,7 +9,11 @@ My daily machine is a small laptop docked under the monitor (see
 [0001](0001-ultrawide-34-monitor.md)). It is a CHUWI MiniBook X with an Intel
 N150, a 10.5" convertible that I also use as a media player in bed and as a
 small always-on server. On Linux it is more than enough for writing,
-browsing, terminals and AI coding agents (**measured**).
+browsing, terminals and AI coding agents (**measured**). I bought it thanks
+to a review by Riccardo Palombo, an Italian YouTuber whose hardware reviews
+take power limits, noise and Linux seriously:
+[*Economici ma decenti: computer (nuovi) dai 200 ai 350€*](https://www.youtube.com/watch?v=CurHM_pJoWY)
+("Cheap but decent: new computers from €200 to €350").
 
 For gaming I own a self-built tower, put together over time on my children's
 instructions. That kind of machine is what I call a *Christmas tree*: a big
