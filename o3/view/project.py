@@ -6,16 +6,16 @@ and contracts stay the canon's (`method/view.md`).
 """
 
 # Name of the repository in page titles and navigation.
-SIGLA = "sdr"
+CODE = "sdr"
 
 # Language of the few labels the build writes by itself: "en" or "it".
-LINGUA = "en"
+LANGUAGE = "en"
 
 # Accent color, unique among the method's adopters: it tells the views apart.
-ACCENTO = "#a21caf"
+ACCENT = "#a21caf"
 
 # Descriptions of the stages on the home page, in this domain's words.
-DESCRIZIONI: dict[str, str] = {
+DESCRIPTIONS: dict[str, str] = {
     "i1": "News from the market and findings to look at.",
     "i2": "The market read against the records: the hardware watchlist.",
     "i3": "Open verdicts, among them the alignment with the method.",
@@ -27,7 +27,7 @@ DESCRIZIONI: dict[str, str] = {
 # No deck yet: the README tells the story.
 DECK: str | None = None
 DECK_BUILDER: str | None = None
-CSS_LOCALI: list[str] = []
+LOCAL_CSS: list[str] = []
 
 # Everything in the registers and collections is public already on GitHub.
-ESCLUSE: list[str] = []
+EXCLUDED: list[str] = []

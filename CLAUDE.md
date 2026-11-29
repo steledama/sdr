@@ -63,7 +63,7 @@ content by what it does, not by habit:
 - what the records ask of the machines and of the desk → `o3/`, indexed
   in `o3/prescriptions.md`.
 
-Collection items carry the frontmatter `ciclo: runtime | dev`; the
+Collection items carry the frontmatter `cycle: runtime | dev`; the
 registers, indexes, README and this file carry none.
 
 - Before the first act of a session, `hostname`: on `deck` this checkout
@@ -97,6 +97,11 @@ registers, indexes, README and this file carry none.
 - No method skills are installed: the cycle (evaluate, plan, act, commit)
   is done by hand, in session with the custodian, until the canon's
   skills can be used without forking them.
+- Every commit carries the canon's trailers: `Autonomy: agreed` when the
+  custodian decided or ratified the change; `Autonomy: agent`, with
+  `Impact: low|medium|high` and `Impact-reason:`, when the agent decided
+  within its delegation. Check with
+  `python3 method/../o3/commit_gate.py --root . after` once committed.
 - Signals for `method` (friction, proposals) go as an issue or a pull
   request on `steledama/method`, and only in session with the custodian.
 - Messages to another open session go through Herdr, only when the

@@ -1,7 +1,7 @@
 ---
-ciclo: dev
-obiettivo: S
-method_commit: e72327852b4cf9cb9e355786682037aeae0ceb3b
+cycle: dev
+objective: S
+method_commit: efa55c83f874f8ad553e76d0b82ced68d1131844
 reviewed_at: 2026-11-29
 status: aligned
 ---
@@ -15,7 +15,7 @@ and the verdict on the alignment, updated in place; the history of the
 reviews is the git history of this file. `sdr` reads the canon at `main`
 through the `method/` symlink, without a tag.
 
-The prescription `canone-pubblicato-nel-readme` is taken in (recepita) at
+The prescription `canone-pubblicato-nel-readme` is adopted at
 `925fb8b`: the README's «Method» section links the published canon and
 declares the version read, `main` through the symlink, and the catalog
 has moved from the README to `kb/kb.md`.
@@ -35,9 +35,6 @@ has moved from the README to `kb/kb.md`.
   machines and on the desk; the legend is released as a PDF.
 - **The cycle by hand.** No method skills are installed: evaluation,
   plan, execution and commit are done in session with the custodian.
-- **English structural words.** The plan's table is
-  `Cycle · Obj. · Task · Dep.`; collection items keep the canon's
-  `ciclo:` key until the canon is translated.
 
 ## Verdict
 
