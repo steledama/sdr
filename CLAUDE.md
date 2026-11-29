@@ -36,7 +36,9 @@ rm shortcuts-legend.pdf
 ```
 
 The tag is the date (add `.2`, `.3` for more releases on the same day).
-Check that the PDF is still one A4 page before publishing.
+Before publishing, check that the PDF is still one A4 page:
+`pdfinfo shortcuts-legend.pdf | grep -E '^(Pages|Page size)'` must show
+`Pages: 1` and a page size ending in `(A4)`.
 
 ## Method
 
@@ -61,6 +63,10 @@ canon's tools are at `method/../o3/`, not in a local `o3/`.
     deduplicated, most cited first; keep it in sync when links change;
   - the «Records» list in the README is the catalog: a new record goes
     there too.
+- Open work lives in `o1/plan.md`, with the canon's table translated
+  (`Cycle · Obj. · Task · Dep.`); each row serves an objective of
+  `goal.md`. A done task leaves the plan. `o2/` is created only when a
+  task needs more context than its record gives.
 - No method skills are installed: the cycle (evaluate, plan, act, commit)
   is done by hand, in session with the custodian, until the canon's
   skills can be used without forking them.

@@ -77,8 +77,8 @@ The [customizations](sheets/customizations.md) are the shopping list:
 everything that differs from the defaults, grouped by program. Every line
 is a cost that each machine pays, so a choice weighs it.
 
-The [to-do list](TODO.md) collects open work, starting with the
-screenshots.
+The [plan](o1/plan.md) is the open work: the points the records leave
+to evaluate or measure.
 
 The [hardware watchlist](hardware/watchlist.md) tracks the current
 candidates against the criteria of 0002.

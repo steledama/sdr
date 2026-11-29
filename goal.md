@@ -16,7 +16,7 @@ alternatives, consequences and *revisit when*, with claims marked
 record, with why they were dropped, so they are not tried again.
 
 - **Signals**: the records' status line and provenance markers; the open
-  points in [TODO.md](TODO.md). Measurement gap: no audit checks the shape
+  points in the [plan](o1/plan.md). Measurement gap: no audit checks the shape
   of the records yet.
 
 ### 2. The sheets say what the records decide
