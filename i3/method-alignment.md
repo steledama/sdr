@@ -1,7 +1,7 @@
 ---
 cycle: dev
 objective: S
-method_commit: 607380440e4446f2005c07380d4b370be3574b8d
+method_commit: 307c431ff8543bbbaad9f9abffea9e3e9e5a3334
 reviewed_at: 2026-11-29
 status: aligned
 ---
@@ -25,6 +25,11 @@ items carry `cycle` and `objective`, `o3/view/project.py` uses the
 English fields, the marker says «adopted», and commits carry the English
 trailers. Audit, view build, deadlines and commit gate pass.
 
+The prescription `english-view-api` is adopted at `aebea16`, verified
+there: the only local Python, `o3/view/project.py`, imports nothing
+from `sources`, the repository does not launch `canon.py` and has no
+local tests, and the view build passes against the canon at `307c431`.
+
 ## Adaptations
 
 - **The records are the nodes.** Every node in `kb/` is a numbered
@@ -43,4 +48,4 @@ trailers. Audit, view build, deadlines and commit gate pass.
 
 ## Verdict
 
-Aligned with the canon at the marker (v0.8.1), with the adaptations above.
+Aligned with the canon at the marker (`main` at `307c431`, after v0.8.1), with the adaptations above.
