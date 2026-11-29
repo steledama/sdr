@@ -48,6 +48,12 @@ For multiplexers, the line went like this:
   - **Ordinary multiplexer too.** It works as a plain tmux replacement when
     no agent is running.
 
+![foot with herdr on the 21:9 monitor: the sidebar of spaces with each agent's state, Helix and a remote shell side by side](../screenshots/0006-herdr.png)
+
+The sidebar shows every state at once: working (yellow), done (green,
+full), idle (green, empty) and blocked on an approval (red). Color appears
+only where attention is needed.
+
 ### herdr's theme: the selection must be seen, the text must lead
 
 *Kind:* declared (see [0008](0008-keyboard-shortcuts.md) for the kinds).

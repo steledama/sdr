@@ -34,6 +34,8 @@ with the same tabs and compared them on everything else too.
 Telemetry and studies are turned off by policy. Personal preferences live
 in profiles, one for home and one for work.
 
+![Firefox split view on the 21:9 monitor, tiled: this repository on GitHub next to herdr's home page, with a tab for each piece of the setup](../screenshots/0007-firefox.png)
+
 ## Alternatives
 
 - **Chromium and its family** (Chrome, Brave, Edge, Vivaldi, qutebrowser,
