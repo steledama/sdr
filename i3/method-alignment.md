@@ -20,6 +20,11 @@ The prescription `canone-pubblicato-nel-readme` is adopted at
 declares the version read, `main` through the symlink, and the catalog
 has moved from the README to `kb/kb.md`.
 
+The prescription `english-only` is adopted at `bb5e271`: collection
+items carry `cycle` and `objective`, `o3/view/project.py` uses the
+English fields, the marker says «adopted», and commits carry the English
+trailers. Audit, view build, deadlines and commit gate pass.
+
 ## Adaptations
 
 - **The records are the nodes.** Every node in `kb/` is a numbered
