@@ -1,7 +1,7 @@
 ---
 cycle: dev
 objective: S
-method_commit: efa55c83f874f8ad553e76d0b82ced68d1131844
+method_commit: 607380440e4446f2005c07380d4b370be3574b8d
 reviewed_at: 2026-11-29
 status: aligned
 ---
@@ -15,7 +15,7 @@ and the verdict on the alignment, updated in place; the history of the
 reviews is the git history of this file. `sdr` reads the canon at `main`
 through the `method/` symlink, without a tag.
 
-The prescription `canone-pubblicato-nel-readme` is adopted at
+The prescription `published-canon-in-readme` is adopted at
 `925fb8b`: the README's «Method» section links the published canon and
 declares the version read, `main` through the symlink, and the catalog
 has moved from the README to `kb/kb.md`.
@@ -43,4 +43,4 @@ trailers. Audit, view build, deadlines and commit gate pass.
 
 ## Verdict
 
-Aligned with the canon at the marker, with the adaptations above.
+Aligned with the canon at the marker (v0.8.1), with the adaptations above.
