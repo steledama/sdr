@@ -53,8 +53,8 @@ The panel stands vertically on the left edge, with the workspace widget in
 the middle. On a wide screen, height is the scarce dimension and width is
 abundant. A horizontal panel takes rows from every window. A vertical one
 takes columns from a dimension the screen has in excess. On a 21:9 monitor
-at 3440×1440, a strip of the same thickness costs about 2.4 times less of
-the screen on the long side than on the short one (**derived**, 3440/1440).
+at 2560×1080, a strip of the same thickness costs about 2.4 times less of
+the screen on the long side than on the short one (**derived**, 2560/1080).
 Nothing is lost in function: clock, tray, launcher and workspaces are all
 still there.
 
@@ -78,8 +78,8 @@ times a day (see [0000](0000-human-centered-design.md)).
 On a 21:9 screen there is a second cost. Animations are not optional: they
 are *feedback*. A workspace sliding in shows where you came from and where
 you are, and keeps the spatial model in your head up to date. But a
-horizontal slide on a 3440×1440 screen travels 3440 pixels, while a vertical
-one travels 1440, about 2.4 times less (**derived**). With the same
+horizontal slide on a 2560×1080 screen travels 2560 pixels, while a vertical
+one travels 1080, about 2.4 times less (**derived**). With the same
 duration the horizontal motion is 2.4 times faster and harder to follow.
 With the same speed it takes 2.4 times longer, which is time spent waiting
 on every switch. Either way it makes no sense. Vertical workspaces give the

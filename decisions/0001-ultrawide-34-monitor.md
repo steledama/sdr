@@ -1,4 +1,4 @@
-# 0001 — A 34" 21:9 monitor at 3440×1440
+# 0001 — A 34" 21:9 monitor at 2560×1080
 
 - **Status:** proposed
 - **Area:** hardware, display
@@ -16,7 +16,7 @@ layouts. Space alone is not what I need. I need space I can think in.
 
 ## Decision
 
-A single **34" 21:9 monitor at 3440×1440**, driven by a laptop placed below
+A single **34" 21:9 monitor at 2560×1080**, driven by a laptop placed below
 it.
 
 I think of it as a *cognitive* monitor rather than a productivity gadget:
@@ -35,15 +35,31 @@ I think of it as a *cognitive* monitor rather than a productivity gadget:
 My experience (**measured**, not universal): after working this way for a
 while, going back to a 27" 16:9 feels cramped.
 
+Why 2560×1080 and not the sharper 3440×1440:
+
+- **It works at 1:1, with no scaling.** At about 82 ppi, text and interface
+  are readable at desk distance at their native size. On a 3440×1440 panel
+  at 34" the same text is about a quarter smaller, and enlarging it means
+  fractional scaling, one more thing that can blur or break on Linux. Here
+  a pixel is a pixel.
+- **I am comfortable with it.** I use it every day and the text does not
+  bother me (**measured**). Density is a number; comfort is what the person
+  in the chair feels (see [0000](0000-human-centered-design.md)).
+- **It is light on the laptop.** About 2.8 million pixels against about 5
+  (**derived**): a small integrated GPU such as the MiniBook X's N150 drives
+  it without effort.
+- **It costs less**, and the money is better spent elsewhere.
+
 ## Alternatives
 
 Pixel density of each option (**derived** from size and resolution):
 
-- **34" 21:9 at 3440×1440:** about 110 ppi and about 80 cm of width. It is
-  as sharp as a good 27" and roughly a third wider.
-- **34" 21:9 at 2560×1080:** about 82 ppi. It has the same width but text
-  looks visibly coarse at desk distance. This is the trap of the cheap
-  ultrawide.
+- **34" 21:9 at 2560×1080 (chosen):** about 82 ppi and about 80 cm of
+  width. Text is less sharp than on a dense panel, but readable at 1:1 with
+  no scaling.
+- **34" 21:9 at 3440×1440:** about 110 ppi and the same width. It is as
+  sharp as a good 27" and shows more content, but it needs fractional
+  scaling to be comfortable, costs more and weighs more on a small GPU.
 - **27" 16:9 at 2560×1440:** about 109 ppi and about 60 cm of width. It is
   sharp, but it fits two columns at best.
 - **Two 24" 16:9 panels at 1920×1080:** about 92 ppi, with a bezel in the
@@ -63,8 +79,10 @@ Pixel density of each option (**derived** from size and resolution):
   constrains the desktop choice (see [0005](0005-cosmic.md)).
 - Some full-screen content, such as 16:9 video and certain games, shows black
   bars at the sides.
-- The laptop's GPU must drive 3440×1440 smoothly, which every modern
-  integrated GPU does (**declared**).
+- Text is coarser than on a high-density panel, so fonts and hinting
+  matter more.
+- The laptop's GPU must drive 2560×1080 smoothly, which every modern
+  integrated GPU does with margin (**declared**).
 
 ## Revisit when
 

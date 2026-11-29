@@ -53,7 +53,7 @@ evidence:
 ## Records
 
 - [0000 — Human-centered design as the criterion](decisions/0000-human-centered-design.md) (proposed)
-- [0001 — A 34" 21:9 monitor at 3440×1440](decisions/0001-ultrawide-34-monitor.md) (proposed)
+- [0001 — A 34" 21:9 monitor at 2560×1080](decisions/0001-ultrawide-34-monitor.md) (proposed)
 - [0002 — Desktop compute: a laptop first, a mini PC only at the two poles](decisions/0002-desktop-compute.md) (proposed)
 - [0003 — Linux](decisions/0003-linux.md) (proposed)
 - [0004 — NixOS, with flakes and Home Manager](decisions/0004-nixos.md) (proposed)
@@ -64,6 +64,9 @@ evidence:
 
 The [shortcuts legend](sheets/shortcuts-legend.md) is the one-page sheet to
 print.
+
+The [to-do list](TODO.md) collects open work, starting with the
+screenshots.
 
 The [hardware watchlist](hardware/watchlist.md) tracks the current
 candidates against the criteria of 0002.
