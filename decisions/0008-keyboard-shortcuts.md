@@ -128,8 +128,10 @@ vertical widget, and make every switch animation longer on a wide screen
 
 In COSMIC, Super+Q closes the window. In herdr, Ctrl+Q detaches the client:
 the session stays alive and comes back with `herdr`, so an accidental
-press costs nothing. Ctrl+Q is free in the shell, the editor and AI agents,
-and the terminal flow control that would use it is turned off.
+press costs nothing. Ctrl+Q is free in the shell, the editor and AI agents.
+The terminal flow control that would use it (XON/XOFF) is already off by
+default, with or without herdr, and nothing in the configuration turns it
+off (**measured**, `stty -a` shows `-ixon`).
 
 ### New and close tab stay herdr's defaults
 
