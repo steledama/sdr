@@ -1,7 +1,7 @@
 ---
 ciclo: dev
 obiettivo: S
-method_commit: dff7f2f217260baabb716af59c3bbdfa72ad2b89
+method_commit: e72327852b4cf9cb9e355786682037aeae0ceb3b
 reviewed_at: 2026-11-29
 status: aligned
 ---
@@ -30,10 +30,6 @@ has moved from the README to `kb/kb.md`.
   `Connections` footer label (`kb/node.md`, method `dff7f2f`). A record
   is refined in place; a new record supersedes it only when the choice
   itself changes.
-- **Inline links in the body.** The records link each other in the prose,
-  for readers on GitHub, and also list every link in the footer. The audit
-  reports them as `LINK-INLINE-CORPO`: a declared deviation, sent to
-  `method` as a signal to make it declarable in the profile.
 - **The sheets are prescriptions.** `o3/customizations.md` and
   `o3/shortcuts-legend.md` are derived from the records and act on the
   machines and on the desk; the legend is released as a PDF.

@@ -47,7 +47,7 @@ README, «Method»). `method/` is a symlink to `../method/kb`, so the
 canon's tools are at `method/../o3/`; the local `o3/` holds the sheets and
 the profile `o3/kb_tools.toml`. Audit the knowledge base with
 `python3 method/../o3/kb_tools.py --root . audit` before every commit that
-touches a record: the only expected problems are `LINK-INLINE-CORPO`.
+touches a record: it must report no problems.
 
 Each folder is a stage of the method, seen in this domain; place new
 content by what it does, not by habit:
@@ -83,9 +83,10 @@ registers, indexes, README and this file carry none.
   - a refinement updates the record in place, with history in git and
     dropped options in Alternatives; a new record supersedes the old one
     only when the choice itself changes;
-  - inline links stay, as a declared deviation for readers on GitHub, and
-    a final `Connections:` footer lists every linked record or sheet,
-    deduplicated, most cited first; keep it in sync when links change;
+  - inline links are allowed by the canon (method `e723278`): every node
+    linked in the body also appears in the final `Connections:` footer,
+    which lists every linked record or sheet, deduplicated, most cited
+    first; keep it in sync when links change (`INLINE-FUORI-FOOTER`);
   - `kb/kb.md` is the catalog, with each record's status: a new record or
     a status change goes there too. The README points to it and does not
     list the records.
