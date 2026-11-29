@@ -86,6 +86,18 @@ on every switch. Either way it makes no sense. Vertical workspaces give the
 shortest path, the clearest feedback and the same direction as the widget
 and the keys.
 
+### foot as the default terminal
+
+*Kind:* manual, in COSMIC's settings, under default applications.
+
+foot is chosen as the default terminal, for the reason given above, and the
+default `Super + T` then opens it with no shortcut to change. For the
+browser, the shortcut runs `xdg-open http://` and follows the system's
+default handler. No such freedesktop standard exists for terminals, so
+COSMIC writes the chosen command into its "Terminal" system action
+(`Terminal: "foot"` in the shortcuts' `system_actions` file). The file looks
+generated rather than hand-written (**derived** from its form).
+
 ## Alternatives
 
 - **GNOME:** my long-time favorite and minimalist in look, but elephantine

@@ -1,0 +1,47 @@
+# Customizations
+
+The shopping list: everything that differs from the defaults, grouped by
+program. Each line is a cost that every machine pays, so a new
+customization has to be worth it (see
+[0008](../decisions/0008-keyboard-shortcuts.md) for the three kinds).
+
+- **Manual (M):** a checklist to redo by hand on every machine or profile.
+- **Declared (D):** a check that the NixOS configuration still matches.
+
+Defaults are not listed: they cost nothing.
+
+## COSMIC — 4, all manual
+
+| Customization                                        | Kind | Where                             | Record                                         |
+| ---------------------------------------------------- | ---- | --------------------------------- | ---------------------------------------------- |
+| Panel vertical on the left, workspaces in the middle | M    | COSMIC Settings, panel           | [0005](../decisions/0005-cosmic.md)            |
+| Workspaces vertical                                  | M    | COSMIC Settings, workspaces      | [0005](../decisions/0005-cosmic.md)            |
+| foot as the default terminal                         | M    | COSMIC Settings, default apps    | [0005](../decisions/0005-cosmic.md)            |
+| `Super + Shift + O` turns the screen off             | M    | COSMIC Settings, custom shortcut | [0008](../decisions/0008-keyboard-shortcuts.md) |
+
+The screen-off command needs `wlopm`, which is declared.
+
+## herdr — 7, all declared
+
+| Customization                                                 | Kind | Record                                          |
+| ------------------------------------------------------------- | ---- | ----------------------------------------------- |
+| Theme `terminal` with three overrides (selection, active tab, inactive tabs) | D | [0006](../decisions/0006-terminal.md) |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` for tabs                  | D    | [0008](../decisions/0008-keyboard-shortcuts.md) |
+| `Ctrl + Alt + Enter` / `Ctrl + Alt + Shift + Enter` split and close | D | [0008](../decisions/0008-keyboard-shortcuts.md) |
+| `Ctrl + Alt + ← / →` between panes                            | D    | [0008](../decisions/0008-keyboard-shortcuts.md) |
+| `Ctrl + ↑ / ↓` between workspaces                             | D    | [0008](../decisions/0008-keyboard-shortcuts.md) |
+| `Ctrl + Q` detaches                                           | D    | [0008](../decisions/0008-keyboard-shortcuts.md) |
+| Prefix `F12`                                                  | D    | [0008](../decisions/0008-keyboard-shortcuts.md) |
+
+## Firefox — 2 manual, 1 declared
+
+| Customization                                                       | Kind | Where                     | Record                                          |
+| ------------------------------------------------------------------- | ---- | ------------------------- | ----------------------------------------------- |
+| Split view: `Ctrl + Alt + Enter` / separate: `Ctrl + Alt + Shift + Enter` | M | `about:keyboard`, per profile | [0008](../decisions/0008-keyboard-shortcuts.md) |
+| Telemetry and studies off                                           | D    | Firefox policies          | [0007](../decisions/0007-firefox.md)            |
+
+The split-view pair counts as two manual keys, one per command.
+
+## Totals
+
+6 manual, 8 declared.

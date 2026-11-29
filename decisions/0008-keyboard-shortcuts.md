@@ -156,14 +156,25 @@ foot.
 - Remapping Caps Lock, which would need a system service for a gain that F12
   already gives.
 
-### Two desktop additions
+### One desktop addition
 
-*Kind:* manual, in COSMIC's settings. The screen-off tool they call is declared.
+*Kind:* manual, in COSMIC's settings. The screen-off tool it calls is declared.
 
-Super+Enter opens the terminal, next to the default Super+T. Super+Shift+O
-turns the screen off. It fires after one second, because the compositor
-wakes the screens on the first input, key release included, and the screen
-turns back on from the keyboard or the mouse.
+Super+Shift+O turns the screen off. It fires after one second, because the
+compositor wakes the screens on the first input, key release included, and
+the screen turns back on from the keyboard or the mouse.
+
+Two other additions were tried and dropped, because each manual key is one
+more thing to redo on every machine and minimalism weighs more than a small
+gain:
+
+- **Super+Enter for the terminal.** The default Super+T already does it.
+- **Super+Shift+P for the power dialog.** COSMIC binds its power action
+  (`cosmic-osd shutdown`) only to the physical power button, and the
+  settings app does not offer it in its list, so the key had to be written
+  by hand in the `custom` shortcuts file. It works, but the dialog it opens
+  only offers shutting down, without restart or suspend (**measured**). The
+  panel's power applet remains the place for those choices.
 
 ## Consequences
 

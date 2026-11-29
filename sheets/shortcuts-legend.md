@@ -26,9 +26,9 @@ Kind: unmarked = default, **(D)** = declared in NixOS, **(M)** = manual, set by 
 | Swap windows / change orientation                               | `Super + X` / `Super + O`                      |
 | Resize (grow / shrink)                                          | `Super + R` / `Super + Shift + R`              |
 | Launcher / workspace overview                                   | `Super` / `Super + W`                          |
-| Terminal                                                        | `Super + Enter` (M) or `Super + T`                 |
+| Terminal                                                        | `Super + T`                                    |
 | Turn the screen off (wakes on keyboard or mouse)                | `Super + Shift + O` (M)                            |
-| Lock the screen                                                 | `Super + Esc`                                  |
+| Lock the screen / log out                                       | `Super + Esc` / `Super + Shift + Esc`          |
 
 ## herdr (in the terminal)
 

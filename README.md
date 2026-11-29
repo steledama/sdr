@@ -63,7 +63,13 @@ evidence:
 - [0008 — Keyboard shortcuts](decisions/0008-keyboard-shortcuts.md) (proposed)
 
 The [shortcuts legend](sheets/shortcuts-legend.md) is the one-page sheet to
-print.
+print. Each [release](https://github.com/steledama/sdr/releases) of this
+repository is that sheet as a PDF:
+[download the latest](https://github.com/steledama/sdr/releases/latest/download/shortcuts-legend.pdf).
+
+The [customizations](sheets/customizations.md) are the shopping list:
+everything that differs from the defaults, grouped by program. Every line
+is a cost that each machine pays, so a choice weighs it.
 
 The [to-do list](TODO.md) collects open work, starting with the
 screenshots.
