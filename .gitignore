@@ -1,2 +1,6 @@
 # Derived files: the PDF is published as a release asset, not versioned
 *.pdf
+
+# Derived views: built with the canon builder, published by the host
+/view/
+__pycache__/

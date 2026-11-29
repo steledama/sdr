@@ -1,0 +1,33 @@
+"""Identity of sdr on the surfaces of `view/`.
+
+The only file a repository sets for the canon's view builder: name and
+language, accent color, deck source and exclusions. Style, page structure
+and contracts stay the canon's (`method/view.md`).
+"""
+
+# Name of the repository in page titles and navigation.
+SIGLA = "sdr"
+
+# Language of the few labels the build writes by itself: "en" or "it".
+LINGUA = "en"
+
+# Accent color, unique among the method's adopters: it tells the views apart.
+ACCENTO = "#a21caf"
+
+# Descriptions of the stages on the home page, in this domain's words.
+DESCRIZIONI: dict[str, str] = {
+    "i1": "News from the market and findings to look at.",
+    "i2": "The market read against the records: the hardware watchlist.",
+    "i3": "Open verdicts, among them the alignment with the method.",
+    "o1": "Open work: the points the records leave to evaluate or measure.",
+    "o2": "Detail of the open tasks that need it.",
+    "o3": "What the records ask of the machines and of the desk: the sheets.",
+}
+
+# No deck yet: the README tells the story.
+DECK: str | None = None
+DECK_BUILDER: str | None = None
+CSS_LOCALI: list[str] = []
+
+# Everything in the registers and collections is public already on GitHub.
+ESCLUSE: list[str] = []
