@@ -20,7 +20,7 @@ criterion is not power or looks but **human-centered design**, in Donald
 Norman's sense. That means natural mapping between gestures and effects,
 feedback that keeps you oriented, one consistent model across layers,
 constraints that make mistakes cheap, and knowledge that is in the world and
-not only in your head. Record [0000](decisions/0000-human-centered-design.md)
+not only in your head. Record [0000](kb/0000-human-centered-design.md)
 explains how, and every other record applies it.
 
 ## Decisions, not a list
@@ -44,10 +44,11 @@ exactly what breaks muscle memory and makes work frustrating.
 
 ## How to read a record
 
-Each record in [`decisions/`](decisions/) has a status at the top
-(`proposed`, `accepted` or `superseded`, with the record that supersedes
-it). It also follows a fixed shape: context, decision, alternatives,
-consequences, and *revisit when*, then the records it connects to.
+The records live in [`kb/`](kb/), and the [catalog](kb/kb.md) lists them
+with their status. Each record has a status at the top (`proposed`,
+`accepted` or `superseded`, with the record that supersedes it). It also
+follows a fixed shape: context, decision, alternatives, consequences, and
+*revisit when*, then the records it connects to.
 
 Claims carry their provenance, because a choice is only as good as its
 evidence:
@@ -56,47 +57,44 @@ evidence:
 - **declared**: a vendor, reviewer or upstream project says so;
 - **derived**: computed from the two above.
 
-## Records
+## Where things are
 
-- [0000 — Human-centered design as the criterion](decisions/0000-human-centered-design.md) (proposed)
-- [0001 — A 34" 21:9 monitor at 2560×1080](decisions/0001-ultrawide-34-monitor.md) (proposed)
-- [0002 — Desktop compute: a laptop first, a mini PC only at the two poles](decisions/0002-desktop-compute.md) (proposed)
-- [0003 — Linux](decisions/0003-linux.md) (proposed)
-- [0004 — NixOS, with flakes and Home Manager](decisions/0004-nixos.md) (proposed)
-- [0005 — COSMIC desktop](decisions/0005-cosmic.md) (proposed)
-- [0006 — Terminal: foot with herdr](decisions/0006-terminal.md) (proposed)
-- [0007 — Firefox](decisions/0007-firefox.md) (proposed)
-- [0008 — Keyboard shortcuts](decisions/0008-keyboard-shortcuts.md) (proposed)
-
-The [shortcuts legend](sheets/shortcuts-legend.md) is the one-page sheet to
-print. Each [release](https://github.com/steledama/sdr/releases) of this
-repository is that sheet as a PDF:
-[download the latest](https://github.com/steledama/sdr/releases/latest/download/shortcuts-legend.pdf).
-
-The [customizations](sheets/customizations.md) are the shopping list:
-everything that differs from the defaults, grouped by program. Every line
-is a cost that each machine pays, so a choice weighs it.
-
-The [plan](o1/plan.md) is the open work: the points the records leave
-to evaluate or measure.
-
-The [hardware watchlist](hardware/watchlist.md) tracks the current
-candidates against the criteria of 0002.
+- **The records**, the reasons behind every choice: [`kb/`](kb/), starting
+  from the [catalog](kb/kb.md).
+- **The sheets**, what the records ask of each machine and of the desk:
+  the [customizations](o3/customizations.md), the shopping list of
+  everything that differs from the defaults, where every line is a cost
+  that each machine pays; and the [shortcuts legend](o3/shortcuts-legend.md),
+  the one-page sheet to print. Each
+  [release](https://github.com/steledama/sdr/releases) of this repository
+  is that sheet as a PDF:
+  [download the latest](https://github.com/steledama/sdr/releases/latest/download/shortcuts-legend.pdf).
+- **The market**, read against the records: the
+  [hardware watchlist](i2/watchlist.md) scores the current candidates
+  against the criteria of 0002.
+- **The open work**: the [plan](o1/plan.md), the points the records leave
+  to evaluate or measure.
 
 ## Method
 
 This repository follows a shared method, **cognitive artifact design**:
 a project is kept as a knowledge base, a cycle that evaluates and acts,
-and a membrane towards the world it is about. The method lives in
-[steledama/method](https://github.com/steledama/method), and on my
-machines a `method/` symlink exposes its nodes, with
-[`method/cognitive-artifact-design.md`](method/cognitive-artifact-design.md)
-as the entry point. Its canon is in Italian for now; this repository stays
-in English.
+and a membrane towards the world it is about. The method is published in
+[steledama/method](https://github.com/steledama/method), with
+[`cognitive-artifact-design`](https://github.com/steledama/method/blob/main/kb/cognitive-artifact-design.md)
+as the entry point. This repository reads it at `main`: on my development
+machine a `method/` symlink exposes the canon's nodes
+([`method/cognitive-artifact-design.md`](method/cognitive-artifact-design.md)),
+so it follows the canon as it changes instead of a tagged version. The
+canon is in Italian for now; this repository stays in English.
 
-Here the records in `decisions/` are the knowledge base. The two poles of
-the cycle are the registers [`goal.md`](goal.md), what this repository is
-for, and [`world.md`](world.md), the workstation it is about.
+The folders are the method's stages, seen in this domain: the records are
+the knowledge base (`kb/`), the sheets are the prescriptions that act on
+the machines (`o3/`), the watchlist is an interpretation of the market
+(`i2/`), the plan is the open work (`o1/`), and `i3/` holds the open
+verdicts, among them the alignment with the method. The two poles of the
+cycle are the registers [`goal.md`](goal.md), what this repository is for,
+and [`world.md`](world.md), the workstation it is about.
 
 ## License
 

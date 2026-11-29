@@ -4,7 +4,7 @@ status: proposed
 
 # 0004 — NixOS, with flakes and Home Manager
 
-- **Area:** distribution
+- **Area:** distribution, within the Linux of [0003](0003-linux.md)
 
 ## Context
 
@@ -124,4 +124,5 @@ rooted. In honesty, these would make me reconsider:
 
 Connections:
 
+- [0003 — Linux](0003-linux.md)
 - [0005 — COSMIC desktop](0005-cosmic.md)

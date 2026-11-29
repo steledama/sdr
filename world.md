@@ -25,7 +25,7 @@ Register of the World pole, twin of [`goal.md`](goal.md). Contract in
 - **The person in the chair** — the custodian, whose hours at the desk are
   the measure of every choice (record 0000).
 - **The hardware** — the monitor, the computers and the candidates on the
-  [watchlist](hardware/watchlist.md).
+  [watchlist](i2/watchlist.md).
 - **The machines** — the NixOS configurations that follow the records and
   declare their divergences: `nixos` for the home machines, which also
   coordinates the home group and reads `sdr`, and a separate configuration

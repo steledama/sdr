@@ -1,6 +1,10 @@
+---
+ciclo: runtime
+---
+
 # Shortcuts legend
 
-The one-page sheet for [0008](../decisions/0008-keyboard-shortcuts.md), which
+The one-page sheet for [0008](../kb/0008-keyboard-shortcuts.md), which
 gives the choices and their reasons.
 
 Rule: **without Shift** forward or do, **with Shift** back or undo.

@@ -1,7 +1,11 @@
+---
+ciclo: runtime
+---
+
 # Hardware watchlist
 
 Candidates scored against the criteria of
-[0002](../decisions/0002-desktop-compute.md). This is a market snapshot, not
+[0002](../kb/0002-desktop-compute.md). This is a market snapshot, not
 a decision: it is updated in place, and git keeps the history. Buying
 something becomes a decision record.
 

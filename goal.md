@@ -10,7 +10,7 @@ without repeating itself.
 
 ### 1. Every choice is a decision with its reasons
 
-Each choice in use has a record in `decisions/`: context, decision,
+Each choice in use has a record in `kb/`: context, decision,
 alternatives, consequences and *revisit when*, with claims marked
 **measured**, **declared** or **derived**. Dropped options stay in the
 record, with why they were dropped, so they are not tried again.
@@ -21,8 +21,8 @@ record, with why they were dropped, so they are not tried again.
 
 ### 2. The sheets say what the records decide
 
-The [customizations](sheets/customizations.md) and the
-[shortcuts legend](sheets/shortcuts-legend.md) summarize the records, and
+The [customizations](o3/customizations.md) and the
+[shortcuts legend](o3/shortcuts-legend.md) summarize the records, and
 the printed legend is the latest release.
 
 - **Signals**: the pre-commit check of both sheets against the records

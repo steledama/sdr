@@ -54,7 +54,7 @@ Two observations shape this record:
 ## Criteria
 
 These are ordered by weight, and each candidate in the
-[watchlist](../hardware/watchlist.md) is scored against them:
+[watchlist](../i2/watchlist.md) is scored against them:
 
 1. **Sustained power without throttling.** The ratio between the chip's
    power and the box's cooling matters more than the chip's name. What
@@ -106,4 +106,4 @@ These are ordered by weight, and each candidate in the
 Connections:
 
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
-- [Hardware watchlist](../hardware/watchlist.md)
+- [Hardware watchlist](../i2/watchlist.md)

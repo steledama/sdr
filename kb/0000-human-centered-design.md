@@ -47,7 +47,7 @@ means these principles:
   upgrade into one command ([0004](0004-nixos.md)).
 - **Knowledge in the head and in the world.** Shortcuts become muscle memory,
   which is knowledge in the head: fast, but fragile when machines differ. So
-  they are also put in the world: a one-page [legend](../sheets/shortcuts-legend.md)
+  they are also put in the world: a one-page [legend](../o3/shortcuts-legend.md)
   to print, and a repository that makes the machines agree. A divergence
   between home and work is not a matter of taste. It breaks knowledge in the
   head.
@@ -93,6 +93,6 @@ Connections:
 - [0005 — COSMIC desktop](0005-cosmic.md)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
-- [Shortcuts legend](../sheets/shortcuts-legend.md)
+- [Shortcuts legend](../o3/shortcuts-legend.md)
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
 - [0002 — Desktop compute: a laptop first, a mini PC only at the two poles](0002-desktop-compute.md)

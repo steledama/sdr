@@ -1,0 +1,15 @@
+# Records
+
+The catalog of the knowledge base. Every node here is a decision record,
+numbered in the order it was written; the number is the record's stable
+name, and its status is the one in its frontmatter.
+
+- [0000 — Human-centered design as the criterion](0000-human-centered-design.md) (proposed)
+- [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md) (proposed)
+- [0002 — Desktop compute: a laptop first, a mini PC only at the two poles](0002-desktop-compute.md) (proposed)
+- [0003 — Linux](0003-linux.md) (proposed)
+- [0004 — NixOS, with flakes and Home Manager](0004-nixos.md) (proposed)
+- [0005 — COSMIC desktop](0005-cosmic.md) (proposed)
+- [0006 — Terminal: foot with herdr](0006-terminal.md) (proposed)
+- [0007 — Firefox](0007-firefox.md) (proposed)
+- [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md) (proposed)

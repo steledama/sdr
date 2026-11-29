@@ -30,7 +30,7 @@ same combination wherever the meaning is the same.** Moving from the
 terminal to the browser, the same gestures do the same things. Everything
 else stays standard, so any default documentation still applies.
 
-The single page to print is the [shortcuts legend](../sheets/shortcuts-legend.md).
+The single page to print is the [shortcuts legend](../o3/shortcuts-legend.md).
 
 ### Three kinds of shortcut
 
@@ -211,5 +211,5 @@ Connections:
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
 - [0007 — Firefox](0007-firefox.md)
-- [Shortcuts legend](../sheets/shortcuts-legend.md)
+- [Shortcuts legend](../o3/shortcuts-legend.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)

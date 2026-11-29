@@ -1,0 +1,7 @@
+# Profile for the canon's kb_tools: this knowledge base is in English and
+# its nodes are decision records, whose lifecycle stands in for maturity.
+connections = "Connections"
+
+[maturity]
+key = "status"
+values = ["proposed", "accepted", "superseded"]
