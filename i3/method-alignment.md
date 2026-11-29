@@ -15,6 +15,11 @@ and the verdict on the alignment, updated in place; the history of the
 reviews is the git history of this file. `sdr` reads the canon at `main`
 through the `method/` symlink, without a tag.
 
+The prescription `canone-pubblicato-nel-readme` is taken in (recepita) at
+`925fb8b`: the README's «Method» section links the published canon and
+declares the version read, `main` through the symlink, and the catalog
+has moved from the README to `kb/kb.md`.
+
 ## Adaptations
 
 - **The records are the nodes.** Every node in `kb/` is a numbered
