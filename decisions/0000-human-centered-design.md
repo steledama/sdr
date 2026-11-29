@@ -1,6 +1,9 @@
+---
+status: proposed
+---
+
 # 0000 — Human-centered design as the criterion
 
-- **Status:** proposed
 - **Area:** principles
 
 ## Context
@@ -84,3 +87,12 @@ means these principles:
   representation and cognitive artifacts.
 - Donald Norman, "Signifiers, not affordances", *Interactions* 15(6), 2008
   ([author's text](https://jnd.org/signifiers-not-affordances/)).
+
+Connections:
+
+- [0005 — COSMIC desktop](0005-cosmic.md)
+- [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
+- [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
+- [Shortcuts legend](../sheets/shortcuts-legend.md)
+- [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
+- [0002 — Desktop compute: a laptop first, a mini PC only at the two poles](0002-desktop-compute.md)

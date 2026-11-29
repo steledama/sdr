@@ -1,6 +1,9 @@
+---
+status: proposed
+---
+
 # 0003 — Linux
 
-- **Status:** proposed
 - **Area:** operating system
 
 ## Context
@@ -69,3 +72,8 @@ I cannot honestly imagine it. The only thing that would make me reconsider
 is the kitchen closing: if the open-source ecosystem lost the ability to run
 on the hardware I can buy, for example because of locked bootloaders
 becoming the norm.
+
+Connections:
+
+- [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
+- [0002 — Desktop compute: a laptop first, a mini PC only at the two poles](0002-desktop-compute.md)

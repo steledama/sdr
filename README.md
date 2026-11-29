@@ -30,8 +30,11 @@ in the spirit of
 [Architecture Decision Records](https://adr.github.io/): the context, the
 alternatives considered, the choice, its consequences, and what would make
 me change my mind. Every choice here came out of years of trying things.
-None of them is meant to last forever: when a better option shows up, a new
-record supersedes the old one, and the old one stays as history.
+None of them is meant to last forever. A record is refined in place as the
+choice matures, and what was tried and dropped stays in it, with the
+reason, so it is not tried again. When a better option replaces the choice
+itself, a new record supersedes the old one, and the old one stays as
+history.
 
 It is also the single source of truth for my own machines. My NixOS
 configurations, at home and at work, follow these records. Each
@@ -41,9 +44,10 @@ exactly what breaks muscle memory and makes work frustrating.
 
 ## How to read a record
 
-Each record in [`decisions/`](decisions/) has a status (`proposed`,
-`accepted` or `superseded by NNNN`). It also follows a fixed shape:
-context, decision, alternatives, consequences, and *revisit when*.
+Each record in [`decisions/`](decisions/) has a status at the top
+(`proposed`, `accepted` or `superseded`, with the record that supersedes
+it). It also follows a fixed shape: context, decision, alternatives,
+consequences, and *revisit when*, then the records it connects to.
 
 Claims carry their provenance, because a choice is only as good as its
 evidence:
@@ -78,6 +82,21 @@ screenshots.
 
 The [hardware watchlist](hardware/watchlist.md) tracks the current
 candidates against the criteria of 0002.
+
+## Method
+
+This repository follows a shared method, **cognitive artifact design**:
+a project is kept as a knowledge base, a cycle that evaluates and acts,
+and a membrane towards the world it is about. The method lives in
+[steledama/method](https://github.com/steledama/method), and on my
+machines a `method/` symlink exposes its nodes, with
+[`method/cognitive-artifact-design.md`](method/cognitive-artifact-design.md)
+as the entry point. Its canon is in Italian for now; this repository stays
+in English.
+
+Here the records in `decisions/` are the knowledge base. The two poles of
+the cycle are the registers [`goal.md`](goal.md), what this repository is
+for, and [`world.md`](world.md), the workstation it is about.
 
 ## License
 

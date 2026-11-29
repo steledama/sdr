@@ -1,6 +1,9 @@
+---
+status: proposed
+---
+
 # 0002 — Desktop compute: a laptop first, a mini PC only at the two poles
 
-- **Status:** proposed
 - **Area:** hardware, compute
 
 ## Context
@@ -99,3 +102,8 @@ These are ordered by weight, and each candidate in the
 - Strix Halo successors, or a competitor, bring pole A clearly below the
   price of a gaming tower.
 - My needs change, for example local models becoming part of daily work.
+
+Connections:
+
+- [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
+- [Hardware watchlist](../hardware/watchlist.md)

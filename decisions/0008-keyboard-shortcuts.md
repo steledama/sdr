@@ -1,6 +1,9 @@
+---
+status: proposed
+---
+
 # 0008 — Keyboard shortcuts
 
-- **Status:** proposed
 - **Area:** workflow
 
 ## Context
@@ -200,3 +203,13 @@ gain:
   browser means new free combinations and new collisions.
 - COSMIC's shortcuts become declarable, or Firefox stabilizes or drops
   `about:keyboard`.
+
+Connections:
+
+- [0005 — COSMIC desktop](0005-cosmic.md)
+- [0006 — Terminal: foot with herdr](0006-terminal.md)
+- [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
+- [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
+- [0007 — Firefox](0007-firefox.md)
+- [Shortcuts legend](../sheets/shortcuts-legend.md)
+- [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)

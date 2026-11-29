@@ -1,6 +1,9 @@
+---
+status: proposed
+---
+
 # 0007 — Firefox
 
-- **Status:** proposed
 - **Area:** browser
 
 ## Context
@@ -70,3 +73,8 @@ in profiles, one for home and one for work.
 - Chromium lets keys be bound to its own commands, or Firefox drops
   `about:keyboard`.
 - Memory becomes a real limit on the machines I use.
+
+Connections:
+
+- [0002 — Desktop compute: a laptop first, a mini PC only at the two poles](0002-desktop-compute.md)
+- [0006 — Terminal: foot with herdr](0006-terminal.md)

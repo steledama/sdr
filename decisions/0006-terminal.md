@@ -1,6 +1,9 @@
+---
+status: proposed
+---
+
 # 0006 — Terminal: foot with herdr
 
-- **Status:** proposed
 - **Area:** terminal emulator, terminal multiplexer
 
 ## Context
@@ -137,3 +140,10 @@ blue, muted, everywhere.
 - TUIOS matures and proves that a bigger scope does not cost reliability.
 - foot falls behind on a terminal feature I need, such as a graphics
   protocol for an agent's images.
+
+Connections:
+
+- [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
+- [0005 — COSMIC desktop](0005-cosmic.md)
+- [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
+- [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)

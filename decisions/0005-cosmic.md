@@ -1,6 +1,9 @@
+---
+status: proposed
+---
+
 # 0005 — COSMIC desktop
 
-- **Status:** proposed
 - **Area:** desktop environment
 
 ## Context
@@ -129,3 +132,10 @@ generated rather than hand-written (**derived** from its form).
 - A window manager grows a complete, homogeneous environment around it, for
   example Niri with a mature shell, while keeping its workflow.
 - GNOME or KDE get native, first-class tiling and become noticeably lighter.
+
+Connections:
+
+- [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
+- [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
+- [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
+- [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)

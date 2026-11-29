@@ -1,6 +1,9 @@
+---
+status: proposed
+---
+
 # 0004 — NixOS, with flakes and Home Manager
 
-- **Status:** proposed
 - **Area:** distribution
 
 ## Context
@@ -118,3 +121,7 @@ rooted. In honesty, these would make me reconsider:
 - The Nix project or community splits in a way that stalls nixpkgs.
 - Another system offers the same three properties (replicable, descriptive,
   atomic, for system and user space together) with a clearly simpler model.
+
+Connections:
+
+- [0005 — COSMIC desktop](0005-cosmic.md)

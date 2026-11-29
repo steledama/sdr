@@ -1,6 +1,9 @@
+---
+status: proposed
+---
+
 # 0001 — A 34" 21:9 monitor at 2560×1080
 
-- **Status:** proposed
 - **Area:** hardware, display
 
 ## Context
@@ -91,3 +94,9 @@ Pixel density of each option (**derived** from size and resolution):
 - My work stops involving several side-by-side contexts.
 - Another form factor (a larger curved panel, or a different desk layout)
   keeps the "one surface" property while adding something I miss.
+
+Connections:
+
+- [0005 — COSMIC desktop](0005-cosmic.md)
+- [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
+- [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
