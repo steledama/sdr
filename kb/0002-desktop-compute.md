@@ -92,6 +92,8 @@ These are ordered by weight, and each candidate in the
   clear need: local AI and gaming (pole A), or an always-on quiet desktop or
   server (pole B).
 - The watchlist must be kept current, because candidates age within months.
+- Pole B has a concrete use: the always-on home server of
+  [0009](0009-home-server-k17.md).
 - Pole A replaces the gaming tower only if its GPU is enough for the games
   my children actually play. *[to verify]*
 
@@ -107,3 +109,4 @@ Connections:
 
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
 - [Hardware watchlist](../i2/watchlist.md)
+- [0009 — Home server: a GMKtec K17 with Lunar Lake at pole B](0009-home-server-k17.md)

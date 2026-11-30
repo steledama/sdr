@@ -19,14 +19,16 @@ measurement. Two of them wait for upstream projects to mature.
 | runtime | 1    | Evaluate the CHUWI MiniBook X U300            | —    |
 | runtime | 1    | Declare COSMIC's settings in Nix              | w1   |
 | runtime | 1    | Evaluate TUIOS as an alternative to herdr     | w2   |
+| runtime | 1    | Buy the K17 and measure it on Linux           | p1   |
 
 - Larger ultrawides: [0001](../kb/0001-ultrawide-34-monitor.md).
 - Pole A's GPU: [0002](../kb/0002-desktop-compute.md).
 - CHUWI MiniBook: [watchlist](../i2/watchlist.md).
 - COSMIC in Nix: [0005](../kb/0005-cosmic.md).
 - TUIOS: [0006](../kb/0006-terminal.md).
+- K17: [0009](../kb/0009-home-server-k17.md), the points marked to verify.
 
-Waits:
+Waits and pauses:
 
 - **w1** — COSMIC's settings cannot yet be declared reliably in Nix.
   arrival: a COSMIC or Home Manager release that supports them, seen in a
@@ -36,3 +38,8 @@ Waits:
 - **w2** — TUIOS must prove that its bigger scope does not cost
   reliability. arrival: a TUIOS release that the custodian finds worth a
   try. by: 2027-05.
+- **p1** — the K17 is the current choice, not yet bought. arrival: the
+  custodian buys it and it is on the desk. Then measure idle power at the
+  wall, noise and the I226-V under Linux, move 0009 to `accepted`, and
+  close this row together with `w5` in the `nixos` plan («Server di casa su
+  un mini PC al posto di neve»). by: 2027-01.

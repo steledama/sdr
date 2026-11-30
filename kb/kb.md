@@ -13,3 +13,4 @@ name, and its status is the one in its frontmatter.
 - [0006 — Terminal: foot with herdr](0006-terminal.md) (proposed)
 - [0007 — Firefox](0007-firefox.md) (proposed)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md) (proposed)
+- [0009 — Home server: a GMKtec K17 with Lunar Lake at pole B](0009-home-server-k17.md) (proposed)

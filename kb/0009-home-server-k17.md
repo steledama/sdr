@@ -1,0 +1,143 @@
+---
+status: proposed
+---
+
+# 0009 — Home server: a GMKtec K17 with Lunar Lake at pole B
+
+- **Area:** hardware, compute
+
+## Context
+
+Two machines at home do jobs they are not suited for. `deck`, the MiniBook
+X with an Intel N150 (see [0002](0002-desktop-compute.md)), is both my
+laptop and the home server: the WireGuard endpoint with NAT to the LAN,
+scan-to-FTP for the Ricoh printer, the served views and the always-on
+Syncthing node. `neve`, an i5-6600 desktop, draws a lot of power for a bit
+of web browsing and scanning.
+
+One always-on box takes over both roles: the server jobs of `deck` and the
+light desktop use of `neve`. `deck` goes back to being only a laptop, and
+`neve` retires. This is pole B of 0002: cool, quiet, a few watts at idle.
+
+On top of 0002's criteria, I set these:
+
+- **A successor of the N150**, not another N150.
+- **NVMe storage only.** No SATA, and preferably no soldered UFS: the
+  system goes on NVMe anyway, so UFS would be a part paid for and never
+  used.
+- **Efficiency first.** It runs 24/7 for as many years as possible, so
+  the platform's energy efficiency and cooling matter more than modular
+  memory or a lower price. Soldered memory is acceptable in exchange for
+  a more modern, more efficient platform.
+- **16 GB of memory or more**, a wired network card with a mature Linux
+  driver, and a kernel I already run.
+
+## Decision
+
+**A GMKtec NucBox K17 with an Intel Core Ultra 5 226V (Lunar Lake),
+16 GB LPDDR5X-8533 and a 512 GB SSD**, at €549.99 on GMKtec's European
+store, shipped free from its EU warehouse with a two-year warranty, or
+about €610 on Amazon Italy with a coupon (November 2026, **declared**).
+Not bought yet: this record is the current choice.
+
+- **Platform.** Lunar Lake (2024): 4 P-cores and 4 E-cores, Arc 130V,
+  memory on the package. Three power modes: 20 W silent, 25 W balanced,
+  35 W performance, 37 W peak (**declared**, GMKtec). Far above the N150
+  on both CPU and GPU.
+- **Idle power and noise.** 4.7–9.6 W at idle and 25.3–26.1 dB(A) against
+  a room floor of 25.1 dB(A) (**declared**, Notebookcheck); under 7 W at
+  idle (**declared**, PCWorld). Under load, 27.4–28.6 dB(A)
+  (**declared**, Notebookcheck). Both measured on Windows.
+- **Storage.** Two M.2 2280 slots, one PCIe 5.0 x4 with the SSD and one
+  PCIe 4.0 x2; no soldered storage and no SATA (**declared**, GMKtec).
+- **Network.** One 2.5 GbE port on an Intel I226-V (**declared**,
+  GMKtec), driven by `igc`, in the mainline kernel for years. One port is
+  enough for a WireGuard endpoint behind the router. Wi-Fi 6E, chip not
+  named.
+- **Server features.** Auto Power-On after a power cut, and Wake on LAN
+  (**declared**, GMKtec).
+- **Kernel.** Lunar Lake has been in the mainline kernel for about two
+  years, and my machines already run 7.3.
+
+## Alternatives
+
+Scored against the [watchlist](../i2/watchlist.md), November 2026:
+
+- **GMKtec K13, Core Ultra 7 256V**: the same platform in GMKtec's
+  previous, smaller box, with a faster chip, but it costs more on the same
+  store and its fan is audible under long load (**declared**, PCWorld).
+- **NiPoGi E3B, Ryzen 7 7736U, 24 GB LPDDR5** (€513): the best cheaper
+  option, with one memory size more. But Zen 3+ (2022–23) is less
+  efficient than Lunar Lake, and the Ethernet chip is not stated. The
+  chassis is quiet and frugal in other versions: 3.1–4.2 W at idle on
+  Linux with a 5700U (**declared**, number13), 6–7 W with a 7730U
+  (**declared**, note.com).
+- **BMAX B11 Pro, Core Ultra 5 115U** (€500): Meteor Lake (2023–24),
+  16 GB of slow LPDDR5-4400, Ethernet chip not stated, an unused SATA bay,
+  and no independent test found.
+- **Wildcat Lake** (Core 3 304, Core 5 320): the newest and lowest-power
+  Intel platform, but at the K17's price it gives far less. The ACEMAGIC
+  K5 with a Core 5 320 costs €599 for 2 P-cores; the Core 3 304 variants
+  ship with 12 GB, as does GMKtec's M3S (**declared**). The Minisforum M2 Air-304 barebone
+  (dual Intel I226-V, one SO-DIMM) is the cheap way in, if it is found in
+  euros.
+- **Beelink EQi** (Core 3 304): every configuration has 512 GB of
+  soldered UFS 3.1 (**declared**, Notebookcheck). It is the only
+  Wildcat Lake box with an idle measured on Linux: 4.0–5.7 W
+  (**declared**, CNX Software).
+- **AMD Zen 3 and Zen 3+ at U class** (5400U, 7330U, 7430U, 7730U,
+  6850U): mature, with modular memory and dual 2.5 GbE, but older and
+  less efficient. GMKtec's M5 Ultra with a 7730U costs more than the K17
+  in the same shop (€650.96).
+- **H- and HS-class chips** (7640HS, 6650H, 8945HS, H 255, 220H, 285H):
+  the capped middle that 0002 rejects.
+- **Old or low-end platforms** (Ryzen 5 3500U, Ryzen 3 3200G, Coffee
+  Lake, Ice Lake, N95, Celeron): not a step up from the N150. The wo-we
+  boxes are also from a brand with little support behind it.
+- **AMD Krackan** (Ryzen AI 5 340): 2.7 W at idle in a laptop
+  (**declared**, Jeff Geerling, Framework 13), but a 28 W chip that mini
+  PCs configure higher, and no mini PC measurement found. The AMD
+  platform to watch.
+
+## Consequences
+
+- One always-on box replaces two machines, and `deck` becomes only a
+  laptop. The execution is in the home configuration repository.
+- The memory is soldered: 16 GB is forever. It is the minimum I set, and
+  enough for server jobs and the web (**derived**, from `deck`'s daily
+  use with 16 GB). The 32 GB version comes only with 1 TB or more, is
+  listed at €829.99, €280 more than 16 GB with 512 GB, and is sold out
+  (**declared**, GMKtec store, November 2026).
+- The efficiency premium is not paid back in electricity: 3 W less at
+  idle, around the clock, is about 26 kWh, or about €8, a year at
+  €0.30/kWh (**derived**). It is paid back in heat, noise and lifetime.
+- To measure once it arrives: idle power at the wall under Linux, noise,
+  and whether the I226-V works without tuning. *[to verify]*
+
+## Revisit when
+
+- The measured idle on Linux is well above 7 W, or the fan is audible
+  at idle.
+- The price moves far from €550 before buying, or the 32 GB version is
+  back in stock close to it.
+- A Wildcat Lake or Krackan box reaches the K17's CPU at lower power and
+  price.
+
+## Sources
+
+- [Notebookcheck — GMKtec NucBox K17 review](https://www.notebookcheck.net/GMKtec-NucBox-K17-Review-Just-how-quiet-an-Intel-Core-Ultra-mini-PC-can-be.1333605.0.html)
+- [GMKtec — NucBox K17 on the European store](https://de.gmktec.com/it/products/gmktec-nucbox-k17-intel%C2%AE-core%E2%84%A2-ultra-5-226v)
+- [PCWorld — GMKtec NucBox K17 review](https://www.pcworld.com/article/3223786/gmktec-nucbox-k17-review.html)
+- [number13 — NiPoGi E3B with Ryzen 7 5700U, on Linux](https://en.number13.de/nipogi-e3b-with-amd-ryzen-7-5700u-review-good-all-rounder-in-the-right-configuration/)
+- [note.com — NiPoGi E3B with Ryzen 7 7730U](https://note.com/mizneko/n/nc0934a898534?hl=en)
+- [Notebookcheck — Beelink EQi with UFS storage](https://www.notebookcheck.net/Beelink-launches-affordable-Wildcat-Lake-mini-PC-with-phone-grade-storage.1334958.0.html)
+- [CNX Software — Beelink EQi on Ubuntu 26.04](https://www.cnx-software.com/2026/07/19/beelink-eqi-304-review-part-3-ubuntu-26-04-on-a-wildcat-lake-mini-pc/)
+- [Notebookcheck — ACEMAGIC K5 with Core 5 320](https://notebookcheck.net/Acemagic-upgrades-its-affordable-K5-mini-PC-with-faster-Intel-configuration.1435006.0.html)
+- [StarryHope — ACEMAGIC Kron K5](https://www.starryhope.com/minipcs/models/acemagic-kron-k5/)
+- [Igor'sLAB — Minisforum M2 Air-304](https://www.igorslab.de/en/minisforum-m2-air-304-047-liter-mini-pc-wildcat-lake-usb4-dual-25gbe/)
+- [Jeff Geerling — Framework 13 with Ryzen AI 5 340](https://github.com/geerlingguy/sbc-reviews/issues/90)
+
+Connections:
+
+- [0002 — Desktop compute: a laptop first, a mini PC only at the two poles](0002-desktop-compute.md)
+- [Hardware watchlist](../i2/watchlist.md)
