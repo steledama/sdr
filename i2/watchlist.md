@@ -40,7 +40,7 @@ them.
     a coupon; 32 GB only with 1 TB or more, from €829.99, sold out
     (**declared**).
   - Weak points: 16 GB soldered, one Ethernet port.
-  - Verdict: the current pole-B choice for the home server, see
+  - Verdict: bought on 2026-12-01 for the home server, see
     [0009](../kb/0009-home-server-k17.md).
 - **NiPoGi E3B** (AMD Ryzen 7 7736U, Zen 3+, 24 GB LPDDR5)
   - About €513 (**declared**). The same chassis idles at 3.1–4.2 W on

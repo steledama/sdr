@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # 0009 — Home server: a GMKtec K17 with Lunar Lake at pole B
@@ -38,7 +38,8 @@ On top of 0002's criteria, I set these:
 16 GB LPDDR5X-8533 and a 512 GB SSD**, at €549.99 on GMKtec's European
 store, shipped free from its EU warehouse with a two-year warranty, or
 about €610 on Amazon Italy with a coupon (November 2026, **declared**).
-Not bought yet: this record is the current choice.
+Bought on 2026-12-01 on GMKtec's European store at €549.99, with a
+Bluetooth keyboard included; ordered, not yet shipped.
 
 - **Platform.** Lunar Lake (2024): 4 P-cores and 4 E-cores, Arc 130V,
   memory on the package. Three power modes: 20 W silent, 25 W balanced,
@@ -53,7 +54,16 @@ Not bought yet: this record is the current choice.
 - **Network.** One 2.5 GbE port on an Intel I226-V (**declared**,
   GMKtec), driven by `igc`, in the mainline kernel for years. One port is
   enough for a WireGuard endpoint behind the router. Wi-Fi 6E, chip not
-  named.
+  named. The house has a precedent on the same driver: `game`'s I225-V
+  rev 02 periodically hangs in transmission (NETDEV WATCHDOG, adapter
+  resets every 30–40 s, link drops), with ASPM, EEE, firmware, offloads
+  and kernel ruled out, and the fault seen on Windows too; the most
+  likely cause is that hardware revision, not `igc` (**declared**, home
+  configuration repository, hardware inventory). The I226-V is a later
+  chip, but the K17's single port is also the LAN gateway, so it is
+  verified before the endpoint moves. Its revision cannot be chosen, and
+  a second port on another Intel chip would stay on `igc`, so neither
+  changes the choice.
 - **Server features.** Auto Power-On after a power cut, and Wake on LAN
   (**declared**, GMKtec).
 - **Kernel.** Lunar Lake has been in the mainline kernel for about two
@@ -112,14 +122,22 @@ Scored against the [watchlist](../i2/watchlist.md), November 2026:
   idle, around the clock, is about 26 kWh, or about €8, a year at
   €0.30/kWh (**derived**). It is paid back in heat, noise and lifetime.
 - To measure once it arrives: idle power at the wall under Linux, noise,
-  and whether the I226-V works without tuning. *[to verify]*
+  and whether the I226-V works without tuning: no NETDEV WATCHDOG and
+  `tx_timeout_count` at zero for days. *[to verify]*
+- The I226-V check closes within the return window, probably the EU
+  minimum of 14 days from delivery, to confirm with GMKtec: a fault
+  there means a return, not a box kept. *[to verify]*
+- A USB 2.5 GbE adapter outside `igc` (Realtek RTL8156B, driver
+  `r8152`, mainline) is the spare port for the gateway, about €20
+  (**derived**).
 
 ## Revisit when
 
 - The measured idle on Linux is well above 7 W, or the fan is audible
   at idle.
-- The price moves far from €550 before buying, or the 32 GB version is
-  back in stock close to it.
+- The I226-V hangs in transmission (NETDEV WATCHDOG, `tx_timeout`):
+  return it within the window, or after it make the USB adapter the
+  main port.
 - A Wildcat Lake or Krackan box reaches the K17's CPU at lower power and
   price.
 
