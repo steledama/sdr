@@ -4,22 +4,24 @@ cycle: runtime
 
 # Customizations
 
-The shopping list: everything that differs from the defaults, grouped by
-program. Each line is a cost that every machine pays, so a new
-customization has to be worth it (see
+The shopping list: every non-default setting that a record motivates,
+grouped by program. Host-local preferences (tiling gaps, active hint,
+density, dock, terminal font or scrollback) stay out. Each line is a cost
+that every machine pays, so a new customization has to be worth it (see
 [0008](../kb/0008-keyboard-shortcuts.md) for the three kinds).
 
 - **Manual (M):** a checklist to redo by hand on every machine or profile.
 - **Declared (D):** a check that the NixOS configuration still matches.
 
-Defaults are not listed: they cost nothing.
+Defaults are not listed, even those a record keeps on purpose, such as
+COSMIC's vertical workspaces ([0005](../kb/0005-cosmic.md)): they cost
+nothing.
 
-## COSMIC — 4, all manual
+## COSMIC — 3, all manual
 
 | Customization                                        | Kind | Where                             | Record                                         |
 | ---------------------------------------------------- | ---- | --------------------------------- | ---------------------------------------------- |
 | Panel vertical on the left, workspaces in the middle | M    | COSMIC Settings, panel           | [0005](../kb/0005-cosmic.md)                   |
-| Workspaces vertical                                  | M    | COSMIC Settings, workspaces      | [0005](../kb/0005-cosmic.md)                   |
 | foot as the default terminal                         | M    | COSMIC Settings, default apps    | [0005](../kb/0005-cosmic.md)                   |
 | `Super + Shift + O` turns the screen off             | M    | COSMIC Settings, custom shortcut | [0008](../kb/0008-keyboard-shortcuts.md)        |
 
@@ -48,4 +50,4 @@ The split-view pair counts as two manual keys, one per command.
 
 ## Totals
 
-6 manual, 8 declared.
+5 manual, 8 declared.

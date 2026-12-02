@@ -58,9 +58,10 @@ management makes the imperative way antiquated.
 - **No dependency hell.** Each package lives in its own path in the store,
   so several versions can coexist. Software can be tried without installing
   it (`nix run`), and development environments are declared per project.
-- **Mixed release channels.** The system can stay on a stable base while a
-  few packages, such as fast-moving AI agents, follow a separate, newer
-  channel and update on their own (**measured**).
+- **Independent update cadences.** Separate inputs, each with its own
+  lock, let a few packages, such as fast-moving AI agents, update on their
+  own: at home both follow nixos-unstable, the system is updated weekly and
+  the agents daily (**measured**).
 - **The largest package collection.** nixpkgs is one of the largest and
   freshest software repositories of any distribution (**declared**,
   Repology).

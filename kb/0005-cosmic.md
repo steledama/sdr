@@ -70,7 +70,9 @@ at both levels. It works well even on a 16:10 laptop screen
 
 ### Workspaces: vertical, never horizontal
 
-*Kind:* manual, in COSMIC's settings.
+*Kind:* none: vertical workspaces are COSMIC's default, kept on purpose,
+so they cost no setup (**measured**: no home machine stores the setting).
+They are recorded here because the choice is what must not change.
 
 Picture the opposite: a vertical widget while the workspaces slide
 horizontally. The widget says "up and down", the screen moves left and

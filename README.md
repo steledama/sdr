@@ -63,7 +63,7 @@ evidence:
   from the [catalog](kb/kb.md).
 - **The sheets**, what the records ask of each machine and of the desk:
   the [customizations](o3/customizations.md), the shopping list of
-  everything that differs from the defaults, where every line is a cost
+  every non-default setting a record motivates, where every line is a cost
   that each machine pays; and the [shortcuts legend](o3/shortcuts-legend.md),
   the one-page sheet to print. Each
   [release](https://github.com/steledama/sdr/releases) of this repository
