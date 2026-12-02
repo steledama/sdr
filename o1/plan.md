@@ -20,6 +20,7 @@ measurement. Two of them wait for upstream projects to mature.
 | runtime | 1    | Declare COSMIC's settings in Nix              | w1   |
 | runtime | 1    | Evaluate TUIOS as an alternative to herdr     | w2   |
 | runtime | 1    | Measure the K17 on Linux                      | p1   |
+| runtime | 1    | Decide the home switch, record 0010           | w3   |
 
 - Larger ultrawides: [0001](../kb/0001-ultrawide-34-monitor.md).
 - Pole A's GPU: [0002](../kb/0002-desktop-compute.md).
@@ -27,6 +28,8 @@ measurement. Two of them wait for upstream projects to mature.
 - COSMIC in Nix: [0005](../kb/0005-cosmic.md).
 - TUIOS: [0006](../kb/0006-terminal.md).
 - K17: [0009](../kb/0009-home-server-k17.md), the points marked to verify.
+- Home switch: requirements forwarded by `nixos` (8 ports, 2.5G for luna
+  and game, unmanaged); the record waits for w3.
 
 Waits and pauses:
 
@@ -44,3 +47,9 @@ Waits and pauses:
   closes within the return window (probably 14 days from delivery, to
   confirm). Close this row together with `w5` in the `nixos` plan
   («Server di casa su un mini PC al posto di neve»). by: 2027-01.
+- **w3** — whether `game`'s I225-V drops its link because of the card or
+  of the switch: `nixos` counts the drops with the current switch, then
+  with a D-Link DGS-1005D in front of `game` (its `o2/switch-di-casa.md`,
+  commit b762c79). arrival: the outcome, forwarded from `nixos`. If the
+  drops stay with the D-Link, 2.5G for `game` is worth only its speed, not
+  a cure. by: 2027-01.
