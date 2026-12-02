@@ -33,7 +33,7 @@ Waits and pauses:
 - **w1** — COSMIC's settings cannot yet be declared reliably in Nix.
   arrival: a COSMIC or Home Manager release that supports them, seen in a
   session. Execution: the `nixos` task «COSMIC dichiarato in Nix» (its
-  w4); when it closes, this row goes and the four COSMIC lines in
+  w4); when it closes, this row goes and the three COSMIC lines in
   `o3/customizations.md` become declared. by: 2027-05.
 - **w2** — TUIOS must prove that its bigger scope does not cost
   reliability. arrival: a TUIOS release that the custodian finds worth a
