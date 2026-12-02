@@ -50,6 +50,8 @@ Waits and pauses:
 - **w3** — whether `game`'s I225-V drops its link because of the card or
   of the switch: `nixos` counts the drops with the current switch, then
   with a D-Link DGS-1005D in front of `game` (its `o2/switch-di-casa.md`,
-  commit b762c79). arrival: the outcome, forwarded from `nixos`. If the
-  drops stay with the D-Link, 2.5G for `game` is worth only its speed, not
-  a cure. by: 2027-01.
+  commit b762c79). arrival: the outcome, forwarded from `nixos`. Traffic
+  between luna and `game` is light (the custodian, 2026-12-02), so speed
+  alone does not justify a new switch: if the drops stay with the D-Link,
+  the cause is the card and the current switch stays, recorded in 0010 as
+  the choice. by: 2027-01.
