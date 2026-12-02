@@ -20,7 +20,7 @@ measurement. Two of them wait for upstream projects to mature.
 | runtime | 1    | Declare COSMIC's settings in Nix              | w1   |
 | runtime | 1    | Evaluate TUIOS as an alternative to herdr     | w2   |
 | runtime | 1    | Measure the K17 on Linux                      | p1   |
-| runtime | 1    | Decide the home switch, record 0010           | w3   |
+| runtime | 1    | Decide switch or card for `game`, record 0010 | w3   |
 
 - Larger ultrawides: [0001](../kb/0001-ultrawide-34-monitor.md).
 - Pole A's GPU: [0002](../kb/0002-desktop-compute.md).
@@ -53,5 +53,8 @@ Waits and pauses:
   commit b762c79). arrival: the outcome, forwarded from `nixos`. Traffic
   between luna and `game` is light (the custodian, 2026-12-02), so speed
   alone does not justify a new switch: if the drops stay with the D-Link,
-  the cause is the card and the current switch stays, recorded in 0010 as
-  the choice. by: 2027-01.
+  the cause is the card, the current switch stays, and the remedy is a
+  network card for `game` outside `igc` (PCIe RTL8125B on `r8169`, or the
+  USB RTL8156B on `r8152` that 0009 names as luna's spare), bought and
+  fitted by `nixos`; 0010 records that choice instead of a switch.
+  by: 2027-01.
