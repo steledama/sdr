@@ -1,8 +1,8 @@
 ---
 cycle: dev
 objective: S
-method_commit: 307c431ff8543bbbaad9f9abffea9e3e9e5a3334
-reviewed_at: 2026-11-29
+method_commit: 2266d2b9b911c582f1555c98e5ebdb87c8697bdc
+reviewed_at: 2026-12-03
 status: aligned
 ---
 
@@ -15,20 +15,8 @@ and the verdict on the alignment, updated in place; the history of the
 reviews is the git history of this file. `sdr` reads the canon at `main`
 through the `method/` symlink, without a tag.
 
-The prescription `published-canon-in-readme` is adopted at
-`925fb8b`: the README's «Method» section links the published canon and
-declares the version read, `main` through the symlink, and the catalog
-has moved from the README to `kb/kb.md`.
-
-The prescription `english-only` is adopted at `bb5e271`: collection
-items carry `cycle` and `objective`, `o3/view/project.py` uses the
-English fields, the marker says «adopted», and commits carry the English
-trailers. Audit, view build, deadlines and commit gate pass.
-
-The prescription `english-view-api` is adopted at `aebea16`, verified
-there: the only local Python, `o3/view/project.py`, imports nothing
-from `sources`, the repository does not launch `canon.py` and has no
-local tests, and the view build passes against the canon at `307c431`.
+The prescription `skills-pilot-sdr` closed with the round `dad7430`;
+its report is acquired in `method` at `2266d2b`.
 
 ## Adaptations
 
@@ -49,7 +37,15 @@ local tests, and the view build passes against the canon at `307c431`.
   no `autonomy.md` and no `o3/commit_gate.toml`: every outcome beyond
   the ordinary is a proposal ratified in session, and audit and view
   check run by hand.
+- **`/kb` and `/method` not installed.** The pilot covers four skills;
+  when a knowledge-base or alignment review is due, its canonical
+  protocol is read straight from the canon (`method/../.claude/skills/`).
 
 ## Verdict
 
-Aligned with the canon at the marker (`main` at `307c431`, after v0.8.1), with the adaptations above.
+Aligned with the canon at the marker (`main` at `2266d2b`), with the
+adaptations above.
+
+## Limits
+
+- Host configurations outside the repositories have not been verified.
