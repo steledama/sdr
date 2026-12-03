@@ -94,9 +94,12 @@ registers, indexes, README and this file carry none.
   (`Cycle · Obj. · Task · Dep.`); each row serves an objective of
   `goal.md`. A done task leaves the plan. `o2/` is created only when a
   task needs more context than its record gives.
-- No method skills are installed: the cycle (evaluate, plan, act, commit)
-  is done by hand, in session with the custodian, until the canon's
-  skills can be used without forking them.
+- The canon's skills `cycle`, `eval`, `exec` and `commit` are installed
+  as wrappers in `.claude/skills/`, which name the canonical protocol and
+  the profile in `o3/skills/<skill>.md` (pilot, method
+  `o3/skills-pilot-sdr.md`). Profiles exist only for `eval` (channels of
+  `perceive`) and `exec` (acts and their limits); `cycle` and `commit`
+  follow the protocol alone with this file.
 - Every commit carries the canon's trailers: `Autonomy: agreed` when the
   custodian decided or ratified the change; `Autonomy: agent`, with
   `Impact: low|medium|high` and `Impact-reason:`, when the agent decided
