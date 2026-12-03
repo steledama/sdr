@@ -33,13 +33,12 @@ its report is acquired in `method` at `2266d2b`.
   machines and on the desk; the legend is released as a PDF.
 - **Canonical skills, as the first pilot.** `cycle`, `eval`, `exec` and
   `commit` are wrappers of the canon's protocols (`85e61ed`, prescription
-  `skills-pilot-sdr`), with profiles only for `eval` and `exec`. There is
-  no `autonomy.md` and no `o3/commit_gate.toml`: every outcome beyond
-  the ordinary is a proposal ratified in session, and audit and view
-  check run by hand.
-- **`/kb` and `/method` not installed.** The pilot covers four skills;
-  when a knowledge-base or alignment review is due, its canonical
-  protocol is read straight from the canon (`method/../.claude/skills/`).
+  `skills-pilot-sdr`); `kb` and `method` joined them after the pilot, so
+  `/kb` and `/method` no longer mean reading the canon by hand. Profiles
+  exist for `eval`, `exec` and `kb`, which declares the audit commands.
+  There is no `autonomy.md` and no `o3/commit_gate.toml`: every outcome
+  beyond the ordinary is a proposal ratified in session, and audit and
+  view check run by hand.
 
 ## Verdict
 
