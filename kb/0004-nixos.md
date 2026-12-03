@@ -113,6 +113,8 @@ together with AI agents). What remains is smaller:
   part of the same habit.
 - The few things a desktop keeps as its own settings stay outside the
   declaration (see [0005](0005-cosmic.md)).
+- The secrets stay outside the declaration too: the configuration names
+  them, the vault holds them (see [0010](0010-secrets-bitwarden.md)).
 
 ## Revisit when
 
@@ -127,3 +129,4 @@ Connections:
 
 - [0003 — Linux](0003-linux.md)
 - [0005 — COSMIC desktop](0005-cosmic.md)
+- [0010 — Secrets: Bitwarden](0010-secrets-bitwarden.md)
