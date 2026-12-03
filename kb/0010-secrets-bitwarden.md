@@ -49,8 +49,12 @@ work secrets never share a vault (**declared**, by the custodian).
   There is no scope prefix such as "home/" or "work/": the account and
   the folder already say it, and a prefix would repeat them and drift
   from them.
-- **Notes with several fields.** A secret made of several values is one
-  note, and each value is a Bitwarden custom field of the hidden type.
+- **The shape of a note.** A secret made of distinct values, such as an
+  ID and a secret, is one note, and each value is a Bitwarden custom
+  field of the hidden type. A copy of a file goes in the body of the
+  note, byte for byte, so it can be compared by hash, even when the file
+  joins several parts (a certificate followed by its key). A file too
+  large for one note is split into numbered parts, joined back in order.
 - **Organization collections are out of scope.** The contract covers the
   folders of a personal account only.
 
@@ -66,12 +70,14 @@ work secrets never share a vault (**declared**, by the custodian).
   followed by the name in backticks. A marker without a name is an error
   of the inventory, not an entry to skip.
 - **Placeholders expand from the node.** A name may contain placeholders
-  for a host or a repository; the node lists the hosts and repositories
-  they expand to, and the rules of the expansion, so the full list of
-  names is read from the node alone.
+  for a host or for another set the node declares (for example, backup
+  repositories); the node lists the members of each set and the rules of
+  the expansion, so the full list of names is read from the node alone.
 - **It says where a value can be compared.** Whether a host keeps a
   reference file for a name is a separate attribute of the entry, used
-  only by the content check.
+  only by the content check. It depends on the host, so the same note
+  can be *conforming* on one host and *name only* on another: full
+  coverage takes one run on every host that keeps a reference file.
 
 ### The check
 
@@ -95,8 +101,8 @@ work secrets never share a vault (**declared**, by the custodian).
   never reports the whole vault as orphan.
 - **The custodian runs it.** Only the custodian runs the check, with the
   vault unlocked by the custodian. An agent does not run it and does not
-  hold a session. The check starts with `bw sync` and ends with
-  `bw lock`.
+  hold a session. The check starts with `bw sync` and ends with at least
+  `bw lock`; a repository may also require `bw logout`.
 - **Values never leave the pipe.** Values pass only through pipes: never
   in a command's arguments, never in a file. The report shows each name
   and its outcome; for a value it shows at most a fingerprint or a
