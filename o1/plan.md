@@ -20,7 +20,7 @@ measurement. Two of them wait for upstream projects to mature.
 | runtime | 1    | Declare COSMIC's settings in Nix              | w1   |
 | runtime | 1    | Evaluate TUIOS as an alternative to herdr     | w2   |
 | runtime | 1    | Measure the K17 on Linux                      | p1   |
-| runtime | 1    | Decide switch or card for `game`, record 0010 | w3   |
+| runtime | 1    | Decide switch or card for `game`, new record  | w3   |
 
 - Larger ultrawides: [0001](../kb/0001-ultrawide-34-monitor.md).
 - Pole A's GPU: [0002](../kb/0002-desktop-compute.md).
@@ -56,5 +56,6 @@ Waits and pauses:
   the cause is the card, the current switch stays, and the remedy is a
   network card for `game` outside `igc` (PCIe RTL8125B on `r8169`, or the
   USB RTL8156B on `r8152` that 0009 names as luna's spare), bought and
-  fitted by `nixos`; 0010 records that choice instead of a switch.
+  fitted by `nixos`; a new record (0010 is now Bitwarden) records that
+  choice instead of a switch.
   by: 2027-01.

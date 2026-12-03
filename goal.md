@@ -43,12 +43,13 @@ declare where they diverge, so that muscle memory holds across machines.
 
 A public repository in English with low reading friction: a reader on
 GitHub follows a record without knowing the method, and an agent finds
-the same records as the nodes of the knowledge base. The cycle runs by
-hand, in session with the custodian, until the method's skills can be
-used without forking them.
+the same records as the nodes of the knowledge base. The cycle runs with
+the method's canonical skills, without forking them, in session with the
+custodian: `sdr` is their first pilot.
 
-- **Signals**: none yet; the adoption notes go to `method`
-  (`o2/diffusione-oltre-custode-unico.md`, «Adozione di `sdr`»).
+- **Signals**: the pilot's report to `method`
+  (`o3/skills-pilot-sdr.md` in the canon); the adoption notes go to
+  `method` (`o2/diffusione-oltre-custode-unico.md`, «Adozione di `sdr`»).
 
 ## Discipline
 

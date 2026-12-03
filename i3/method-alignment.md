@@ -43,8 +43,12 @@ local tests, and the view build passes against the canon at `307c431`.
 - **The sheets are prescriptions.** `o3/customizations.md` and
   `o3/shortcuts-legend.md` are derived from the records and act on the
   machines and on the desk; the legend is released as a PDF.
-- **The cycle by hand.** No method skills are installed: evaluation,
-  plan, execution and commit are done in session with the custodian.
+- **Canonical skills, as the first pilot.** `cycle`, `eval`, `exec` and
+  `commit` are wrappers of the canon's protocols (`85e61ed`, prescription
+  `skills-pilot-sdr`), with profiles only for `eval` and `exec`. There is
+  no `autonomy.md` and no `o3/commit_gate.toml`: every outcome beyond
+  the ordinary is a proposal ratified in session, and audit and view
+  check run by hand.
 
 ## Verdict
 
