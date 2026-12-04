@@ -20,7 +20,6 @@ measurement. Two of them wait for upstream projects to mature.
 | runtime | 1    | Declare COSMIC's settings in Nix              | w1   |
 | runtime | 1    | Evaluate TUIOS as an alternative to herdr     | w2   |
 | runtime | 1    | Measure the K17 on Linux                      | p1   |
-| runtime | 1    | Decide switch or card for `game`, new record  | w3   |
 
 - Larger ultrawides: [0001](../kb/0001-ultrawide-34-monitor.md).
 - Pole A's GPU: [0002](../kb/0002-desktop-compute.md).
@@ -28,8 +27,6 @@ measurement. Two of them wait for upstream projects to mature.
 - COSMIC in Nix: [0005](../kb/0005-cosmic.md).
 - TUIOS: [0006](../kb/0006-terminal.md).
 - K17: [0009](../kb/0009-home-server-k17.md), the points marked to verify.
-- Home switch: requirements forwarded by `nixos` (8 ports, 2.5G for luna
-  and game, unmanaged); the record waits for w3.
 
 Waits and pauses:
 
@@ -47,15 +44,3 @@ Waits and pauses:
   closes within the return window (probably 14 days from delivery, to
   confirm). Close this row together with `w5` in the `nixos` plan
   («Server di casa su un mini PC al posto di neve»). by: 2027-01.
-- **w3** — whether `game`'s I225-V drops its link because of the card or
-  of the switch: `nixos` counts the drops with the current switch, then
-  with a D-Link DGS-1005D in front of `game` (its `o2/switch-di-casa.md`,
-  commit b762c79). arrival: the outcome, forwarded from `nixos`. Traffic
-  between luna and `game` is light (the custodian, 2026-12-02), so speed
-  alone does not justify a new switch: if the drops stay with the D-Link,
-  the cause is the card, the current switch stays, and the remedy is a
-  network card for `game` outside `igc` (PCIe RTL8125B on `r8169`, or the
-  USB RTL8156B on `r8152` that 0009 names as luna's spare), bought and
-  fitted by `nixos`; a new record (0010 is now Bitwarden) records that
-  choice instead of a switch.
-  by: 2027-01.

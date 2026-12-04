@@ -59,7 +59,8 @@ Bluetooth keyboard included; ordered, not yet shipped.
   resets every 30–40 s, link drops), with ASPM, EEE, firmware, offloads
   and kernel ruled out, and the fault seen on Windows too; the most
   likely cause is that hardware revision, not `igc` (**declared**, home
-  configuration repository, hardware inventory). The I226-V is a later
+  configuration repository, hardware inventory); the home switch kept
+  in its wake is [0011](0011-home-switch.md). The I226-V is a later
   chip, but the K17's single port is also the LAN gateway, so it is
   verified before the endpoint moves. Its revision cannot be chosen, and
   a second port on another Intel chip would stay on `igc`, so neither
@@ -159,3 +160,4 @@ Connections:
 
 - [0002 — Desktop compute: a laptop first, a mini PC only at the two poles](0002-desktop-compute.md)
 - [Hardware watchlist](../i2/watchlist.md)
+- [0011 — Home switch: the TL-SG108 stays, a D-Link in front of `game`](0011-home-switch.md)
