@@ -1,6 +1,8 @@
 ---
 description: The joint cycle — cycle — a full round of the action cycle, eval all → exec all → commit, in session
 user-invocable: true
+metadata:
+  composes: eval exec commit
 ---
 
 Follow the canonical protocol `method/../.claude/skills/cycle/SKILL.md`

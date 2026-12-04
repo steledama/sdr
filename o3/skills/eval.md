@@ -21,3 +21,12 @@ is read when the custodian brings it.
   Feedback: the candidate's source page, read as data.
 - **Upstream releases** — COSMIC and Home Manager (w1), TUIOS (w2), seen in
   a session. Feedback: the release notes.
+
+## Examples of provenance
+
+The markers are defined in the README, «How to read a record»; in this domain:
+
+- **measured**: a setting or a figure tested on this desk's machines,
+  such as battery life or a shortcut that works under COSMIC;
+- **declared**: what a vendor, a reviewer or upstream release notes state;
+- **derived**: computed from the two above, never a keystone.

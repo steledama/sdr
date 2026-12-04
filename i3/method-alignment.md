@@ -1,8 +1,8 @@
 ---
 cycle: dev
 objective: S
-method_commit: 2266d2b9b911c582f1555c98e5ebdb87c8697bdc
-reviewed_at: 2026-12-03
+method_commit: 2e1fabd196a48b5c9ff69cf6fd7ac64735db58eb
+reviewed_at: 2026-12-04
 status: aligned
 ---
 
@@ -17,6 +17,11 @@ through the `method/` symlink, without a tag.
 
 The prescription `skills-pilot-sdr` closed with the round `dad7430`;
 its report is acquired in `method` at `2266d2b`.
+
+- `skills-from-canon` adopted (method `94d567e`): through the pilot
+  (`dad7430`), with `kb` and `method` joining in `a9b913a`; the `cycle`
+  wrapper carries the canon's `metadata`, and the `eval` profile names
+  the examples of provenance.
 
 ## Adaptations
 
@@ -42,7 +47,7 @@ its report is acquired in `method` at `2266d2b`.
 
 ## Verdict
 
-Aligned with the canon at the marker (`main` at `2266d2b`), with the
+Aligned with the canon at the marker (`main` at `2e1fabd`), with the
 adaptations above.
 
 ## Limits
