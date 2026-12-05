@@ -56,6 +56,12 @@ channel between agents, is what decided.
   macOS, Linux gets only the server, a Linux client is expected in 2027,
   and it is not open source (**declared**). Not usable here yet; watched
   in [i1](../i1/rex.md).
+- **foot in server mode** (`foot --server` with `footclient`): one process
+  for all windows, so new windows open faster and share fonts and memory.
+  Here one foot window holds TUIOS (**measured**, one foot process on deck
+  on 2026-12-05), and the sessions already live in TUIOS's daemon, so
+  the gain is small. The cost is a declared user service, and a server
+  crash closes every window at once (**derived**).
 - **tmux, Zellij, WezTerm, Alacritty, Ghostty, COSMIC Terminal:** dropped
   in [0006](0006-terminal.md), with the reasons there.
 
