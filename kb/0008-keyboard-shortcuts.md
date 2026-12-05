@@ -148,18 +148,28 @@ before the pane, so Ctrl+T would take file search away from the shell, and
 Ctrl+W would take word deletion away from the shell and AI agents, and the
 window mode away from the editor.
 
-### The prefix is F12
+### The prefix: Ctrl+B, on Caps Lock
 
-*Kind:* declared.
+*Kind:* default in the multiplexers; Caps Lock is declared, on deck for now.
 
-It is a single key, free in the shell, the editor, AI agents, COSMIC and
-foot.
+Each multiplexer keeps its own default prefix. For tmux, herdr and TUIOS it
+is the same, Ctrl+B, so one gesture works in all of them and every
+documentation page already describes it.
+
+Caps Lock makes it a single key: pressed alone it sends Ctrl+B, held with
+another key it acts as Ctrl. keyd does it, declared in NixOS
+(`overload(control, C-b)`), and since it works below the keyboard layout it
+holds in COSMIC, in the terminal and on the console. Caps Lock's own
+function is lost. Machines without keyd press Ctrl+B by hand, and the
+prefix is the same.
 
 *Rejected:*
+- F12, the previous prefix. It had to be declared in every multiplexer,
+  no documentation page mentions it, and it sits far from the home row,
+  while Caps Lock is under the little finger. The custodian prefers Caps
+  Lock.
 - The key left of 1, which is a dead key on a US international layout and
-  would reach herdr only on the second press.
-- Remapping Caps Lock, which would need a system service for a gain that F12
-  already gives.
+  would reach the multiplexer only on the second press.
 
 ### One desktop addition
 
@@ -183,8 +193,8 @@ gain:
 
 ## Consequences
 
-- The custom keys live in three places. herdr's are declared in the NixOS
-  configuration. COSMIC's are manual desktop settings outside the
+- The custom keys live in three places. herdr's, and Caps Lock as the
+  prefix (keyd), are declared in the NixOS configuration. COSMIC's are manual desktop settings outside the
   declaration ([0005](0005-cosmic.md)). Firefox's are manual, per profile in
   `about:keyboard`, set once per profile, at home and at work.
 - A configuration that follows this record should declare every declared

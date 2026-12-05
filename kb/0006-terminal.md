@@ -104,9 +104,12 @@ blue, muted, everywhere.
 
 ## Alternatives
 
-- **WezTerm, Alacritty, Ghostty:** good emulators, but each is heavier or
-  does more than I need, since the multiplexer does the real work. Ghostty
-  stood out for its disk footprint.
+- **WezTerm:** it wants to do too much. It brings its own tabs, panes and
+  multiplexer, configured in Lua, which is the job herdr already does: two
+  layers would compete for the same keys.
+- **Alacritty, Ghostty:** good emulators, but each is heavier or does more
+  than I need, since the multiplexer does the real work. Ghostty stood out
+  for its disk footprint.
 - **COSMIC Terminal:** integrated with the desktop, but it captures Ctrl+Tab
   and its shortcuts cannot be configured.
 - **tmux:** still the gold standard for scripting and remote servers, and

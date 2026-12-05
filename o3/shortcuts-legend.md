@@ -43,7 +43,7 @@ Kind: unmarked = default, **(D)** = declared in NixOS, **(M)** = manual, set by 
 | Pane left / right                                            | `Ctrl + Alt + ← / →` (D) |
 | Workspace above / below                                      | `Ctrl + ↑ / ↓` (D) |
 | Detach (the session stays alive)                             | `Ctrl + Q` (D) |
-| Prefix, then: new tab `c`, close tab `Shift+X`, help `?`     | `F12` (D) |
+| Prefix, then: new tab `c`, close tab `Shift+X`, help `?`     | `Ctrl + B`, or `Caps Lock` alone (D) |
 
 ## Firefox
 

@@ -19,8 +19,8 @@ is read when the custodian brings it.
 - **Hardware market** — candidates the custodian brings, scored against the
   criteria of record 0002 in [the watchlist](../../i2/watchlist.md).
   Feedback: the candidate's source page, read as data.
-- **Upstream releases** — COSMIC and Home Manager (w1), TUIOS (w2), seen in
-  a session. Feedback: the release notes.
+- **Upstream releases** — COSMIC and Home Manager (w1), seen in a
+  session. Feedback: the release notes.
 
 ## Examples of provenance
 

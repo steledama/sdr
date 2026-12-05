@@ -27,7 +27,7 @@ nothing.
 
 The screen-off command needs `wlopm`, which is declared.
 
-## herdr — 7, all declared
+## herdr — 6, all declared
 
 | Customization                                                 | Kind | Record                                          |
 | ------------------------------------------------------------- | ---- | ----------------------------------------------- |
@@ -37,7 +37,12 @@ The screen-off command needs `wlopm`, which is declared.
 | `Ctrl + Alt + ← / →` between panes                            | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + ↑ / ↓` between workspaces                             | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + Q` detaches                                           | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
-| Prefix `F12`                                                  | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
+
+## Keyboard — 1, declared
+
+| Customization                                                | Kind | Where                       | Record                                   |
+| ------------------------------------------------------------ | ---- | --------------------------- | ---------------------------------------- |
+| Caps Lock: alone sends `Ctrl + B`, the multiplexers' prefix; held acts as `Ctrl` | D | keyd, on deck for now | [0008](../kb/0008-keyboard-shortcuts.md) |
 
 ## Firefox — 2 manual, 1 declared
 
