@@ -20,7 +20,7 @@ with the same tabs and compared them on everything else too.
 - **Shortcuts.** In `about:keyboard`, still experimental, Firefox lets me
   bind keys to the browser's own commands, including "Add to split view"
   and "Separate split view". I bound them to the same keys that split and
-  close panes in my terminal multiplexer (see [0006](0006-terminal.md)).
+  close panes in my terminal multiplexer (see [0012](0012-terminal-tuios.md)).
   Chromium only lets you bind keys to extension commands. This was the
   deciding argument.
 - **Feature parity.** Native split view and DRM video (Widevine) work as
@@ -77,4 +77,4 @@ in profiles, one for home and one for work.
 Connections:
 
 - [0002 — Desktop compute: a laptop first, a mini PC only at the two poles](0002-desktop-compute.md)
-- [0006 — Terminal: foot with herdr](0006-terminal.md)
+- [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)

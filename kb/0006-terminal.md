@@ -1,8 +1,11 @@
 ---
-status: proposed
+status: superseded
 ---
 
 # 0006 — Terminal: foot with herdr
+
+Superseded by [0012](0012-terminal-tuios.md): foot stays, TUIOS replaces
+herdr as the multiplexer.
 
 - **Area:** terminal emulator, terminal multiplexer
 
@@ -146,6 +149,7 @@ blue, muted, everywhere.
 
 Connections:
 
+- [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [0005 — COSMIC desktop](0005-cosmic.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)

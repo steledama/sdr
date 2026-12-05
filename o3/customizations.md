@@ -29,6 +29,10 @@ The screen-off command needs `wlopm`, which is declared.
 
 ## herdr — 6, all declared
 
+herdr stays while the move to TUIOS is worked out
+([0012](../kb/0012-terminal-tuios.md)); these lines go, or move to TUIOS,
+with it.
+
 | Customization                                                 | Kind | Record                                          |
 | ------------------------------------------------------------- | ---- | ----------------------------------------------- |
 | Theme `terminal` with three overrides (selection, active tab, inactive tabs) | D | [0006](../kb/0006-terminal.md)        |

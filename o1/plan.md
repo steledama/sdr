@@ -18,16 +18,16 @@ measurement. One of them waits for an upstream project to mature.
 | runtime | 1    | Verify pole A's GPU on the children's games   | —    |
 | runtime | 1    | Evaluate the CHUWI MiniBook X U300            | —    |
 | runtime | 1    | Declare COSMIC's settings in Nix              | w1   |
-| runtime | 1    | Evaluate TUIOS as an alternative to herdr     | —    |
+| runtime | 1    | Move from herdr to TUIOS                      | —    |
 | runtime | 1    | Measure the K17 on Linux                      | p1   |
 
 - Larger ultrawides: [0001](../kb/0001-ultrawide-34-monitor.md).
 - Pole A's GPU: [0002](../kb/0002-desktop-compute.md).
 - CHUWI MiniBook: [watchlist](../i2/watchlist.md).
 - COSMIC in Nix: [0005](../kb/0005-cosmic.md).
-- TUIOS: [0006](../kb/0006-terminal.md). Version 0.13.3 is on trial
-  beside herdr on deck and svezia (`nixos` 762f38b); the verdict comes
-  from the `nixos` session.
+- TUIOS: [0012](../kb/0012-terminal-tuios.md). herdr stays while a
+  collaborator uses it; the details (pane permissions, configuration in
+  Nix, keys, the method's messaging node) come from the `nixos` session.
 - K17: [0009](../kb/0009-home-server-k17.md), the points marked to verify.
 
 Waits and pauses:

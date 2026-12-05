@@ -1,0 +1,84 @@
+---
+status: accepted
+---
+
+# 0012 — Terminal: foot with TUIOS
+
+- **Area:** terminal emulator, terminal multiplexer
+
+## Context
+
+[0006](0006-terminal.md) chose foot with herdr, and named TUIOS as the
+alternative to evaluate: it seemed to want to do too much. TUIOS 0.13.3
+went on trial beside herdr on deck and svezia on 2026-12-05, and the
+working sessions moved into it.
+
+Looking back, the line has three steps: the terminal (foot), the
+multiplexer (tmux), and the *agentic* multiplexer, which knows that its
+panes hold agents and lets them talk. herdr sits between the second and
+the third.
+
+## Decision
+
+**foot as the terminal emulator, TUIOS as the multiplexer.** TUIOS is a
+step of substance beyond herdr.
+
+- **foot** stays, for the reasons in [0006](0006-terminal.md): small, fast,
+  Wayland-native, and it leaves free the combinations the multiplexer needs,
+  such as Ctrl+Tab.
+- **TUIOS** wins on the channel between sessions:
+  - **Agent states from hooks.** The agent reports its own state (working,
+    idle, waiting for input), so the multiplexer does not guess from the
+    screen.
+  - **A question that waits.** `ask-agent` waits until the other agent is
+    idle, refuses a pane that is waiting for a person (`needs_input`), and
+    returns the answer marked as untrusted data, not as an instruction.
+  - **Mail and a queue.** A message can be left for an agent that is busy,
+    instead of being typed into its pane.
+  - **Across machines** (**measured**): from deck to svezia over a TUIOS
+    link, question and answer in one step, and svezia does not see deck, so
+    the rule that only deck reaches the other machines holds.
+- **The prefix** is TUIOS's default, Ctrl+B, on Caps Lock (see
+  [0008](0008-keyboard-shortcuts.md)).
+
+The doubt in 0006 about TUIOS's scope remains a doubt about the parts this
+setup does not use (tiling, review, worktrees). The part it uses, the
+channel between agents, is what decided.
+
+## Alternatives
+
+- **herdr:** the first agentic multiplexer here, with a sidebar of agent
+  states and messages passed through its command line. It stays in use
+  during the transition (see Consequences). Its theme and keys are in
+  [0006](0006-terminal.md) and [0008](0008-keyboard-shortcuts.md).
+- **Rex**, by Superlogical, from the author of Ghostty: terminal and
+  agentic multiplexer in a single app. Today the client runs only on
+  macOS, Linux gets only the server, a Linux client is expected in 2027,
+  and it is not open source (**declared**). Not usable here yet; watched
+  in [i1](../i1/rex.md).
+- **tmux, Zellij, WezTerm, Alacritty, Ghostty, COSMIC Terminal:** dropped
+  in [0006](0006-terminal.md), with the reasons there.
+
+## Consequences
+
+- herdr stays for now, because a collaborator uses it too: the move has to
+  be thought through, not imposed. Until then herdr's declared theme and
+  keys stay in the sheets.
+- Open details: the permissions of the panes, TUIOS's configuration in Nix
+  (today it is set from the app, only its Claude Code hooks are declared),
+  and its keys, to be designed with the gestures of
+  [0008](0008-keyboard-shortcuts.md).
+- The method's node on messaging between sessions names herdr; the change
+  goes to `method` as a signal, in session with the custodian.
+- TUIOS is young and moves fast, like herdr before it.
+
+## Revisit when
+
+- TUIOS stalls, or its bigger scope starts to cost reliability.
+- Rex ships a Linux client, or opens its source.
+- foot falls behind on a terminal feature I need.
+
+Connections:
+
+- [0006 — Terminal: foot with herdr](0006-terminal.md)
+- [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)

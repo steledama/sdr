@@ -15,8 +15,8 @@ record below it shapes the keys:
 
 - the ultrawide monitor invites vertical splits ([0001](0001-ultrawide-34-monitor.md));
 - COSMIC tiles windows and stacks workspaces ([0005](0005-cosmic.md));
-- herdr holds panes, tabs and workspaces in the terminal
-  ([0006](0006-terminal.md));
+- the multiplexer holds panes, tabs and workspaces in the terminal:
+  herdr, moving to TUIOS ([0012](0012-terminal-tuios.md));
 - Firefox splits the view and lets its own commands be bound to keys
   ([0007](0007-firefox.md)).
 
@@ -78,7 +78,7 @@ defaults. In Firefox the two halves of a split view are tabs side by side,
 so Ctrl+Tab also moves between them.
 
 *Rejected:* COSMIC's terminal, which captures Ctrl+Tab. This is why the
-terminal is foot ([0006](0006-terminal.md)).
+terminal is foot ([0012](0012-terminal-tuios.md)).
 
 ### Vertical split: Ctrl+Alt+Enter, close with Ctrl+Alt+Shift+Enter
 
@@ -202,6 +202,9 @@ gain:
   Divergences are what this repository exists to catch: a different prefix
   on one machine is the kind of inconsistency that breaks muscle memory at
   work.
+- The multiplexer is moving from herdr to TUIOS
+  ([0012](0012-terminal-tuios.md)). herdr's keys hold while herdr is in
+  use; TUIOS's are to be designed with the same gestures.
 - `about:keyboard` is experimental. If it changes, the browser half of the
   scheme changes with it.
 - Changing a shortcut means changing this record and the legend together.
@@ -217,7 +220,7 @@ gain:
 Connections:
 
 - [0005 — COSMIC desktop](0005-cosmic.md)
-- [0006 — Terminal: foot with herdr](0006-terminal.md)
+- [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
 - [0007 — Firefox](0007-firefox.md)
