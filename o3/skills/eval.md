@@ -13,7 +13,7 @@ restate `CLAUDE.md`. The canon root is `method/..`, the default.
 No channel is polled: the World reaches `sdr` in session, and each channel
 is read when the custodian brings it.
 
-- **`nixos`** — outcomes forwarded by the custodian or through Herdr: the
+- **`nixos`** — outcomes forwarded by the custodian or through TUIOS: the
   arrivals of the plan's waits that `nixos` executes (w1, p1), and the steps of
   the move to TUIOS. Feedback: the `nixos` commit or task the message
   names.

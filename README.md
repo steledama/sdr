@@ -11,8 +11,6 @@ This repository is my search, written down. It records the operating
 system, distribution, desktop, hardware, apps and shortcuts I use, each
 with the reasons why it is, for now, the best choice.
 
-![The setup: COSMIC's vertical panel, foot with herdr, agents in four states, Helix and a remote shell side by side on a 21:9 monitor](screenshots/0006-herdr.png)
-
 ## The person in the chair
 
 A workstation is where I spend most of my waking hours. So the first

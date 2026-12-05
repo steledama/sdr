@@ -49,9 +49,22 @@ moving one.
 
 ## Open bets
 
+The two sides, in one line each:
+
+- **The custodian** bets that everyone moves toward the single stack Rex
+  is heading to: foot grows agent features, TUIOS takes on a terminal of
+  its own, an open single stack appears on Linux, and Rex comes out
+  closed and stays closed.
+- **The agent** bets that the layers stay apart where they are already
+  good: foot stays an emulator, TUIOS stays inside any terminal, and the
+  single stack arrives from someone else, Rex closed, an open one on
+  Linux.
+
+So bets 1 and 4 are shared, and bets 2 and 3 split the two sides.
+
 ### 1 — «Rex comes to Linux, closed» (OPEN ⏳)
 
-**Made on 2026-12-05, by the agent.** Rex ships a Linux client in 2027, and it is not
+**Made on 2026-12-05, by the agent and the custodian.** Rex ships a Linux client in 2027, and it is not
 open source.
 
 **Check**: 2027-12-31. Right if a Linux client is released and its source
@@ -59,7 +72,8 @@ is closed; wrong if no client ships, or if it ships open.
 
 ### 2 — «foot stays foot» (OPEN ⏳)
 
-**Made on 2026-12-05, by the agent and the custodian.** foot gains no agent-specific feature (agent
+**Made on 2026-12-05, by the agent; the custodian bets against it.**
+foot gains no agent-specific feature (agent
 states, an agent socket, an agent sidebar) through 2027. Its project has
 held to drawing the terminal and nothing more.
 
@@ -68,7 +82,8 @@ features above appears.
 
 ### 3 — «TUIOS does not become a window» (OPEN ⏳)
 
-**Made on 2026-12-05, by the agent and the custodian.** TUIOS stays a program that runs inside any
+**Made on 2026-12-05, by the agent; the custodian bets against it.**
+TUIOS stays a program that runs inside any
 terminal, locally and over SSH, and does not ship its own graphical
 emulator through 2027.
 
@@ -77,7 +92,7 @@ graphical terminal of its own, even as an option.
 
 ### 4 — «An open single stack on Linux» (OPEN ⏳)
 
-**Made on 2026-12-05, by the agent.** By the end of 2027, an open-source app on Linux
+**Made on 2026-12-05, by the agent and the custodian.** By the end of 2027, an open-source app on Linux
 joins a graphical terminal and an agentic multiplexer (agent states,
 messages between agents), whether a new app or an existing emulator that
 grows one.
