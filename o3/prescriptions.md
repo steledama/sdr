@@ -9,3 +9,7 @@ derived from the records and kept in sync with them in the same commit
   declared (a check that the NixOS configuration still matches).
 - [Shortcuts legend](shortcuts-legend.md) — every shortcut on one page,
   released as a PDF.
+- [TUIOS common configuration](tuios-common.toml) — the part of TUIOS's
+  configuration that is the same at home and at work, only what differs
+  from the defaults; the flakes take it as an input and install it
+  read-only in `~/.config/tuios/config.d/`.

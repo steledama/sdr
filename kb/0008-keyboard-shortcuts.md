@@ -15,12 +15,12 @@ record below it shapes the keys:
 
 - the ultrawide monitor invites vertical splits ([0001](0001-ultrawide-34-monitor.md));
 - COSMIC tiles windows and stacks workspaces ([0005](0005-cosmic.md));
-- the multiplexer holds panes, tabs and workspaces in the terminal:
-  herdr, moving to TUIOS ([0012](0012-terminal-tuios.md));
+- the multiplexer holds panes, workspaces, sessions and hosts in the
+  terminal: TUIOS ([0012](0012-terminal-tuios.md)), after herdr;
 - Firefox splits the view and lets its own commands be bound to keys
   ([0007](0007-firefox.md)).
 
-Daily work moves between three environments: COSMIC, foot with herdr, and
+Daily work moves between three environments: COSMIC, foot with TUIOS, and
 Firefox. Shortcuts are what turns those separate choices into one workflow.
 
 ## Decision
@@ -42,7 +42,9 @@ Every shortcut here is one of three kinds, from best to worst:
    copies a default's gesture where it can, and never takes a combination a
    default already uses.
 2. **Declared.** Not a default, but written in the NixOS configuration (see
-   [0004](0004-nixos.md)). It is portable, reproducible and versioned: a new
+   [0004](0004-nixos.md)), or in a file of this repository that the
+   configuration installs, such as TUIOS's common file
+   ([`tuios-common.toml`](../o3/tuios-common.toml)). It is portable, reproducible and versioned: a new
    machine gets it with the rest of the system. This is one of the great
    advantages of a declarative environment.
 3. **Manual.** It cannot be declared, because the program keeps it in its
@@ -55,10 +57,11 @@ Each choice below says its kind, and the legend marks it.
 
 ### One modifier per layer
 
-**Super** acts on windows (COSMIC), **Ctrl+Alt** on panes (herdr panes and
-Firefox split view), and **Ctrl** on herdr's tabs and workspaces. The
-layers stay apart because each family is free in the other programs: COSMIC
-uses Super, and neither foot nor COSMIC binds Ctrl+Alt.
+**Super** acts on windows (COSMIC), **Ctrl+Alt** on panes (TUIOS panes and
+Firefox split view), and **Ctrl** on TUIOS's workspaces and sessions, with
+**Ctrl+Shift** on the vertical arrows for its hosts. The layers stay apart
+because each family is free in the other programs: COSMIC uses Super, and
+neither foot nor COSMIC binds Ctrl+Alt.
 
 *Rejected:* a single modifier for everything. It would collide with the
 desktop or with the shell, and the hand would no longer tell which layer it
@@ -69,24 +72,30 @@ is acting on.
 Every pair goes forward (or does) without Shift, and backward (or undoes)
 with Shift. It is one rule to remember instead of a list.
 
-### Tabs: Ctrl+Tab and Ctrl+Shift+Tab
+One exception, on the vertical arrows: there the arrow already gives the
+direction, so Shift climbs a level instead, from TUIOS's sessions
+(Ctrl+Up and Ctrl+Down) to its hosts (Ctrl+Shift+Up and Ctrl+Shift+Down).
 
-*Kind:* default in Firefox, declared in herdr.
+### Tabs and workspaces: Ctrl+Tab and Ctrl+Shift+Tab
 
-The combination is native in Firefox and added in herdr on top of its
+*Kind:* default in Firefox, declared in TUIOS.
+
+The combination is native in Firefox and added in TUIOS on top of its
 defaults. In Firefox the two halves of a split view are tabs side by side,
-so Ctrl+Tab also moves between them.
+so Ctrl+Tab also moves between them. TUIOS has no tabs: its nearest unit
+is the workspace, so Ctrl+Tab moves to the next workspace that has panes.
+In herdr the same keys moved between tabs.
 
 *Rejected:* COSMIC's terminal, which captures Ctrl+Tab. This is why the
 terminal is foot ([0012](0012-terminal-tuios.md)).
 
 ### Vertical split: Ctrl+Alt+Enter, close with Ctrl+Alt+Shift+Enter
 
-*Kind:* declared in herdr, manual in Firefox.
+*Kind:* declared in TUIOS, manual in Firefox.
 
 In Firefox this means "Add to split view" and "Separate split view". In
-herdr it means split the pane vertically and close it. The meaning of
-closing differs: Firefox keeps both tabs open, while herdr closes the pane
+TUIOS it means split the pane vertically and close it. The meaning of
+closing differs: Firefox keeps both tabs open, while TUIOS closes the pane
 and ends the program running in it.
 
 *Rejected:*
@@ -100,22 +109,26 @@ and ends the program running in it.
 
 *Kind:* declared.
 
-These move between herdr panes side by side, completing the Ctrl+Alt family
-of panes. herdr's prefix keys (h/j/k/l, Tab) still work.
+These move between TUIOS panes side by side, completing the Ctrl+Alt family
+of panes. TUIOS's own keys (Alt+arrows in a pane, the prefix then the
+arrows) still work.
 
 *Rejected:*
 - Ctrl+Alt+Tab, more consistent by name but awkward to press.
 - Ctrl+Left and Ctrl+Right alone, which jump by word in the shell, the
   editor and AI agents.
 
-### Up and down: workspaces
+### Up and down: workspaces, sessions, hosts
 
-*Kind:* default in COSMIC, declared in herdr.
+*Kind:* default in COSMIC, declared in TUIOS.
 
 The vertical arrows move through workspaces. In COSMIC, Super+Up and
 Super+Down move the focus between windows and, at the edge, continue to the
 workspace above or below. Super+Ctrl+Up and Super+Ctrl+Down go there
-directly. In herdr the same gesture is Ctrl+Up and Ctrl+Down. The gesture
+directly. In TUIOS the same gesture, Ctrl+Up and Ctrl+Down, walks the
+sessions, the stack its sidebar shows on the left; in herdr it walked the
+workspaces. Ctrl+Shift+Up and Ctrl+Shift+Down, new with TUIOS, walk the
+hosts, the machines a TUIOS link reaches. The gesture
 can be read on the screen: COSMIC's panel stands vertically on the left
 edge with the workspace widget in the middle, so the stack the arrows walk
 is visible in the same direction.
@@ -127,21 +140,22 @@ vertical widget, and make every switch animation longer on a wide screen
 
 ### Leaving: Super+Q closes, Ctrl+Q detaches
 
-*Kind:* default in COSMIC, declared in herdr.
+*Kind:* default in COSMIC, declared in TUIOS.
 
-In COSMIC, Super+Q closes the window. In herdr, Ctrl+Q detaches the client:
-the session stays alive and comes back with `herdr`, so an accidental
-press costs nothing. Ctrl+Q is free in the shell, the editor and AI agents.
-The terminal flow control that would use it (XON/XOFF) is already off by
-default, with or without herdr, and nothing in the configuration turns it
+In COSMIC, Super+Q closes the window. In TUIOS, Ctrl+Q detaches the client,
+like the prefix then `d`: the session stays alive in the daemon and comes
+back with `tuios`, so an accidental press costs nothing. Ctrl+Q is free in
+the shell, the editor and AI agents. The terminal flow control that would
+use it (XON/XOFF) is already off by default, with or without a multiplexer,
+and nothing in the configuration turns it
 off (**measured**, `stty -a` shows `-ixon`).
 
-### New and close tab stay herdr's defaults
+### New and close pane stay TUIOS's defaults
 
 *Kind:* default.
 
-New tab is prefix then `c`, and close tab is prefix then `Shift+X`. They do
-not mirror the browser's Ctrl+T and Ctrl+W.
+New pane is prefix then `c`, close pane is prefix then `x`, and the help is
+prefix then `?`. They do not mirror the browser's Ctrl+T and Ctrl+W.
 
 *Rejected:* Ctrl+T and Ctrl+W in herdr. herdr catches its direct keys
 before the pane, so Ctrl+T would take file search away from the shell, and
@@ -197,8 +211,12 @@ gain:
 
 ## Consequences
 
-- The custom keys live in three places. herdr's, and Caps Lock as the
-  prefix (keyd), are declared in the NixOS configuration. COSMIC's are manual desktop settings outside the
+- The custom keys live in three places. TUIOS's are declared in its
+  common file, [`tuios-common.toml`](../o3/tuios-common.toml), which the
+  flakes of nixos and nixos-ufficio take as an input and install read-only
+  in `~/.config/tuios/config.d/`, while `config.toml` stays mutable and
+  wins. Caps Lock as the prefix (keyd) is declared in the NixOS
+  configuration. COSMIC's are manual desktop settings outside the
   declaration ([0005](0005-cosmic.md)). Firefox's are manual, per profile in
   `about:keyboard`, set once per profile, at home and at work.
 - A configuration that follows this record should declare every declared
@@ -206,9 +224,10 @@ gain:
   Divergences are what this repository exists to catch: a different prefix
   on one machine is the kind of inconsistency that breaks muscle memory at
   work.
-- The multiplexer is moving from herdr to TUIOS
-  ([0012](0012-terminal-tuios.md)). herdr's keys hold while herdr is in
-  use; TUIOS's are to be designed with the same gestures.
+- The multiplexer is now TUIOS ([0012](0012-terminal-tuios.md)), and its
+  keys carry herdr's gestures, with one change of meaning: Ctrl+Up and
+  Ctrl+Down walk sessions, not workspaces. herdr's declared keys hold while
+  herdr is still in use.
 - `about:keyboard` is experimental. If it changes, the browser half of the
   scheme changes with it.
 - Changing a shortcut means changing this record and the legend together.
@@ -225,6 +244,7 @@ Connections:
 
 - [0005 — COSMIC desktop](0005-cosmic.md)
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
+- [TUIOS common configuration](../o3/tuios-common.toml)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
 - [0007 — Firefox](0007-firefox.md)

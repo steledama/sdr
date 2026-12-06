@@ -8,10 +8,11 @@ The one-page sheet for [0008](../kb/0008-keyboard-shortcuts.md), which
 gives the choices and their reasons.
 
 Rule: **without Shift** forward or do, **with Shift** back or undo.
-**Super** = windows (COSMIC), **Ctrl+Alt** = panes (herdr and split view),
-**Ctrl** = herdr tabs and workspaces.
+**Super** = windows (COSMIC), **Ctrl+Alt** = panes (TUIOS and split view),
+**Ctrl** = TUIOS workspaces and sessions, **Ctrl+Shift+↑ / ↓** = TUIOS hosts.
 
-Kind: unmarked = default, **(D)** = declared in NixOS, **(M)** = manual, set by hand.
+Kind: unmarked = default, **(D)** = declared (NixOS, and TUIOS's common file
+[`tuios-common.toml`](tuios-common.toml) that the flakes install), **(M)** = manual, set by hand.
 
 ## COSMIC: windows, workspaces, monitors
 
@@ -34,16 +35,17 @@ Kind: unmarked = default, **(D)** = declared in NixOS, **(M)** = manual, set by 
 | Turn the screen off (wakes on keyboard or mouse)                | `Super + Shift + O` (M)                            |
 | Lock the screen / log out                                       | `Super + Esc` / `Super + Shift + Esc`          |
 
-## herdr (in the terminal)
+## TUIOS (in the terminal)
 
 | Action                                                       | Shortcut                                            |
 | ------------------------------------------------------------ | --------------------------------------------------- |
-| Next / previous tab                                          | `Ctrl + Tab` / `Ctrl + Shift + Tab` (D) |
+| Next / previous workspace                                    | `Ctrl + Tab` / `Ctrl + Shift + Tab` (D) |
 | Split vertically / close the pane                            | `Ctrl + Alt + Enter` / `Ctrl + Alt + Shift + Enter` (D) |
 | Pane left / right                                            | `Ctrl + Alt + ← / →` (D) |
-| Workspace above / below                                      | `Ctrl + ↑ / ↓` (D) |
+| Session above / below                                        | `Ctrl + ↑ / ↓` (D) |
+| Host above / below                                           | `Ctrl + Shift + ↑ / ↓` (D) |
 | Detach (the session stays alive)                             | `Ctrl + Q` (D) |
-| Prefix, then: new tab `c`, close tab `Shift+X`, help `?`     | `Ctrl + B`, or `Caps Lock` alone (D) |
+| Prefix, then: new pane `c`, close pane `x`, help `?`         | `Ctrl + B`, or `Caps Lock` alone (D) |
 
 ## Firefox
 

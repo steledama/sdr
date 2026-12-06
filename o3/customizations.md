@@ -29,9 +29,9 @@ The screen-off command needs `wlopm`, which is declared.
 
 ## herdr — 6, all declared
 
-herdr stays while the move to TUIOS is worked out
-([0012](../kb/0012-terminal-tuios.md)); these lines go, or move to TUIOS,
-with it.
+herdr stays while a collaborator still uses it
+([0012](../kb/0012-terminal-tuios.md)); its keys have moved to TUIOS, and
+these lines go when herdr does.
 
 | Customization                                                 | Kind | Record                                          |
 | ------------------------------------------------------------- | ---- | ----------------------------------------------- |
@@ -40,6 +40,22 @@ with it.
 | `Ctrl + Alt + Enter` / `Ctrl + Alt + Shift + Enter` split and close | D | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + Alt + ← / →` between panes                            | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + ↑ / ↓` between workspaces                             | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
+| `Ctrl + Q` detaches                                           | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
+
+## TUIOS — 7, all declared
+
+All in the common file [`tuios-common.toml`](tuios-common.toml), which the
+flakes install read-only in `~/.config/tuios/config.d/`; `config.toml`
+stays mutable for host-local settings and wins.
+
+| Customization                                                 | Kind | Record                                          |
+| ------------------------------------------------------------- | ---- | ----------------------------------------------- |
+| Tiled daemon at startup, sidebar on the left (sessions and agents, no marquee), window buttons on the right, notifications for 6 s | D | [0012](../kb/0012-terminal-tuios.md) |
+| `Ctrl + Tab` / `Ctrl + Shift + Tab` for workspaces            | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
+| `Ctrl + Alt + Enter` / `Ctrl + Alt + Shift + Enter` split and close | D | [0008](../kb/0008-keyboard-shortcuts.md)        |
+| `Ctrl + Alt + ← / →` between panes                            | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
+| `Ctrl + ↑ / ↓` between sessions                               | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
+| `Ctrl + Shift + ↑ / ↓` between hosts                          | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + Q` detaches                                           | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 
 ## Keyboard — 1, declared
@@ -59,4 +75,4 @@ The split-view pair counts as two manual keys, one per command.
 
 ## Totals
 
-5 manual, 8 declared.
+5 manual, 15 declared.

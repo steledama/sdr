@@ -70,10 +70,14 @@ channel between agents, is what decided.
 - herdr stays for now, because a collaborator uses it too: the move has to
   be thought through, not imposed. Until then herdr's declared theme and
   keys stay in the sheets.
-- Open details: the permissions of the panes, TUIOS's configuration in Nix
-  (today it is set from the app, only its Claude Code hooks are declared),
-  and its keys, to be designed with the gestures of
-  [0008](0008-keyboard-shortcuts.md).
+- TUIOS's configuration has a common part, the same at home and at work:
+  [`tuios-common.toml`](../o3/tuios-common.toml), only what differs from
+  the defaults of 0.13.3, animations left at the default. The flakes of
+  nixos and nixos-ufficio take it as an input (`flake = false`) and install
+  it read-only in `~/.config/tuios/config.d/`; `config.toml` stays mutable,
+  for trials and host-local settings, and wins. Its keys carry the
+  gestures of [0008](0008-keyboard-shortcuts.md).
+- Open detail: the permissions of the panes.
 - The method's node on messaging between sessions names herdr; the change
   goes to `method` as a signal, in session with the custodian.
 - TUIOS is young and moves fast, like herdr before it.
@@ -88,3 +92,4 @@ Connections:
 
 - [0006 — Terminal: foot with herdr](0006-terminal.md)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
+- [TUIOS common configuration](../o3/tuios-common.toml)

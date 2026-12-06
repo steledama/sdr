@@ -1,0 +1,39 @@
+# The common part of TUIOS's configuration, the same at home and at work.
+#
+# Only what differs from the defaults of TUIOS 0.13.3; everything else,
+# animations included, stays default. The flakes of nixos and nixos-ufficio
+# take this file as an input (flake = false) and install it read-only in
+# ~/.config/tuios/config.d/. ~/.config/tuios/config.toml stays mutable, for
+# trials and host-local settings, and wins over this file.
+#
+# The keys are decided in kb/0008-keyboard-shortcuts.md and listed in
+# o3/shortcuts-legend.md; change them there in the same commit.
+
+[startup]
+# The same as the defaults, but without a [startup] section tiled becomes false.
+tiled = true
+daemon = true
+
+[appearance]
+window_button_position = "right"
+
+[appearance.sidebar]
+position = "left"
+sections = "sessions:40,agents:60"
+marquee = false
+
+[notifications]
+duration = 6
+
+[keybindings.global]
+next_workspace = ["ctrl+tab"]
+prev_workspace = ["ctrl+shift+tab"]
+split_vertical = ["ctrl+alt+enter"]
+close_window = ["ctrl+alt+shift+enter"]
+terminal_focus_left = ["ctrl+alt+left"]
+terminal_focus_right = ["ctrl+alt+right"]
+prev_session = ["ctrl+up"]
+next_session = ["ctrl+down"]
+prev_host = ["ctrl+shift+up"]
+next_host = ["ctrl+shift+down"]
+prefix_detach = ["ctrl+q"]
