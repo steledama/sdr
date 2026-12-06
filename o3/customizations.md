@@ -50,7 +50,7 @@ stays mutable for host-local settings and wins.
 
 | Customization                                                 | Kind | Record                                          |
 | ------------------------------------------------------------- | ---- | ----------------------------------------------- |
-| Tiled daemon at startup, sidebar on the left (sessions and agents, no marquee), window buttons on the right, notifications for 6 s | D | [0012](../kb/0012-terminal-tuios.md) |
+| Tiled daemon at startup, sidebar on the left (sessions, git of the active pane's repository, agents; no marquee), window buttons on the right, notifications for 6 s | D | [0012](../kb/0012-terminal-tuios.md) |
 | `Ctrl + Tab` / `Ctrl + Shift + Tab` for workspaces            | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + Alt + Enter` / `Ctrl + Alt + Shift + Enter` split and close | D | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + Alt + ← / →` between panes                            | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |

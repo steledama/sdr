@@ -19,7 +19,7 @@ window_button_position = "right"
 
 [appearance.sidebar]
 position = "left"
-sections = "sessions:40,agents:60"
+sections = "sessions:35,git:25,agents:40"
 marquee = false
 
 [notifications]
