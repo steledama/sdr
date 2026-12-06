@@ -150,7 +150,7 @@ window mode away from the editor.
 
 ### The prefix: Ctrl+B, on Caps Lock
 
-*Kind:* default in the multiplexers; Caps Lock is declared, on deck for now.
+*Kind:* default in the multiplexers; Caps Lock is declared, on every machine.
 
 Each multiplexer keeps its own default prefix. For tmux, herdr and TUIOS it
 is the same, Ctrl+B, so one gesture works in all of them and every
@@ -159,9 +159,13 @@ documentation page already describes it.
 Caps Lock makes it a single key: pressed alone it sends Ctrl+B, held with
 another key it acts as Ctrl. keyd does it, declared in NixOS
 (`overload(control, C-b)`), and since it works below the keyboard layout it
-holds in COSMIC, in the terminal and on the console. Caps Lock's own
-function is lost. Machines without keyd press Ctrl+B by hand, and the
-prefix is the same.
+holds in COSMIC, in the terminal and on the console. It applies to every
+machine, at home and at work, not only to deck where it was first tried:
+the same key everywhere is what keeps the gesture in the hands. The cost
+goes with it: Caps Lock as a caps lock is gone, on every machine and for
+anyone who uses one, and capitals are typed with Shift. A machine where
+keyd is not in place yet presses Ctrl+B by hand, and the prefix is the
+same.
 
 *Rejected:*
 - F12, the previous prefix. It had to be declared in every multiplexer,

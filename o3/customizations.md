@@ -46,7 +46,7 @@ with it.
 
 | Customization                                                | Kind | Where                       | Record                                   |
 | ------------------------------------------------------------ | ---- | --------------------------- | ---------------------------------------- |
-| Caps Lock: alone sends `Ctrl + B`, the multiplexers' prefix; held acts as `Ctrl` | D | keyd, on deck for now | [0008](../kb/0008-keyboard-shortcuts.md) |
+| Caps Lock: alone sends `Ctrl + B`, the multiplexers' prefix; held acts as `Ctrl` | D | keyd, on every machine | [0008](../kb/0008-keyboard-shortcuts.md) |
 
 ## Firefox — 2 manual, 1 declared
 
