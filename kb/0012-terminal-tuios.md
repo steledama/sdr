@@ -84,6 +84,23 @@ channel between agents, is what decided.
   v0.14.0).
 - TUIOS is young and moves fast, like herdr before it.
 
+### Current limits
+
+Listed beside the strengths, so that none is swept under the rug. With
+them, TUIOS 0.13.3 stays well ahead of herdr.
+
+- **A federated host cannot be detached and attached again** from the
+  interface or with a command (**measured** by the home nixos session).
+  The only way that keeps the configuration is to comment out `addr` in
+  the host's `[hosts.NAME]` table («without it nothing is dialled»,
+  **declared**) and run `tuios config apply` from a terminal outside
+  TUIOS: the daemon sees the change but applies it only after that
+  command or a daemon restart, and the command is refused from a pane.
+  Attaching again is the same in reverse. A little less crude: keep the
+  table in a file included with `include = ["?file.toml"]`, and rename the
+  file. The gesture wanted is in the TUI, such as detach and attach on the
+  host's row in the sidebar.
+
 ## Revisit when
 
 - TUIOS stalls, or its bigger scope starts to cost reliability.
