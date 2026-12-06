@@ -20,6 +20,7 @@ measurement. One of them waits for an upstream project to mature.
 | runtime | 1    | Declare COSMIC's settings in Nix              | w1   |
 | runtime | 1    | Move from herdr to TUIOS                      | —    |
 | runtime | 1    | Measure the K17 on Linux                      | p1   |
+| runtime | 3    | TUIOS session colours                         | —    |
 
 - Larger ultrawides: [0001](../kb/0001-ultrawide-34-monitor.md).
 - Pole A's GPU: [0002](../kb/0002-desktop-compute.md).
@@ -29,6 +30,8 @@ measurement. One of them waits for an upstream project to mature.
   collaborator uses it. Configuration, keys and the method's node are
   done; the pane permissions come from the `nixos` session.
 - K17: [0009](../kb/0009-home-server-k17.md), the points marked to verify.
+- TUIOS session colours: [o2](../o2/tuios-session-colors.md), for the
+  coordinators that apply each repository's accent.
 
 Waits and pauses:
 
