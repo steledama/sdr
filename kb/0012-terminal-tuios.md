@@ -79,8 +79,9 @@ channel between agents, is what decided.
   for trials and host-local settings, and wins. Its keys carry the
   gestures of [0008](0008-keyboard-shortcuts.md).
 - Open detail: the permissions of the panes.
-- The method's node on messaging between sessions names herdr; the change
-  goes to `method` as a signal, in session with the custodian.
+- The method's node on group communication names TUIOS as its one current
+  tool, pointing to this record; herdr has left the canon (method
+  v0.14.0).
 - TUIOS is young and moves fast, like herdr before it.
 
 ## Revisit when

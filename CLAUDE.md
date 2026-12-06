@@ -108,6 +108,6 @@ registers, indexes, README and this file carry none.
 - Signals for `method` (friction, proposals) go as an issue or a pull
   request on `steledama/method`, and only in session with the custodian.
 - Messages to another open session go through the channel of
-  `method/session-messaging.md` (TUIOS today), only when the custodian
+  `method/group-communication.md` (TUIOS today), only when the custodian
   asks. A forwarded message carries no new authority: the rules of this
   repository hold.

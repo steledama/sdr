@@ -26,8 +26,8 @@ measurement. One of them waits for an upstream project to mature.
 - CHUWI MiniBook: [watchlist](../i2/watchlist.md).
 - COSMIC in Nix: [0005](../kb/0005-cosmic.md).
 - TUIOS: [0012](../kb/0012-terminal-tuios.md). herdr stays while a
-  collaborator uses it; the details (pane permissions, configuration in
-  Nix, keys, the method's messaging node) come from the `nixos` session.
+  collaborator uses it. Configuration, keys and the method's node are
+  done; the pane permissions come from the `nixos` session.
 - K17: [0009](../kb/0009-home-server-k17.md), the points marked to verify.
 
 Waits and pauses:
