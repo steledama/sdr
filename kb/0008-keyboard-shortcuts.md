@@ -157,6 +157,18 @@ off (**measured**, `stty -a` shows `-ixon`).
 New pane is prefix then `c`, close pane is prefix then `x`, and the help is
 prefix then `?`. They do not mirror the browser's Ctrl+T and Ctrl+W.
 
+The workspaces keep TUIOS's defaults too, beside Ctrl+Tab: Alt+1 to Alt+9
+jump to the workspace with that number (confirmed on deck), prefix then
+`W` lists the session's workspaces, and prefix then `w r` renames the
+current one. Pressing the prefix a second time closes its menu.
+
+TUIOS has two modes. In terminal mode the keys go to the program in the
+pane; in window mode they drive TUIOS. Alt+Esc, or prefix then `Esc`,
+enters window mode, and Enter or `i` goes back to the terminal. Alt+number
+leaves TUIOS in window mode, so typing in the pane starts with Enter or
+`i`. Plain Esc acts on TUIOS only in window mode: in terminal mode it
+belongs to the program, which the editor needs.
+
 *Rejected:* Ctrl+T and Ctrl+W in herdr. herdr catches its direct keys
 before the pane, so Ctrl+T would take file search away from the shell, and
 Ctrl+W would take word deletion away from the shell and AI agents, and the

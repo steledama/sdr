@@ -21,6 +21,9 @@ window_button_position = "right"
 position = "left"
 sections = "sessions:35,git:25,agents:40"
 marquee = false
+# The active row sits in a coloured pill; the default "bar" marks it only
+# with a thin bar, too easy to miss.
+row_style = "pill"
 
 [notifications]
 duration = 6
