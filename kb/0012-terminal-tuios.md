@@ -99,7 +99,8 @@ them, TUIOS 0.13.3 stays well ahead of herdr.
   Attaching again is the same in reverse. A little less crude: keep the
   table in a file included with `include = ["?file.toml"]`, and rename the
   file. The gesture wanted is in the TUI, such as detach and attach on the
-  host's row in the sidebar.
+  host's row in the sidebar, or a command; asked upstream in
+  [tuios#2804](https://github.com/Gaurav-Gosain/tuios/issues/2804).
 
 ## Revisit when
 
