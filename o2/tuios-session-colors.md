@@ -29,8 +29,9 @@ groups can be told apart at a glance.
   uses for the repositories outside the method, with their dashed border
   and the label «outside the method».
 - So no repository of the method picks a grey, or a near-grey such as a
-  slate, as its `ACCENT`. The rule concerns every repository of the group:
-  it can go to `method` beside the proposal on repository colours.
+  slate, as its `ACCENT`. The rule concerns every repository of the group,
+  so it is proposed to `method`, beside its «Accent of the group»
+  ([method#2](https://github.com/steledama/method/issues/2)).
 
 ## What is known
 
