@@ -213,8 +213,8 @@ gain:
 
 - The custom keys live in three places. TUIOS's are declared in its
   common file, [`tuios-common.toml`](../o3/tuios-common.toml), which the
-  flakes of nixos and nixos-ufficio take as an input and install read-only
-  in `~/.config/tuios/config.d/`, while `config.toml` stays mutable and
+  flakes of the home nixos and the work nixos take as an input and
+  install read-only in `~/.config/tuios/config.d/`, while `config.toml` stays mutable and
   wins. Caps Lock as the prefix (keyd) is declared in the NixOS
   configuration. COSMIC's are manual desktop settings outside the
   declaration ([0005](0005-cosmic.md)). Firefox's are manual, per profile in
