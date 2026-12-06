@@ -36,8 +36,14 @@ groups can be told apart at a glance.
 ## What is known
 
 - On svezia the colours are set by hand following this rule: each
-  repository of the method takes its `ACCENT`, the others the neutral grey
-  (**declared** by the work nixos session).
+  repository of the method takes its `ACCENT`, the others the neutral grey.
+  The one repository of the method that had a slate has moved to a
+  stronger colour, so none uses a grey any more (**declared** by the work
+  nixos session).
+- On deck the rule already holds: its five sessions are all repositories
+  of the method, and each carries the `ACCENT` of its `project.py`; none
+  is outside the method, so no grey is needed (**measured**,
+  `tuios list-sessions --json`, 2026-12-06).
 - On deck the colours are set by hand, one session at a time:
   `tuios set-session-accent -s <session> <#hex>`, which takes hexadecimal
   values (**measured**).
