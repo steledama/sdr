@@ -17,14 +17,33 @@ the views and for the multiplexer. TUIOS, chosen in
 the `ACCENT` of each repository's `o3/view/project.py`, which already tells
 the views apart (sdr: `#a21caf`).
 
+## Decided
+
+The custodian's decision, 2026-12-06: **neutral grey is reserved for the
+repositories outside the method; every repository that follows the method
+has a colour of its own.** Grey means «outside the method» wherever the
+colour shows, in the coordinator's home and in TUIOS's sidebar, so the two
+groups can be told apart at a glance.
+
+- The grey is `#6b7280`, the same `--muted` that the coordinator's home
+  uses for the repositories outside the method, with their dashed border
+  and the label «outside the method».
+- So no repository of the method picks a grey, or a near-grey such as a
+  slate, as its `ACCENT`. The rule concerns every repository of the group:
+  it can go to `method` beside the proposal on repository colours.
+
 ## What is known
 
+- On svezia the colours are set by hand following this rule: each
+  repository of the method takes its `ACCENT`, the others the neutral grey
+  (**declared** by the work nixos session).
 - On deck the colours are set by hand, one session at a time:
   `tuios set-session-accent -s <session> <#hex>`, which takes hexadecimal
   values (**measured**).
 - TUIOS says the colour survives a detach and a reattach (**declared**).
 - Not measured: whether it survives a restart of the daemon, a session
-  that is closed and made again, or `tuios resurrect`.
+  that is closed and made again, or `tuios resurrect`, neither on deck nor
+  on svezia.
 
 ## Questions
 
