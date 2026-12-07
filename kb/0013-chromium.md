@@ -54,6 +54,9 @@ CRD included.
   memory against about 2.1 GiB for Firefox (**measured**, in 0007). Later
   measurements on the sites I use most, Gmail, WhatsApp and Calendar, point
   the same way (**measured**).
+- **One engine on the phone too.** Android ships Chrome, and removing it
+  is hard. With Chromium on the desk the phone stays on Chrome, and no
+  Firefox is needed there either (**declared**, by the custodian).
 - **Feature parity.** Native split view, DRM video through Widevine, and
   the two extensions every browser must run: Bitwarden
   ([0010](0010-secrets-bitwarden.md)) and Floccus for the bookmarks
