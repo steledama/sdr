@@ -1,7 +1,7 @@
 """Identity of sdr on the surfaces of `view/`.
 
 The only file a repository sets for the canon's view builder: name and
-language, accent color, deck source and exclusions. Style, page structure
+language, fallback accent color, deck source and exclusions. Style, page structure
 and contracts stay the canon's (`method/view.md`).
 """
 
@@ -11,7 +11,10 @@ CODE = "sdr"
 # Language of the few labels the build writes by itself: "en" or "it".
 LANGUAGE = "en"
 
-# Accent color, unique among the method's adopters: it tells the views apart.
+# Fallback accent color, for the preview: the published view takes the one
+# assigned by its publisher with --accent (method kb/view-publishing.md,
+# «Accent of the group»). For sdr that is nixos, in `accents` of
+# o3/presentations.nix; keep this copy aligned with it.
 ACCENT = "#a21caf"
 
 # Descriptions of the stages on the home page, in this domain's words.

@@ -11,11 +11,14 @@ session.
 ## Why
 
 The custodian wants every repository to have an accent colour, set by the
-group's coordinator (a proposal forwarded to `method`), and used both for
+group's coordinator (decided in `method` at `d435c1d`), and used both for
 the views and for the multiplexer. TUIOS, chosen in
 [0012](../kb/0012-terminal-tuios.md), can colour a session. The colour is
-the `ACCENT` of each repository's `o3/view/project.py`, which already tells
-the views apart (sdr: `#a21caf`).
+the accent the group's coordinator assigns to each repository, the same
+that tells the views apart (method `kb/view-publishing.md`, «Accent of the
+group»): on deck it is `nixos`, in `accents` of `o3/presentations.nix`
+(sdr: `#a21caf`). The `ACCENT` of each `o3/view/project.py` is only the
+fallback copy, kept aligned with it.
 
 ## Decided
 

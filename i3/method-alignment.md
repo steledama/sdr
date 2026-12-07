@@ -1,8 +1,8 @@
 ---
 cycle: dev
 objective: S
-method_commit: 2e1fabd196a48b5c9ff69cf6fd7ac64735db58eb
-reviewed_at: 2026-12-04
+method_commit: dc047bf318a67829f1ff8e84d8ce9ae90f4a6fde
+reviewed_at: 2026-12-07
 status: aligned
 ---
 
@@ -22,6 +22,9 @@ its report is acquired in `method` at `2266d2b`.
   (`dad7430`), with `kb` and `method` joining in `a9b913a`; the `cycle`
   wrapper carries the canon's `metadata`, and the `eval` profile names
   the examples of provenance.
+- `nostradamus-corner-canon` adopted (method `8265f42`): the corner
+  already had the canonical name, `i2/nostradamus-corner.md`, indexed in
+  `i2/interpretations.md`, and the shape of the node.
 
 ## Adaptations
 
@@ -47,8 +50,9 @@ its report is acquired in `method` at `2266d2b`.
 
 ## Verdict
 
-Aligned with the canon at the marker (`main` at `2e1fabd`), with the
-adaptations above.
+Aligned with the canon at the marker (`main` at `dc047bf`), with the
+adaptations above. The view's accent is assigned by `nixos`, the
+coordinator on deck; `ACCENT` in `o3/view/project.py` is its fallback copy.
 
 ## Limits
 
