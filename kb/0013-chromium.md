@@ -108,6 +108,9 @@ at work.
   It weighs less than a browser that does the work.
 - **Desktop integration.** Chromium follows the GTK theme less well than
   Firefox did.
+- **Bitwarden freezes.** Its extension hangs in Chromium from time to time,
+  which it never did in Firefox (**measured**). I accept it as part of the
+  price.
 - **Widevine costs configuration.** On NixOS it needs a package override
   and an unfree exception, where Firefox downloaded it at runtime.
 - **The default browser** changes in the NixOS configuration, which named

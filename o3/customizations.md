@@ -64,13 +64,14 @@ stays mutable for host-local settings and wins.
 | ------------------------------------------------------------ | ---- | --------------------------- | ---------------------------------------- |
 | Caps Lock: alone sends `Ctrl + B`, the multiplexers' prefix; held acts as `Ctrl` | D | keyd, on every machine | [0008](../kb/0008-keyboard-shortcuts.md) |
 
-## Chromium — 2 manual, 2 declared
+## Chromium — 3 manual, 2 declared
 
 | Customization                                                       | Kind | Where                     | Record                                          |
 | ------------------------------------------------------------------- | ---- | ------------------------- | ----------------------------------------------- |
 | Widevine: package override and unfree exception                     | D    | NixOS configuration       | [0013](../kb/0013-chromium.md)                  |
 | Chromium as the default browser                                     | D    | NixOS configuration       | [0013](../kb/0013-chromium.md)                  |
 | Telemetry off, checked                                              | M    | Chromium settings, per profile | [0013](../kb/0013-chromium.md)             |
+| Bitwarden extension, signed in to the home or work vault            | M    | Extension, per profile    | [0010](../kb/0010-secrets-bitwarden.md)         |
 | Floccus syncs the bookmarks through Google Drive; browser sync off  | M    | Extension, per profile    | [0014](../kb/0014-bookmarks-floccus.md)         |
 
 Chromium's keys stay at their defaults. Firefox's two manual keys for split
@@ -79,4 +80,4 @@ view and its declared telemetry policy left with Firefox
 
 ## Totals
 
-5 manual, 16 declared.
+6 manual, 16 declared.
