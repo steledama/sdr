@@ -1,8 +1,12 @@
 ---
-status: proposed
+status: superseded
 ---
 
 # 0007 — Firefox
+
+Superseded by [0013](0013-chromium.md): Chrome Remote Desktop needs a
+persistent clipboard permission that only Chromium grants, and one browser
+is worth more than the split-view shortcut.
 
 - **Area:** browser
 
@@ -76,5 +80,6 @@ in profiles, one for home and one for work.
 
 Connections:
 
+- [0013 — Chromium](0013-chromium.md)
 - [0002 — Desktop compute: a laptop first, a mini PC only at the two poles](0002-desktop-compute.md)
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)

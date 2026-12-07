@@ -8,7 +8,7 @@ The one-page sheet for [0008](../kb/0008-keyboard-shortcuts.md), which
 gives the choices and their reasons.
 
 Rule: **without Shift** forward or do, **with Shift** back or undo.
-**Super** = windows (COSMIC), **Ctrl+Alt** = panes (TUIOS and split view),
+**Super** = windows (COSMIC), **Ctrl+Alt** = panes (TUIOS),
 **Ctrl** = TUIOS workspaces and sessions, **Ctrl+Shift+↑ / ↓** = TUIOS hosts.
 
 Kind: unmarked = default, **(D)** = declared (NixOS, and TUIOS's common file
@@ -50,10 +50,9 @@ Kind: unmarked = default, **(D)** = declared (NixOS, and TUIOS's common file
 | Prefix, then: new pane `c`, close pane `x`, help `?`         | `Ctrl + B`, or `Caps Lock` alone (D) |
 | Prefix, then: workspace list `W`, rename workspace `w r`; prefix again closes the menu | `Ctrl + B`, or `Caps Lock` alone (D) |
 
-## Firefox
+## Chromium
 
 | Action                                                       | Shortcut                                            |
 | ------------------------------------------------------------ | --------------------------------------------------- |
-| Next / previous tab (also between the halves of split view)  | `Ctrl + Tab` / `Ctrl + Shift + Tab`                 |
-| Split view / separate                                        | `Ctrl + Alt + Enter` / `Ctrl + Alt + Shift + Enter` (M) |
+| Next / previous tab                                          | `Ctrl + Tab` / `Ctrl + Shift + Tab`                 |
 | New tab / close tab                                          | `Ctrl + T` / `Ctrl + W`                             |

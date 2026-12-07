@@ -1,0 +1,122 @@
+---
+status: accepted
+---
+
+# 0013 — Chromium
+
+- **Area:** browser
+
+## Context
+
+[0007](0007-firefox.md) chose Firefox, coming from Chromium. Its deciding
+argument was a shortcut: `about:keyboard` binds keys to Firefox's own split
+view, so the browser shared the pane keys of the terminal multiplexer
+([0008](0008-keyboard-shortcuts.md)). Its other reasons were the GTK
+integration and an engine that is not the dominant one. Its cost was
+memory.
+
+A new fact broke the balance. I use Chrome Remote Desktop (CRD) every day
+to reach the work PC, from the office and from home, and in Firefox the
+clipboard between the two machines does not work:
+
+- CRD keeps the clipboards in sync through the Async Clipboard API, which
+  needs the `clipboard-read` permission. Chromium grants it once per site;
+  Firefox (125 and later) has no persistent permission and asks "Paste" on
+  every read, so a continuous sync cannot work (**declared**, browser
+  documentation; that this is the cause, and not CRD's extension, which
+  serves the host side, is **derived**).
+- Google names Chrome as the client's browser. There is no native client on
+  Linux or Windows: the `.deb` and `.msi` packages are hosts only, and the
+  "app" is a web app installed from a Chromium browser (**declared**).
+- The only workaround in Firefox is the test flag
+  `dom.events.testing.asyncClipboard`, not meant for daily use
+  (**declared**).
+
+In Chromium, CRD works fully, clipboard included: I used it that way before
+moving to Firefox (**measured**).
+
+Weighing it again, I copy and paste across CRD far more often than I split
+the browser view. And keeping two browsers, Firefox for everything and
+Chromium for CRD alone, would sacrifice something more fundamental than a
+shortcut: minimal complexity, a small attack surface, no duplicated
+applications. A browser is the largest application on the desk, and the one
+no modern workstation can do without.
+
+## Decision
+
+**Chromium, alone, on every machine.** One browser that does everything,
+CRD included.
+
+- **CRD works.** The clipboard syncs in both directions, as it did before
+  (**measured**).
+- **Memory.** Chromium is the lighter of the two. With the same three tabs
+  on my N150 laptop, all its processes took about 1.5 GiB of proportional
+  memory against about 2.1 GiB for Firefox (**measured**, in 0007). Later
+  measurements on the sites I use most, Gmail, WhatsApp and Calendar, point
+  the same way (**measured**).
+- **Feature parity.** Native split view, extensions (Bitwarden,
+  [0010](0010-secrets-bitwarden.md)) and DRM video through Widevine.
+- **Free software.** Chromium, not Chrome: CRD does not need Google's build.
+
+Telemetry is checked by hand in the settings of each profile, at home and
+at work.
+
+## Alternatives
+
+- **Firefox with Chromium only for CRD:** a targeted exception that would
+  keep 0007's shortcut. Dropped: two browsers on every machine, against
+  minimalism and a small attack surface.
+- **Firefox with the test flag** `dom.events.testing.asyncClipboard`: a
+  testing switch turned into a daily setting. Dropped.
+- **Firefox, kept as it is:** CRD without a clipboard. That is the problem
+  this record exists to solve.
+- **Ladybird:** a truly independent engine, alpha since 2026-11-23 on Linux
+  and macOS. Not yet the only browser: no extensions, no DRM, and the
+  project itself makes no promises about security today (**declared**).
+  The trial that 0007 planned for the alpha was skipped for this reason.
+- **Vivaldi:** the same engine, so CRD works, and unlike the rest of the
+  family it binds keys to its own commands, tab tiling included. It is the
+  only browser that would keep both CRD and the split-view shortcut.
+  Dropped: its interface is proprietary, and it bundles mail, calendar,
+  feeds and notes, the opposite of minimal.
+- **Brave:** the same engine, with a wallet, rewards, a VPN and an AI
+  assistant on top. Too much surface.
+- **ungoogled-chromium:** less Google, but Widevine and the Google services
+  I live in (Gmail, Calendar, CRD) are not a given.
+- **Chrome, Edge, Opera:** proprietary, with nothing CRD needs beyond
+  Chromium.
+- **qutebrowser:** keys configurable to the extreme on a Chromium engine,
+  but Widevine is fragile and there are no extensions, so no Bitwarden.
+- **Zen, LibreWolf, Floorp, Mullvad Browser, Tor Browser** and the other
+  Gecko derivatives: the same clipboard limit as Firefox. The minor engines
+  0007 listed (Servo, GNOME Web and the rest) are still immature.
+
+## Consequences
+
+- **The split-view shortcut is gone.** Chromium binds keys only to
+  extension commands, not to its own, so `Ctrl + Alt + Enter` no longer
+  splits the browser. The Ctrl+Alt layer of 0008 is now the terminal's
+  alone, and two manual keys leave the checklist.
+- **The dominant engine.** I give up 0007's argument for engine diversity.
+  It weighs less than a browser that does the work.
+- **Desktop integration.** Chromium follows the GTK theme less well than
+  Firefox did.
+- **Widevine costs configuration.** On NixOS it needs a package override
+  and an unfree exception, where Firefox downloaded it at runtime.
+- **The default browser** changes in the NixOS configuration, which named
+  Firefox ([0004](0004-nixos.md)).
+
+## Revisit when
+
+- Ladybird ships extensions and reaches beta. Then try it as the only
+  browser, starting from CRD's clipboard.
+- Firefox grants `clipboard-read` persistently per site.
+- Chromium lets keys be bound to its own commands: the split-view shortcut
+  comes back.
+
+Connections:
+
+- [0007 — Firefox](0007-firefox.md)
+- [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
+- [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
+- [0010 — Secrets: Bitwarden](0010-secrets-bitwarden.md)

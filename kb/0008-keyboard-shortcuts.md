@@ -17,11 +17,11 @@ record below it shapes the keys:
 - COSMIC tiles windows and stacks workspaces ([0005](0005-cosmic.md));
 - the multiplexer holds panes, workspaces, sessions and hosts in the
   terminal: TUIOS ([0012](0012-terminal-tuios.md)), after herdr;
-- Firefox splits the view and lets its own commands be bound to keys
-  ([0007](0007-firefox.md)).
+- the browser is Chromium ([0013](0013-chromium.md)), which keeps its
+  defaults: it binds keys only to extension commands, not to its own.
 
 Daily work moves between three environments: COSMIC, foot with TUIOS, and
-Firefox. Shortcuts are what turns those separate choices into one workflow.
+Chromium. Shortcuts are what turns those separate choices into one workflow.
 
 ## Decision
 
@@ -48,7 +48,7 @@ Every shortcut here is one of three kinds, from best to worst:
    machine gets it with the rest of the system. This is one of the great
    advantages of a declarative environment.
 3. **Manual.** It cannot be declared, because the program keeps it in its
-   own settings (COSMIC's panels, Firefox's `about:keyboard`). It has to be
+   own settings (COSMIC's panels). It has to be
    set by hand on each machine or profile. Thanks to this repository it is
    at least documented and versioned, so setting it is a checklist, not a
    memory exercise.
@@ -57,8 +57,7 @@ Each choice below says its kind, and the legend marks it.
 
 ### One modifier per layer
 
-**Super** acts on windows (COSMIC), **Ctrl+Alt** on panes (TUIOS panes and
-Firefox split view), and **Ctrl** on TUIOS's workspaces and sessions, with
+**Super** acts on windows (COSMIC), **Ctrl+Alt** on panes (TUIOS), and **Ctrl** on TUIOS's workspaces and sessions, with
 **Ctrl+Shift** on the vertical arrows for its hosts. The layers stay apart
 because each family is free in the other programs: COSMIC uses Super, and
 neither foot nor COSMIC binds Ctrl+Alt.
@@ -78,11 +77,10 @@ direction, so Shift climbs a level instead, from TUIOS's sessions
 
 ### Tabs and workspaces: Ctrl+Tab and Ctrl+Shift+Tab
 
-*Kind:* default in Firefox, declared in TUIOS.
+*Kind:* default in Chromium, declared in TUIOS.
 
-The combination is native in Firefox and added in TUIOS on top of its
-defaults. In Firefox the two halves of a split view are tabs side by side,
-so Ctrl+Tab also moves between them. TUIOS has no tabs: its nearest unit
+The combination is native in the browser and added in TUIOS on top of its
+defaults. TUIOS has no tabs: its nearest unit
 is the workspace, so Ctrl+Tab moves to the next workspace that has panes.
 In herdr the same keys moved between tabs.
 
@@ -91,15 +89,17 @@ terminal is foot ([0012](0012-terminal-tuios.md)).
 
 ### Vertical split: Ctrl+Alt+Enter, close with Ctrl+Alt+Shift+Enter
 
-*Kind:* declared in TUIOS, manual in Firefox.
+*Kind:* declared.
 
-In Firefox this means "Add to split view" and "Separate split view". In
-TUIOS it means split the pane vertically and close it. The meaning of
-closing differs: Firefox keeps both tabs open, while TUIOS closes the pane
-and ends the program running in it.
+In TUIOS it means split the pane vertically and close it.
 
 *Rejected:*
-- One combination that toggles split on and off, because Firefox does not
+- The same keys for the browser's split view. With Firefox they were a
+  manual pair in `about:keyboard`, "Add to split view" and "Separate split
+  view" ([0007](0007-firefox.md)). Chromium binds no keys to its own
+  commands, and the clipboard of Chrome Remote Desktop weighed more than
+  the shortcut ([0013](0013-chromium.md)).
+- One combination that toggles split on and off, because Firefox did not
   assign the same keys to two commands.
 - Combinations with Backspace. Ctrl+Backspace deletes a word in the shell
   and in AI agents, and Ctrl+Alt+Backspace can be the X keyboard option
@@ -229,8 +229,8 @@ gain:
   install read-only in `~/.config/tuios/config.d/`, while `config.toml` stays mutable and
   wins. Caps Lock as the prefix (keyd) is declared in the NixOS
   configuration. COSMIC's are manual desktop settings outside the
-  declaration ([0005](0005-cosmic.md)). Firefox's are manual, per profile in
-  `about:keyboard`, set once per profile, at home and at work.
+  declaration ([0005](0005-cosmic.md)). The browser has none: Chromium
+  keeps its defaults ([0013](0013-chromium.md)).
 - A configuration that follows this record should declare every declared
   key exactly as written here, and list its manual keys as a checklist.
   Divergences are what this repository exists to catch: a different prefix
@@ -240,8 +240,6 @@ gain:
   keys carry herdr's gestures, with one change of meaning: Ctrl+Up and
   Ctrl+Down walk sessions, not workspaces. herdr's declared keys hold while
   herdr is still in use.
-- `about:keyboard` is experimental. If it changes, the browser half of the
-  scheme changes with it.
 - Changing a shortcut means changing this record and the legend together.
   Any configuration that follows this repository updates in turn.
 
@@ -249,8 +247,8 @@ gain:
 
 - Any record below this one changes: a different desktop, terminal or
   browser means new free combinations and new collisions.
-- COSMIC's shortcuts become declarable, or Firefox stabilizes or drops
-  `about:keyboard`.
+- COSMIC's shortcuts become declarable, or Chromium lets keys be bound to
+  its own commands: the split view could then take Ctrl+Alt+Enter again.
 
 Connections:
 
@@ -259,6 +257,7 @@ Connections:
 - [TUIOS common configuration](../o3/tuios-common.toml)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
+- [0013 — Chromium](0013-chromium.md)
 - [0007 — Firefox](0007-firefox.md)
 - [Shortcuts legend](../o3/shortcuts-legend.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)

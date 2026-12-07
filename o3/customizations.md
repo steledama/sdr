@@ -64,15 +64,18 @@ stays mutable for host-local settings and wins.
 | ------------------------------------------------------------ | ---- | --------------------------- | ---------------------------------------- |
 | Caps Lock: alone sends `Ctrl + B`, the multiplexers' prefix; held acts as `Ctrl` | D | keyd, on every machine | [0008](../kb/0008-keyboard-shortcuts.md) |
 
-## Firefox — 2 manual, 1 declared
+## Chromium — 1 manual, 2 declared
 
 | Customization                                                       | Kind | Where                     | Record                                          |
 | ------------------------------------------------------------------- | ---- | ------------------------- | ----------------------------------------------- |
-| Split view: `Ctrl + Alt + Enter` / separate: `Ctrl + Alt + Shift + Enter` | M | `about:keyboard`, per profile | [0008](../kb/0008-keyboard-shortcuts.md)        |
-| Telemetry and studies off                                           | D    | Firefox policies          | [0007](../kb/0007-firefox.md)                   |
+| Widevine: package override and unfree exception                     | D    | NixOS configuration       | [0013](../kb/0013-chromium.md)                  |
+| Chromium as the default browser                                     | D    | NixOS configuration       | [0013](../kb/0013-chromium.md)                  |
+| Telemetry off, checked                                              | M    | Chromium settings, per profile | [0013](../kb/0013-chromium.md)             |
 
-The split-view pair counts as two manual keys, one per command.
+Chromium's keys stay at their defaults. Firefox's two manual keys for split
+view and its declared telemetry policy left with Firefox
+([0007](../kb/0007-firefox.md)).
 
 ## Totals
 
-5 manual, 15 declared.
+4 manual, 16 declared.
