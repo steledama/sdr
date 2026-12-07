@@ -54,9 +54,16 @@ CRD included.
   memory against about 2.1 GiB for Firefox (**measured**, in 0007). Later
   measurements on the sites I use most, Gmail, WhatsApp and Calendar, point
   the same way (**measured**).
-- **Feature parity.** Native split view, extensions (Bitwarden,
-  [0010](0010-secrets-bitwarden.md)) and DRM video through Widevine.
+- **Feature parity.** Native split view, DRM video through Widevine, and
+  the two extensions every browser must run: Bitwarden
+  ([0010](0010-secrets-bitwarden.md)) and Floccus for the bookmarks
+  ([0014](0014-bookmarks-floccus.md)). Since passwords and bookmarks live
+  in extensions, the change of browser costs no migration.
 - **Free software.** Chromium, not Chrome: CRD does not need Google's build.
+
+At work the server already ran Chromium, headless and without Widevine,
+to render PDFs for the management tools: the desktop browser now uses the
+same engine as the server (**declared**, by the work NixOS session).
 
 Telemetry is checked by hand in the settings of each profile, at home and
 at work.
@@ -120,3 +127,4 @@ Connections:
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
 - [0010 — Secrets: Bitwarden](0010-secrets-bitwarden.md)
+- [0014 — Bookmarks: Floccus](0014-bookmarks-floccus.md)

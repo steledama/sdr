@@ -18,3 +18,4 @@ name, and its status is the one in its frontmatter.
 - [0011 — Home switch: the TL-SG108 stays, a D-Link in front of `game`](0011-home-switch.md) (accepted)
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md) (accepted)
 - [0013 — Chromium](0013-chromium.md) (accepted)
+- [0014 — Bookmarks: Floccus](0014-bookmarks-floccus.md) (accepted)
