@@ -146,6 +146,20 @@ a list of names is a map of the machines behind it.
   static, and the cost of age keys and re-encryption is higher than
   restoring them by hand (**declared**, home configuration repository,
   secrets management node).
+- **Bitwarden's SSH key item:** not adopted for now. The item holds a
+  private key, its public key and its fingerprint; the key cannot be
+  edited after creation, import takes only OpenSSH or PKCS#8, and
+  Bitwarden generates only Ed25519 keys (**measured**, Bitwarden help,
+  «About SSH», read 2026-12-08). It exists for the SSH agent of the
+  desktop app, so that ssh and git sign through the vault with no key on
+  disk. Import re-serializes the key in OpenSSH format and stores a
+  key protected by a passphrase decrypted: what comes back matches the
+  file only for a key already in OpenSSH format, line endings aside
+  (**derived**, from the import code of the Bitwarden SDK, not verified
+  end to end). The contract wants a copy of a file byte for byte,
+  compared by hash, and a secure note keeps it; the home configuration
+  does not use the desktop agent (**declared**, home configuration
+  repository). How to create the item with `bw` is not documented.
 - **A scope prefix in the names** ("home/", "work/"): dropped, because
   separate accounts and folders already carry the scope.
 - **A fixed prefix per repository:** dropped, because one host can serve
@@ -199,6 +213,9 @@ works at once.
   server, keeps the same clients and the same contract.
 - Bitwarden changes its terms or its command-line client in a way that
   breaks the check.
+- SSH keys should leave the disk and be used through an agent, or the
+  SSH key item gives back a file byte for byte and can be created from
+  the command line: the item comes back on the table.
 
 Connections:
 
