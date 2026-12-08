@@ -1,8 +1,8 @@
 ---
 cycle: dev
 objective: S
-method_commit: dc047bf318a67829f1ff8e84d8ce9ae90f4a6fde
-reviewed_at: 2026-12-07
+method_commit: 87af1623e05b7123d6c635c2c1fdcda96e1ec2ad
+reviewed_at: 2026-12-08
 status: aligned
 ---
 
@@ -25,6 +25,13 @@ its report is acquired in `method` at `2266d2b`.
 - `nostradamus-corner-canon` adopted (method `8265f42`): the corner
   already had the canonical name, `i2/nostradamus-corner.md`, indexed in
   `i2/interpretations.md`, and the shape of the node.
+- `method-version-in-profile` adopted (method `87af162`): `sdr` is in
+  `main` mode and leaves it implicit, as the prescription allows; there
+  is no `o3/skills/method.md`, so no override of the update or marker
+  steps to drop, and `CLAUDE.md` has no rule on pulling the checkout.
+- `composition-in-profile` adopted (method `87af162`): the `cycle`
+  wrapper copies `composes: eval exec commit` unchanged, and no local
+  skill is called in the round.
 
 ## Adaptations
 
@@ -50,7 +57,7 @@ its report is acquired in `method` at `2266d2b`.
 
 ## Verdict
 
-Aligned with the canon at the marker (`main` at `dc047bf`), with the
+Aligned with the canon at the marker (`main` at `87af162`), with the
 adaptations above. The view's accent is assigned by `nixos`, the
 coordinator on deck; `ACCENT` in `o3/view/project.py` is its fallback copy.
 
