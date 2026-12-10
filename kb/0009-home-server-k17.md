@@ -38,8 +38,6 @@ On top of 0002's criteria, I set these:
 16 GB LPDDR5X-8533 and a 512 GB SSD**, at €549.99 on GMKtec's European
 store, shipped free from its EU warehouse with a two-year warranty, or
 about €610 on Amazon Italy with a coupon (November 2026, **declared**).
-Bought on 2026-12-01 on GMKtec's European store at €549.99, with a
-Bluetooth keyboard included; ordered, not yet shipped.
 
 - **Platform.** Lunar Lake (2024): 4 P-cores and 4 E-cores, Arc 130V,
   memory on the package. Three power modes: 20 W silent, 25 W balanced,
@@ -125,9 +123,8 @@ Scored against the [watchlist](../i2/watchlist.md), November 2026:
 - To measure once it arrives: idle power at the wall under Linux, noise,
   and whether the I226-V works without tuning: no NETDEV WATCHDOG and
   `tx_timeout_count` at zero for days. *[to verify]*
-- The I226-V check closes within the return window, probably the EU
-  minimum of 14 days from delivery, to confirm with GMKtec: a fault
-  there means a return, not a box kept. *[to verify]*
+- The I226-V check closes within the return window: a fault there means
+  a return, not a box kept. *[to verify]*
 - A USB 2.5 GbE adapter outside `igc` (Realtek RTL8156B, driver
   `r8152`, mainline) is the spare port for the gateway, about €20
   (**derived**).

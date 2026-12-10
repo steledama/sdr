@@ -39,9 +39,8 @@ Waits and pauses:
   session. Execution: the `nixos` task «COSMIC dichiarato in Nix» (its
   w4); when it closes, this row goes and the three COSMIC lines in
   `o3/customizations.md` become declared. by: 2027-05.
-- **p1** — the K17 was bought on 2026-12-01 and is not yet shipped.
+- **p1** — the K17 is chosen and not yet on the desk.
   arrival: it is on the desk. Then measure idle power at the wall, noise
   and the I226-V under Linux; the I226-V check, run by the `nixos` task,
-  closes within the return window (probably 14 days from delivery, to
-  confirm). Close this row together with `w5` in the `nixos` plan
+  closes within the return window. Close this row together with `w5` in the `nixos` plan
   («Server di casa su un mini PC al posto di neve»). by: 2027-01.
