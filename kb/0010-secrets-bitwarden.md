@@ -55,6 +55,15 @@ work secrets never share a vault (**declared**, by the custodian).
   note, byte for byte, so it can be compared by hash, even when the file
   joins several parts (a certificate followed by its key). A file too
   large for one note is split into numbered parts, joined back in order.
+- **A password that a browser or an app fills is a login item.** It is a
+  Bitwarden login item, with the user and the address, not the body of a
+  secure note, so the browser can fill it; the same names, folder and
+  inventory apply. Where the host keeps a reference file, the check
+  compares the item's password with the first line of that file;
+  otherwise the item is verified by name. This is the fourth shape,
+  beside a copy of a file, its parts and hidden fields (**measured**, work
+  configuration repository, conforming on 2026-12-10; **declared**, home
+  configuration repository, whose login items are verified by name).
 - **Organization collections are out of scope.** The contract covers the
   folders of a personal account only.
 
