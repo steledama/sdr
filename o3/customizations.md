@@ -27,26 +27,13 @@ nothing.
 
 The screen-off command needs `wlopm`, which is declared.
 
-## herdr — 6, all declared
-
-herdr stays while a collaborator still uses it
-([0012](../kb/0012-terminal-tuios.md)); its keys have moved to TUIOS, and
-these lines go when herdr does.
-
-| Customization                                                 | Kind | Record                                          |
-| ------------------------------------------------------------- | ---- | ----------------------------------------------- |
-| Theme `terminal` with three overrides (selection, active tab, inactive tabs) | D | [0006](../kb/0006-terminal.md)        |
-| `Ctrl + Tab` / `Ctrl + Shift + Tab` for tabs                  | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
-| `Ctrl + Alt + Enter` / `Ctrl + Alt + Shift + Enter` split and close | D | [0008](../kb/0008-keyboard-shortcuts.md)        |
-| `Ctrl + Alt + ← / →` between panes                            | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
-| `Ctrl + ↑ / ↓` between workspaces                             | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
-| `Ctrl + Q` detaches                                           | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
-
 ## TUIOS — 7, all declared
 
 All in the common file [`tuios-common.toml`](tuios-common.toml), which the
 flakes install read-only in `~/.config/tuios/config.d/`; `config.toml`
-stays mutable for host-local settings and wins.
+stays mutable for host-local settings and wins. herdr's theme and six
+declared keys left with herdr ([0006](../kb/0006-terminal.md)); its keys
+live on here.
 
 | Customization                                                 | Kind | Record                                          |
 | ------------------------------------------------------------- | ---- | ----------------------------------------------- |
@@ -80,4 +67,4 @@ view and its declared telemetry policy left with Firefox
 
 ## Totals
 
-6 manual, 16 declared.
+6 manual, 10 declared.

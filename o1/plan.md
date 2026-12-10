@@ -18,7 +18,7 @@ measurement. One of them waits for an upstream project to mature.
 | runtime | 1    | Verify pole A's GPU on the children's games   | —    |
 | runtime | 1    | Evaluate the CHUWI MiniBook X U300            | —    |
 | runtime | 1    | Declare COSMIC's settings in Nix              | w1   |
-| runtime | 1    | Move from herdr to TUIOS                      | —    |
+| runtime | 1    | TUIOS pane permissions                        | —    |
 | runtime | 1    | Measure the K17 on Linux                      | p1   |
 | runtime | 3    | TUIOS session colours                         | —    |
 
@@ -26,9 +26,8 @@ measurement. One of them waits for an upstream project to mature.
 - Pole A's GPU: [0002](../kb/0002-desktop-compute.md).
 - CHUWI MiniBook: [watchlist](../i2/watchlist.md).
 - COSMIC in Nix: [0005](../kb/0005-cosmic.md).
-- TUIOS: [0012](../kb/0012-terminal-tuios.md). herdr stays while a
-  collaborator uses it. Configuration, keys and the method's node are
-  done; the pane permissions come from the `nixos` session.
+- TUIOS pane permissions: [0012](../kb/0012-terminal-tuios.md), its open
+  detail; they come from the `nixos` session. herdr is retired.
 - K17: [0009](../kb/0009-home-server-k17.md), the points marked to verify.
 - TUIOS session colours: [o2](../o2/tuios-session-colors.md), for the
   coordinators that apply each repository's accent.

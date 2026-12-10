@@ -48,8 +48,8 @@ channel between agents, is what decided.
 ## Alternatives
 
 - **herdr:** the first agentic multiplexer here, with a sidebar of agent
-  states and messages passed through its command line. It stays in use
-  during the transition (see Consequences). Its theme and keys are in
+  states and messages passed through its command line. Retired
+  everywhere (see Consequences); its theme and keys are recorded in
   [0006](0006-terminal.md) and [0008](0008-keyboard-shortcuts.md).
 - **Rex**, by Superlogical, from the author of Ghostty: terminal and
   agentic multiplexer in a single app. Today the client runs only on
@@ -67,9 +67,13 @@ channel between agents, is what decided.
 
 ## Consequences
 
-- herdr stays for now, because a collaborator uses it too: the move has to
-  be thought through, not imposed. Until then herdr's declared theme and
-  keys stay in the sheets.
+- herdr is retired. It stayed while a collaborator used it, so that the
+  move was thought through and not imposed. At home it is no longer
+  declared or installed (**measured**, on deck on 2026-12-10); the work
+  group retired it on 2026-12-10, from the agents' profile, the home and
+  the PCs, and there too the channel between sessions and the terminal in
+  the browser are TUIOS (**declared**, work configuration repository).
+  Its declared theme and keys have left the sheets.
 - TUIOS's configuration has a common part, the same at home and at work:
   [`tuios-common.toml`](../o3/tuios-common.toml), only what differs from
   the defaults of 0.13.3, animations left at the default. The flakes of

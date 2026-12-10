@@ -238,8 +238,8 @@ gain:
   work.
 - The multiplexer is now TUIOS ([0012](0012-terminal-tuios.md)), and its
   keys carry herdr's gestures, with one change of meaning: Ctrl+Up and
-  Ctrl+Down walk sessions, not workspaces. herdr's declared keys hold while
-  herdr is still in use.
+  Ctrl+Down walk sessions, not workspaces. herdr's declared keys left with
+  herdr, retired on 2026-12-10.
 - Changing a shortcut means changing this record and the legend together.
   Any configuration that follows this repository updates in turn.
 
