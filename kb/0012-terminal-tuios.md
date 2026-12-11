@@ -56,6 +56,11 @@ channel between agents, is what decided.
   macOS, Linux gets only the server, a Linux client is expected in 2027,
   and it is not open source (**declared**). Not usable here yet; watched
   in [i1](../i1/rex.md).
+- **`mode = "strict"` for the panes:** each pane holds `read`, `write` and
+  `fan`, its own session and the agents it starts. Dropped: without
+  `admin` no session can reach another, so the channel between sessions
+  breaks, or becomes a star through the one coordinator given `admin` by
+  hand. It would also change the common file shared with the work group.
 - **foot in server mode** (`foot --server` with `footclient`): one process
   for all windows, so new windows open faster and share fonts and memory.
   Here one foot window holds TUIOS (**measured**, one foot process on deck
@@ -82,7 +87,17 @@ channel between agents, is what decided.
   `~/.config/tuios/config.d/`; `config.toml` stays mutable,
   for trials and host-local settings, and wins. Its keys carry the
   gestures of [0008](0008-keyboard-shortcuts.md).
-- Open detail: the permissions of the panes.
+- **Pane permissions stay open.** No `[agents.permissions]` is set, so
+  TUIOS's default `mode = "open"` holds and every pane has `admin`
+  (**measured**, `tuios pane-grants`, deck, 2026-12-11). Talking to another
+  session, or starting an agent there, needs `admin`: no narrower grant
+  covers it in 0.13.3 (**declared**, `tuios --skill grants`), and that
+  channel is what decided for TUIOS. The risk that matters, an agent
+  answering another agent's permission prompt, is closed anyway:
+  `respond` is never part of `admin` and comes only from the person. The
+  group's rules do the rest: a message carries no authority, nobody types
+  into a pane on `needs_input`, and each agent closes only the panes it
+  opened.
 - The method's node on group communication names TUIOS as its one current
   tool, pointing to this record; herdr has left the canon (method
   v0.14.0).
@@ -122,6 +137,8 @@ them, TUIOS 0.13.3 stays well ahead of herdr.
 - TUIOS stalls, or its bigger scope starts to cost reliability.
 - Rex ships a Linux client, or opens its source.
 - foot falls behind on a terminal feature I need.
+- TUIOS adds a grant for messages between sessions narrower than `admin`:
+  then `strict` costs the channel nothing.
 
 Connections:
 
