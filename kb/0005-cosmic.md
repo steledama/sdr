@@ -148,18 +148,19 @@ state that apps write on their own.
   from its panels, and those settings are copied between machines rather
   than declared. In practice they are few and take minutes to redo
   (**measured**). *[to evaluate as Nix support matures]*
-- The proposed way to declare them keeps a fixed part and a free part
-  apart without conflict. COSMIC stores one file per key in
-  `~/.config/cosmic`, and ships its defaults in `share/cosmic` in the data
-  directories (**measured** on deck); the user's file wins over the
-  default (**derived**, from the layout). Declaring the chosen
-  values as defaults there, rather than as read-only links in the user's
-  directory, lets the Settings panel still change any key locally, as
-  TUIOS's common file does with `config.toml` (see
-  [0012](0012-terminal-tuios.md)). It remains to try it on one harmless
-  key, to check that precedence, and that COSMIC also reads defaults from
-  the user's profile. The values are still written in COSMIC's internal
-  format.
+- The way to declare them keeps a fixed part and a free part apart
+  without conflict. COSMIC stores one file per key in `~/.config/cosmic`,
+  and reads defaults from `share/cosmic` in the data directories
+  (**measured** on deck). The chosen values are declared as defaults
+  there, in the Home Manager profile, rather than as read-only links in
+  the user's directory, so the Settings panel can still change any key
+  locally, as TUIOS's common file does with `config.toml` (see
+  [0012](0012-terminal-tuios.md)). Tried on deck with the 24-hour clock:
+  with no user file the panel and Settings show the declared default;
+  changed from Settings, COSMIC writes the user file, which wins; a Home
+  Manager switch leaves it alone (**declared**, from the `nixos`
+  knowledge base, commit d61fba5). The values are still written in
+  COSMIC's internal format.
 
 ## Revisit when
 

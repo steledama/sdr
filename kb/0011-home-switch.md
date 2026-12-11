@@ -49,7 +49,13 @@ reason (**declared**, by the custodian, 2026-12-04). Nothing is bought.
 
 - Whether the drops come from the card or from the switch stays
   unknown; the D-Link isolates `game`, so a hang of its card does not
-  reach the rest of the network.
+  reach the rest of the network. It did so in December 2026: the
+  I225-V left Windows too without network, with the link lights on and
+  no error, until the driver was removed and the hardware detected
+  again, and the fault stayed on `game` (**declared**, from the `nixos`
+  knowledge base, task on `game`'s network card). The card question is
+  open again there, with no decision; a replacement would be an
+  internal PCIe card outside I225/I226, not USB.
 - The home network stays at 1G between switches; luna's 2.5G port runs
   at 1G (**derived**).
 

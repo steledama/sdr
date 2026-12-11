@@ -7,8 +7,9 @@ cycle: runtime
 ## Direction
 
 The records are in place and the setup is in daily use. Nothing is ready
-to do: the work left waits for the World, one point for an upstream
-project to mature, two for hardware to reach the desk and be measured.
+to do here: the work left waits for the World, one point for the
+`nixos` session to verify COSMIC's declared settings, two for hardware
+to reach the desk and be measured.
 New work enters only with a real need.
 
 ## Tasks
@@ -26,13 +27,14 @@ New work enters only with a real need.
 
 Waits and pauses:
 
-- **w1** — COSMIC's settings cannot yet be declared reliably in Nix.
-  arrival: a COSMIC or Home Manager release that supports them, seen in a
-  session. Execution: the `nixos` task «COSMIC dichiarato in Nix» (its
-  w4); when it closes, this row goes and the six COSMIC lines in
-  `o3/customizations.md` become declared. The proposed form, declared
-  defaults under the user's free layer, is in
-  [0005](../kb/0005-cosmic.md), Consequences. by: 2027-05.
+- **w1** — COSMIC's six universal settings are declared in `nixos` as
+  defaults in the Home Manager profile (commit 52728a3, the way in
+  [0005](../kb/0005-cosmic.md), Consequences), active on deck, on `game`
+  and `neve` at their next update. The `nixos` task «COSMIC dichiarato
+  in Nix» stays open until the keys other than the clock are verified on
+  a profile with no user files, at the latest on luna. arrival: that
+  task closes, seen in a session; then this row goes and the six COSMIC
+  lines in `o3/customizations.md` become declared. by: 2027-05.
 - **p1** — the K17 is chosen and not yet on the desk.
   arrival: it is on the desk. Then measure idle power at the wall, noise
   and the I226-V under Linux; the I226-V check, run by the `nixos` task,

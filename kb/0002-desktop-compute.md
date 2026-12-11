@@ -119,13 +119,18 @@ These are ordered by weight, and each candidate in the
     kernel module is open, but its user space stays proprietary
     (**declared**). Resume from suspend hangs on the tower under NixOS:
     the journals of 6 and 7 December show `nvidia-modeset` losing the
-    display and `systemd-sleep` stuck waiting on the NVIDIA module,
-    blamed on the driver (620.73.04, open modules) and the suspend path
-    nixpkgs uses by default (**declared**, from the `nixos` knowledge
-    base, «Sospensione sotto NixOS»). A fix through NVIDIA's own
-    suspend and resume services is on trial there, waiting for a rebuild
-    of the tower. If it holds, this fault stops weighing against the
-    tower, and only NVIDIA's general Linux support remains.
+    display and `systemd-sleep` stuck waiting on the NVIDIA module
+    (**declared**, from the `nixos` knowledge base, «Sospensione sotto
+    NixOS», and its task on `game`'s suspend). NVIDIA's own suspend and
+    resume services did not fix it: short suspends of 1–2 minutes hold,
+    one of an hour hung at the same point and needed a forced restart.
+    The current suspect is the monitor, an LG 34UC89G with a G-Sync
+    module on DisplayPort, whose Deep Sleep starts only after a while
+    without signal and would explain why the length matters. Deep Sleep
+    is now off and a long suspend is under test; driver options come
+    next. If the monitor is to blame, the fault weighs on the G-Sync
+    pairing more than on the tower's driver, and only NVIDIA's general
+    Linux support remains against it.
 
 ## Revisit when
 
