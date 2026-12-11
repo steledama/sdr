@@ -105,6 +105,17 @@ them, TUIOS 0.13.3 stays well ahead of herdr.
   file. The gesture wanted is in the TUI, such as detach and attach on the
   host's row in the sidebar, or a command; asked upstream in
   [tuios#2804](https://github.com/Gaurav-Gosain/tuios/issues/2804).
+  The maintainer answered on 2026-12-10 (**declared**): there is no
+  detach today; the plan is to add `tuios hosts disconnect NAME` and
+  `tuios hosts connect NAME`, with an entry in the host's menu in the
+  rail and in the command palette. The state will live in the daemon,
+  not in the configuration, so it works with the read-only configuration
+  that Nix installs, and it lasts until the host connects again. Muting
+  a host in the Inbox while it stays connected is a separate request,
+  [tuios#2852](https://github.com/Gaurav-Gosain/tuios/issues/2852). The
+  issue is open and nothing is released: the workaround above holds
+  until a release ships the commands, and then this limit leaves the
+  list.
 
 ## Revisit when
 
