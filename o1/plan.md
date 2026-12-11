@@ -6,15 +6,15 @@ cycle: runtime
 
 ## Direction
 
-The records are in place and the setup is in daily use: the work left is
-the open points that the records name, each to settle by evaluation or
-measurement. One of them waits for an upstream project to mature.
+The records are in place and the setup is in daily use. Nothing is ready
+to do: the work left waits for the World, one point for an upstream
+project to mature, two for hardware to reach the desk and be measured.
+New work enters only with a real need.
 
 ## Tasks
 
 | Cycle   | Obj. | Task                                          | Dep. |
 | ------- | ---- | --------------------------------------------- | ---- |
-| runtime | 3    | TUIOS session colours                         | —    |
 | runtime | 1    | Declare COSMIC's settings in Nix              | w1   |
 | runtime | 1    | Measure the K17 on Linux                      | p1   |
 | runtime | 1    | Measure pole A on the children's games        | p2   |
@@ -23,8 +23,6 @@ measurement. One of them waits for an upstream project to mature.
   in its Consequences.
 - COSMIC in Nix: [0005](../kb/0005-cosmic.md).
 - K17: [0009](../kb/0009-home-server-k17.md), the points marked to verify.
-- TUIOS session colours: [o2](../o2/tuios-session-colors.md), for the
-  coordinators that apply each repository's accent.
 
 Waits and pauses:
 
