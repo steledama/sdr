@@ -95,7 +95,30 @@ These are ordered by weight, and each candidate in the
 - Pole B has a concrete use: the always-on home server of
   [0009](0009-home-server-k17.md).
 - Pole A replaces the gaming tower only if its GPU is enough for the games
-  my children actually play. *[to verify]*
+  my children actually play. I want to replace the tower: it is big, and
+  its NVIDIA card is the weaker choice on Linux. The games are Fortnite,
+  Rainbow Six Siege and GTA V, played competitively on a 144 Hz 21:9
+  screen at 2560×1080, so the question is whether pole A holds 144 fps at
+  competitive settings, not how good it looks.
+  - **The games stay on Windows.** Their anti-cheat blocks Siege and GTA
+    Online on Linux, and Fortnite's Linux beta (December 2026) asks for
+    Secure Boot, TPM 2.0 and a signed kernel, and was not tested on NixOS
+    (**declared**). A pole-A box would dual-boot like the tower does.
+  - **Estimate.** The Radeon 8060S sits between the laptop RTX 4060 and
+    4070 (**declared**, Notebookcheck), so about 50–60% of the tower's
+    desktop RTX 4070 (**derived**). At competitive settings the gap
+    narrows, since the CPU weighs more and Strix Halo's beats the tower's
+    Ryzen 5 5600X (**derived**). Siege should stay well above 144 fps;
+    Fortnite at low settings lands around 120–150 and is the game that
+    decides; GTA Online should sit near 144 (**derived**, from weak
+    sources, without 1% lows).
+  - **Check.** Measure average and 1% low fps in Fortnite, with the
+    children's settings on their 144 Hz screen, within the return window
+    of a pole-A box.
+  - **On Linux** AMD's driver lives in the kernel and in Mesa; NVIDIA's
+    kernel module is open, but its user space stays proprietary
+    (**declared**). A failed resume from suspend on the tower is
+    remembered, not measured.
 
 ## Revisit when
 

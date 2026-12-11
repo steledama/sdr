@@ -14,14 +14,15 @@ measurement. One of them waits for an upstream project to mature.
 
 | Cycle   | Obj. | Task                                          | Dep. |
 | ------- | ---- | --------------------------------------------- | ---- |
-| runtime | 1    | Verify pole A's GPU on the children's games   | —    |
 | runtime | 1    | Evaluate the CHUWI MiniBook X U300            | —    |
 | runtime | 1    | Declare COSMIC's settings in Nix              | w1   |
 | runtime | 1    | TUIOS pane permissions                        | —    |
 | runtime | 1    | Measure the K17 on Linux                      | p1   |
+| runtime | 1    | Measure pole A on the children's games        | p2   |
 | runtime | 3    | TUIOS session colours                         | —    |
 
-- Pole A's GPU: [0002](../kb/0002-desktop-compute.md).
+- Pole A on the games: [0002](../kb/0002-desktop-compute.md), the check
+  in its Consequences.
 - CHUWI MiniBook: [watchlist](../i2/watchlist.md).
 - COSMIC in Nix: [0005](../kb/0005-cosmic.md).
 - TUIOS pane permissions: [0012](../kb/0012-terminal-tuios.md), its open
@@ -42,3 +43,7 @@ Waits and pauses:
   and the I226-V under Linux; the I226-V check, run by the `nixos` task,
   closes within the return window. Close this row together with `w5` in the `nixos` plan
   («Server di casa su un mini PC al posto di neve»). by: 2027-01.
+- **p2** — the custodian wants to replace the gaming tower with a pole-A
+  box, and none is bought yet. arrival: a pole-A box is on the desk. Then
+  measure average and 1% low fps in Fortnite with the children's
+  settings on their 144 Hz screen, within the return window. by: 2027-06.
