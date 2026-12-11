@@ -1,8 +1,8 @@
 ---
 cycle: dev
 objective: S
-method_commit: 87af1623e05b7123d6c635c2c1fdcda96e1ec2ad
-reviewed_at: 2026-12-08
+method_commit: 8a1f80645191d0a00d05ae2be6c9177d0d83bc20
+reviewed_at: 2026-12-11
 status: aligned
 ---
 
@@ -14,24 +14,6 @@ deliberate adaptations, which the next review should not report again,
 and the verdict on the alignment, updated in place; the history of the
 reviews is the git history of this file. `sdr` reads the canon at `main`
 through the `method/` symlink, without a tag.
-
-The prescription `skills-pilot-sdr` closed with the round `dad7430`;
-its report is acquired in `method` at `2266d2b`.
-
-- `skills-from-canon` adopted (method `94d567e`): through the pilot
-  (`dad7430`), with `kb` and `method` joining in `a9b913a`; the `cycle`
-  wrapper carries the canon's `metadata`, and the `eval` profile names
-  the examples of provenance.
-- `nostradamus-corner-canon` adopted (method `8265f42`): the corner
-  already had the canonical name, `i2/nostradamus-corner.md`, indexed in
-  `i2/interpretations.md`, and the shape of the node.
-- `method-version-in-profile` adopted (method `87af162`): `sdr` is in
-  `main` mode and leaves it implicit, as the prescription allows; there
-  is no `o3/skills/method.md`, so no override of the update or marker
-  steps to drop, and `CLAUDE.md` has no rule on pulling the checkout.
-- `composition-in-profile` adopted (method `87af162`): the `cycle`
-  wrapper copies `composes: eval exec commit` unchanged, and no local
-  skill is called in the round.
 
 ## Adaptations
 
@@ -57,7 +39,7 @@ its report is acquired in `method` at `2266d2b`.
 
 ## Verdict
 
-Aligned with the canon at the marker (`main` at `87af162`), with the
+Aligned with the canon at the marker (`main` at `8a1f806`), with the
 adaptations above. The view's accent is assigned by `nixos`, the
 coordinator on deck; `ACCENT` in `o3/view/project.py` is its fallback copy.
 
