@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # 0001 — A 34" 21:9 monitor at 2560×1080
@@ -19,8 +19,10 @@ layouts. Space alone is not what I need. I need space I can think in.
 
 ## Decision
 
-A single **34" 21:9 monitor at 2560×1080**, driven by a laptop placed below
-it.
+A single **34" 21:9 monitor at 2560×1080** at eye level, driven by a
+laptop placed below it, whose own screen is a **secondary surface**. It is
+the setup I recommend: for these needs it is the most balanced, and I feel
+no need to change or improve it (**measured**, in daily use).
 
 I think of it as a *cognitive* monitor rather than a productivity gadget:
 
@@ -34,6 +36,21 @@ I think of it as a *cognitive* monitor rather than a productivity gadget:
 - **Wide sheets fit.** A wide spreadsheet shows its columns without
   horizontal scrolling. This was the original, practical reason, but in the
   end it was not the most important one.
+- **Workspaces move vertically.** Switching between them scrolls the short
+  side of the screen, not the long one, so the eye travels little (see
+  [0005](0005-cosmic.md)).
+- **A secondary surface below.** The laptop's screen, smaller and lower,
+  holds work kept apart from the main task: a chat, a terminal on a
+  peripheral host. Reaching it takes a slight lowering of the gaze: not
+  optimal, but a support, and it keeps the main surface free. It does not
+  split the field of view the way two equal panels side by side do: it
+  sits outside the main field and separates tasks by role.
+- **Mobility.** Undocked, the laptop is the whole workstation, anywhere.
+
+My reading of why it works (**measured** as experience on this desk, not a
+claim about human vision in general): the width fills the lateral field of
+view, and two or three vertical columns make natural, moderate
+multitasking.
 
 My experience (**measured**, not universal): after working this way for a
 while, going back to a 27" 16:9 feels cramped.
@@ -66,10 +83,16 @@ Pixel density of each option (**derived** from size and resolution):
 - **27" 16:9 at 2560×1440:** about 109 ppi and about 60 cm of width. It is
   sharp, but it fits two columns at best.
 - **Two 24" 16:9 panels at 1920×1080:** about 92 ppi, with a bezel in the
-  middle and two screens to manage.
-- **Larger or curved ultrawides (38"–49"):** more space, but at desk distance
-  they push content to the edge of peripheral vision, and the laptop below
-  stops being part of the same view. *[to evaluate]*
+  middle and two screens to manage. Two equal panels side by side compete
+  for the main field of view; the laptop's screen below is subordinate to
+  the main one, and that is the difference.
+- **A mini PC driving the same 34":** the same main surface, but it loses
+  mobility and the secondary surface below.
+- **Larger or curved ultrawides (38"–49"):** dropped. More space, but at
+  desk distance they push content to the edge of peripheral vision, and a
+  larger, often taller panel pushes the laptop's screen further down or out
+  of view, losing the secondary surface. The 34" leaves no lack of space
+  felt (**measured**).
 
 ## Consequences
 
