@@ -108,7 +108,8 @@ them.
   - It has the same battery, about 29 Wh, but runs at 15 W base and up to
     55 W in turbo, against about 6 W for the N150. Battery life is likely
     shorter (**derived**).
-  - Verdict: better as a docked machine, worse in bed. *[to evaluate]*
+  - Verdict: better as a docked machine, worse in bed. Watched as the
+    possible successor; evaluated only when a real need arises.
 - **Framework Laptop 13**
   - Repairable, with upgradeable memory and official Ubuntu and Fedora
     support (**declared**).
