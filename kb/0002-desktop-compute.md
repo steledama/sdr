@@ -117,8 +117,15 @@ These are ordered by weight, and each candidate in the
     of a pole-A box.
   - **On Linux** AMD's driver lives in the kernel and in Mesa; NVIDIA's
     kernel module is open, but its user space stays proprietary
-    (**declared**). A failed resume from suspend on the tower is
-    remembered, not measured.
+    (**declared**). Resume from suspend hangs on the tower under NixOS:
+    the journals of 6 and 7 December show `nvidia-modeset` losing the
+    display and `systemd-sleep` stuck waiting on the NVIDIA module,
+    blamed on the driver (620.73.04, open modules) and the suspend path
+    nixpkgs uses by default (**declared**, from the `nixos` knowledge
+    base, «Sospensione sotto NixOS»). A fix through NVIDIA's own
+    suspend and resume services is on trial there, waiting for a rebuild
+    of the tower. If it holds, this fault stops weighing against the
+    tower, and only NVIDIA's general Linux support remains.
 
 ## Revisit when
 

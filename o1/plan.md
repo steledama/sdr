@@ -29,8 +29,10 @@ Waits and pauses:
 - **w1** — COSMIC's settings cannot yet be declared reliably in Nix.
   arrival: a COSMIC or Home Manager release that supports them, seen in a
   session. Execution: the `nixos` task «COSMIC dichiarato in Nix» (its
-  w4); when it closes, this row goes and the three COSMIC lines in
-  `o3/customizations.md` become declared. by: 2027-05.
+  w4); when it closes, this row goes and the six COSMIC lines in
+  `o3/customizations.md` become declared. The proposed form, declared
+  defaults under the user's free layer, is in
+  [0005](../kb/0005-cosmic.md), Consequences. by: 2027-05.
 - **p1** — the K17 is chosen and not yet on the desk.
   arrival: it is on the desk. Then measure idle power at the wall, noise
   and the I226-V under Linux; the I226-V check, run by the `nixos` task,

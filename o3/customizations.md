@@ -5,8 +5,8 @@ cycle: runtime
 # Customizations
 
 The shopping list: every non-default setting that a record motivates,
-grouped by program. Host-local preferences (tiling gaps, active hint,
-density, dock, terminal font or scrollback) stay out. Each line is a cost
+grouped by program. Host-local preferences (panel size, keyboard layout,
+wallpaper, terminal font or scrollback) stay out. Each line is a cost
 that every machine pays, so a new customization has to be worth it (see
 [0008](../kb/0008-keyboard-shortcuts.md) for the three kinds).
 
@@ -17,13 +17,16 @@ Defaults are not listed, even those a record keeps on purpose, such as
 COSMIC's vertical workspaces ([0005](../kb/0005-cosmic.md)): they cost
 nothing.
 
-## COSMIC — 3, all manual
+## COSMIC — 6, all manual
 
-| Customization                                        | Kind | Where                             | Record                                         |
-| ---------------------------------------------------- | ---- | --------------------------------- | ---------------------------------------------- |
-| Panel vertical on the left, workspaces in the middle | M    | COSMIC Settings, panel           | [0005](../kb/0005-cosmic.md)                   |
-| foot as the default terminal                         | M    | COSMIC Settings, default apps    | [0005](../kb/0005-cosmic.md)                   |
-| `Super + Shift + O` turns the screen off             | M    | COSMIC Settings, custom shortcut | [0008](../kb/0008-keyboard-shortcuts.md)        |
+| Customization                                                          | Kind | Where                             | Record                                   |
+| ---------------------------------------------------------------------- | ---- | --------------------------------- | ---------------------------------------- |
+| Panel vertical on the left, edge to edge, workspaces in the middle; dock off | M | COSMIC Settings, panel and dock | [0005](../kb/0005-cosmic.md)             |
+| foot as the default terminal                                           | M    | COSMIC Settings, default apps     | [0005](../kb/0005-cosmic.md)             |
+| Tiling on by default, per workspace                                    | M    | COSMIC, tiling options            | [0005](../kb/0005-cosmic.md)             |
+| Dark theme, compact density, gaps 4, active window hint 2              | M    | COSMIC Settings, appearance       | [0005](../kb/0005-cosmic.md)             |
+| 24-hour clock                                                          | M    | COSMIC Settings, date and time    | [0005](../kb/0005-cosmic.md)             |
+| `Super + Shift + O` turns the screen off                               | M    | COSMIC Settings, custom shortcut  | [0008](../kb/0008-keyboard-shortcuts.md) |
 
 The screen-off command needs `wlopm`, which is declared.
 
@@ -67,4 +70,4 @@ view and its declared telemetry policy left with Firefox
 
 ## Totals
 
-6 manual, 10 declared.
+9 manual, 10 declared.

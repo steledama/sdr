@@ -52,8 +52,9 @@ In one word: fantastic.
 *Kind:* manual, in COSMIC's settings (see
 [0008](0008-keyboard-shortcuts.md) for the kinds).
 
-The panel stands vertically on the left edge, with the workspace widget in
-the middle. On a wide screen, height is the scarce dimension and width is
+The panel stands vertically on the left edge, stretched to the screen's
+edges, with the workspace widget in the middle; the dock is off. Its size
+(XS today) is left to each host, since it may change with the screen. On a wide screen, height is the scarce dimension and width is
 abundant. A horizontal panel takes rows from every window. A vertical one
 takes columns from a dimension the screen has in excess. On a 21:9 monitor
 at 2560×1080, a strip of the same thickness costs about 2.4 times less of
@@ -103,6 +104,26 @@ COSMIC writes the chosen command into its "Terminal" system action
 (`Terminal: "foot"` in the shortcuts' `system_actions` file). The file looks
 generated rather than hand-written (**derived** from its form).
 
+### Tiling, look and clock: the same on every machine
+
+*Kind:* manual, in COSMIC's settings.
+
+A few more settings are part of how I work, not of one machine, so they
+travel with me (chosen on 2026-12-11, against the list of non-default keys
+**measured** on deck):
+
+- **Tiling on by default, per workspace** (`autotile`, behaviour
+  `PerWorkspace`): the keyboard-driven workflow is the starting point, and
+  a workspace can still float.
+- **Dark theme, compact density, small gaps and hint**: interface and
+  header density compact, gaps between windows 4 instead of 8, active
+  window hint 2 instead of 3. Less chrome, more room for the content.
+- **24-hour clock** in the panel.
+
+The rest stays with each host: panel size, keyboard layout, wallpaper,
+screen-off and suspend timings (a rule of the `nixos` clients), and the
+state that apps write on their own.
+
 ## Alternatives
 
 - **GNOME:** my long-time favorite and minimalist in look, but elephantine
@@ -127,6 +148,18 @@ generated rather than hand-written (**derived** from its form).
   from its panels, and those settings are copied between machines rather
   than declared. In practice they are few and take minutes to redo
   (**measured**). *[to evaluate as Nix support matures]*
+- The proposed way to declare them keeps a fixed part and a free part
+  apart without conflict. COSMIC stores one file per key in
+  `~/.config/cosmic`, and ships its defaults in `share/cosmic` in the data
+  directories (**measured** on deck); the user's file wins over the
+  default (**derived**, from the layout). Declaring the chosen
+  values as defaults there, rather than as read-only links in the user's
+  directory, lets the Settings panel still change any key locally, as
+  TUIOS's common file does with `config.toml` (see
+  [0012](0012-terminal-tuios.md)). It remains to try it on one harmless
+  key, to check that precedence, and that COSMIC also reads defaults from
+  the user's profile. The values are still written in COSMIC's internal
+  format.
 
 ## Revisit when
 
@@ -141,3 +174,4 @@ Connections:
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
+- [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
