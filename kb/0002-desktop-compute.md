@@ -117,20 +117,14 @@ These are ordered by weight, and each candidate in the
     of a pole-A box.
   - **On Linux** AMD's driver lives in the kernel and in Mesa; NVIDIA's
     kernel module is open, but its user space stays proprietary
-    (**declared**). Resume from suspend hangs on the tower under NixOS:
-    the journals of 6 and 7 December show `nvidia-modeset` losing the
-    display and `systemd-sleep` stuck waiting on the NVIDIA module
+    (**declared**). The tower's resume hang under NixOS, which the
+    custodian remembered, was real and is solved: the cause was the Deep Sleep of its monitor, an LG 34UC89G
+    with a G-Sync module on DisplayPort, not NVIDIA's driver. With Deep
+    Sleep off in the monitor's menu, suspends of almost an hour resume
+    cleanly, and the driver runs at nixpkgs' default with no workaround
     (**declared**, from the `nixos` knowledge base, «Sospensione sotto
-    NixOS», and its task on `game`'s suspend). NVIDIA's own suspend and
-    resume services did not fix it: short suspends of 1–2 minutes hold,
-    one of an hour hung at the same point and needed a forced restart.
-    The current suspect is the monitor, an LG 34UC89G with a G-Sync
-    module on DisplayPort, whose Deep Sleep starts only after a while
-    without signal and would explain why the length matters. Deep Sleep
-    is now off and a long suspend is under test; driver options come
-    next. If the monitor is to blame, the fault weighs on the G-Sync
-    pairing more than on the tower's driver, and only NVIDIA's general
-    Linux support remains against it.
+    NixOS»). The fault does not weigh against the tower; only NVIDIA's
+    general Linux support does.
 
 ## Revisit when
 
