@@ -33,8 +33,10 @@ groups can be told apart at a glance.
   and the label «outside the method».
 - So no repository of the method picks a grey, or a near-grey such as a
   slate, as its `ACCENT`. The rule concerns every repository of the group,
-  so it is proposed to `method`, beside its «Accent of the group»
-  ([method#2](https://github.com/steledama/method/issues/2)).
+  so it went to `method`
+  ([method#2](https://github.com/steledama/method/issues/2)), which
+  accepted it at `d8fab3b`: it is now part of «Accent of the group» in
+  the canon's `kb/view-publishing.md`.
 
 ## What is known
 
