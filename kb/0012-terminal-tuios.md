@@ -147,17 +147,22 @@ them, TUIOS 0.13.3 stays well ahead of herdr.
   file. The gesture wanted is in the TUI, such as detach and attach on the
   host's row in the sidebar, or a command; asked upstream in
   [tuios#2804](https://github.com/Gaurav-Gosain/tuios/issues/2804).
-  The maintainer answered on 2026-12-10 (**declared**): there is no
-  detach today; the plan is to add `tuios hosts disconnect NAME` and
-  `tuios hosts connect NAME`, with an entry in the host's menu in the
-  rail and in the command palette. The state will live in the daemon,
-  not in the configuration, so it works with the read-only configuration
-  that Nix installs, and it lasts until the host connects again. Muting
-  a host in the Inbox while it stays connected is a separate request,
-  [tuios#2852](https://github.com/Gaurav-Gosain/tuios/issues/2852). The
-  issue is open and nothing is released: the workaround above holds
-  until a release ships the commands, and then this limit leaves the
-  list.
+  **Solved upstream, not yet released.** The maintainer closed the issue
+  on 2026-12-11 with
+  [tuios#3093](https://github.com/Gaurav-Gosain/tuios/pull/3093), merged,
+  which also closes
+  [tuios#2852](https://github.com/Gaurav-Gosain/tuios/issues/2852),
+  muting a host in the Inbox while it stays connected (**declared**,
+  read on 2026-12-12). It adds `tuios hosts disconnect|connect|mute|unmute
+  NAME`, the same four gestures on a right click on the machine in the
+  rail and in the command palette; a disconnected host shows as
+  `disconnected` and nothing dials it. The daemon keeps the state in
+  `hosts-state.json` in its state folder, across restarts, not in the
+  configuration, so it works with the read-only configuration that Nix
+  installs. The latest release is still 0.13.3 (2026-11-16), the one on
+  the three hosts: the workaround above holds until a release with the
+  PR enters the `nixos` pin; then the gesture is measured on deck and
+  this limit leaves the list.
 
 ## Revisit when
 
