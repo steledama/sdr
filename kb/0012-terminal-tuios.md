@@ -61,10 +61,13 @@ channel between agents, is what decided.
   `admin` no session can reach another, so the channel between sessions
   breaks, or becomes a star through the one coordinator given `admin` by
   hand. It would also change the common file shared with the work group.
-- **A hook that sets each session's colour:** `after-new-window` reads
-  the coordinator's map and runs `set-session-accent` when the accent is
-  missing. Not adopted for now: the sessions are stable, and it would add
-  a script to each `nixos` for a colour that rarely needs setting again.
+- **Session colours set by hand, with no hook:** each accent set once with
+  `tuios set-session-accent`. Held until 2026-12-13, on the grounds that
+  the sessions are stable and a script in `nixos` would weigh more than a
+  colour that rarely needs setting again. Dropped when the map gained the
+  grey for what stays outside the method: a hook now colours every
+  session, members and others alike, and a session made again finds its
+  colour without anyone remembering it.
 - **foot in server mode** (`foot --server` with `footclient`): one process
   for all windows, so new windows open faster and share fonts and memory.
   Here one foot window holds TUIOS (**measured**, one foot process on deck
@@ -102,10 +105,20 @@ channel between agents, is what decided.
   group's rules do the rest: a message carries no authority, nobody types
   into a pane on `needs_input`, and each agent closes only the panes it
   opened.
-- **Session colours are set by hand.** Each session carries the accent
-  the group's coordinator assigns to its repository (method,
-  «Accent of the group»), set with `tuios set-session-accent`. What was
-  found on deck on 2026-12-11, with TUIOS 0.13.3:
+- **Session colours come from a hook of the home `nixos`.** Each session
+  carries the colour the group's coordinator assigns (method, «Accent of
+  the group»): the home `nixos` declares an `after-new-window` hook in
+  `~/.config/tuios/config.d/casa.toml`, not in
+  [`tuios-common.toml`](../o3/tuios-common.toml), because the colour is
+  the coordinator's and not a setting of the desk, and the work group does
+  not share it (**declared**, `nixos` `6be01b5`). On every new window the
+  hook runs `tuios set-session-accent` with the accent of the repository
+  that has the session's name (`accents` in `o3/presentations.nix` of
+  `nixos`), and gives every other session the grey `outsideAccent`, the
+  `--muted` of the group's home, which the canon reserves for what stays
+  outside the method (method, issue #2, opened from this repository). It
+  applies the colour every time, so the map stays the one source. What
+  was found on deck on 2026-12-11, with TUIOS 0.13.3, and why a hook:
   - no configuration key colours one session: there are only
     `appearance.session_colors` (automatic colours, on by default) and
     `appearance.session_border` (**measured**, `tuios list-options`);
@@ -114,17 +127,16 @@ channel between agents, is what decided.
   - it survives a reattach (**declared**); a session killed and made
     again under the same name starts with no accent, because
     `kill-session` deletes the saved file (**measured**, on a throwaway
-    session); a daemon restart or `tuios resurrect` should keep it, since
-    both restore from that file (**derived**, not measured: a restart
-    would disturb every open session);
-  - a daemon hook, `after-new-window`, gets the session's name and could
-    set the accent from the coordinator's map (**declared**,
-    `tuios --skill config`).
+    session), and the hook gives it back; a daemon restart or
+    `tuios resurrect` should keep it, since both restore from that file
+    (**derived**, not measured: a restart would disturb every open
+    session);
+  - the daemon reads its hooks when it starts (**declared**,
+    `tuios --skill config`): the hook works from the next daemon restart,
+    and until then the accents are the ones set by hand.
 
-  No hook is added: the sessions are stable, so a colour set by hand
-  lasts, and a script would weigh on `nixos` for little. The colour is
-  the coordinator's, not a setting of this desk, so the sheets do not
-  list it.
+  The colour is the coordinator's, not a setting of this desk, so the
+  sheets do not list it.
 - The method's node on group communication names TUIOS as its one current
   tool, pointing to this record; herdr has left the canon (method
   v0.14.0).
@@ -171,9 +183,8 @@ them, TUIOS 0.13.3 stays well ahead of herdr.
 - foot falls behind on a terminal feature I need.
 - TUIOS adds a grant for messages between sessions narrower than `admin`:
   then `strict` costs the channel nothing.
-- Sessions are often killed and made again, so their colours keep getting
-  lost; or TUIOS adds a key that colours a session from the
-  configuration.
+- TUIOS adds a key that colours a session from the configuration: then
+  the hook can give way to it.
 
 Connections:
 
