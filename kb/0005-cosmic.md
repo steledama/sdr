@@ -53,7 +53,8 @@ In one word: fantastic.
 [0008](0008-keyboard-shortcuts.md) for the kinds).
 
 The panel stands vertically on the left edge, stretched to the screen's
-edges, with the workspace widget in the middle; the dock is off. Its size
+edges, with the power applet at the top, the workspace widget in the
+middle and the application library last at the bottom; the dock is off. Its size
 (XS today) is left to each host, since it may change with the screen. On a wide screen, height is the scarce dimension and width is
 abundant. A horizontal panel takes rows from every window. A vertical one
 takes columns from a dimension the screen has in excess. On a 21:9 monitor
@@ -68,6 +69,26 @@ gesture and the widget point in the same direction. herdr's sidebar of
 spaces sits on the left too, so the eye finds navigation on the same side
 at both levels. It works well even on a 16:10 laptop screen
 (**measured**), and on a 21:9 it is the natural layout.
+
+Three places on the panel are fixed, from top to bottom:
+
+- **At the top, the power applet** (`CosmicAppletPower`): locking,
+  logging out, suspending and shutting down sit at the start of the
+  strip, where the eye begins.
+- **In the middle, the workspaces**, as above.
+- **At the bottom, last, the application library** (`CosmicPanelAppButton`),
+  where Windows keeps its Start menu: someone coming from Windows looks
+  for it there and finds it (see [0000](0000-human-centered-design.md)).
+  It is also the way to open an application without the keyboard: on
+  2026-12-13, with the default shortcuts gone, it was the only one left
+  (see Consequences). With the dock off, the button is on no panel unless
+  it is added.
+
+The rest of the two wings is free and may follow the host (battery,
+Bluetooth and so on). On deck, as an example, the top wing holds power
+and clock; the bottom wing holds notifications, kept at the bottom on
+purpose, then status area, battery, audio, Bluetooth, network and the
+library (**measured**, from COSMIC's user file, 2026-12-13).
 
 ### Workspaces: vertical, never horizontal
 

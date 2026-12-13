@@ -21,7 +21,7 @@ nothing.
 
 | Customization                                                          | Kind | Where                             | Record                                   |
 | ---------------------------------------------------------------------- | ---- | --------------------------------- | ---------------------------------------- |
-| Panel vertical on the left, edge to edge, workspaces in the middle; dock off | M | COSMIC Settings, panel and dock | [0005](../kb/0005-cosmic.md)             |
+| Panel vertical on the left, edge to edge: power at the top, workspaces in the middle, app library last at the bottom; dock off | M | COSMIC Settings, panel and dock | [0005](../kb/0005-cosmic.md)             |
 | foot as the default terminal                                           | M    | COSMIC Settings, default apps     | [0005](../kb/0005-cosmic.md)             |
 | Tiling on by default, per workspace                                    | M    | COSMIC, tiling options            | [0005](../kb/0005-cosmic.md)             |
 | Dark theme, compact density, gaps 4, active window hint 2              | M    | COSMIC Settings, appearance       | [0005](../kb/0005-cosmic.md)             |
