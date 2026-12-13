@@ -161,6 +161,17 @@ state that apps write on their own.
   Manager switch leaves it alone (**declared**, from the `nixos`
   knowledge base, commit d61fba5). The values are still written in
   COSMIC's internal format.
+- That way has one condition. COSMIC reads a component's defaults from
+  the first data directory that has its folder, and the Home Manager
+  profile comes before the system: a declared folder hides the system's
+  one whole, not key by key. Declaring a few shortcuts in
+  `com.system76.CosmicSettings.Shortcuts` hid every default shortcut at
+  the next session (`shortcuts defaults config error: NotFound` in the
+  journal); the clock test could not show it, because its component has
+  no system defaults. So the declared folder must also carry, without
+  overriding the declared keys, every file the system provides for the
+  same component (**declared**, from the `nixos` knowledge base, commit
+  bd3c6f1, checked on deck and applied to game and neve).
 
 ## Revisit when
 
