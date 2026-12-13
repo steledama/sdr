@@ -37,7 +37,7 @@ step of substance beyond herdr.
     instead of being typed into its pane.
   - **Across machines** (**measured**): from deck to svezia over a TUIOS
     link, question and answer in one step, and svezia does not see deck, so
-    the rule that only deck reaches the other machines holds.
+    the rule that only deck reaches the work machines holds.
 - **The prefix** is TUIOS's default, Ctrl+B, on Caps Lock (see
   [0008](0008-keyboard-shortcuts.md)).
 
