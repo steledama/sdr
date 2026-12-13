@@ -19,8 +19,8 @@ Register of the World pole, twin of [`goal.md`](goal.md). Contract in
   the Markdown and never committed ([CLAUDE.md](CLAUDE.md)).
 - The view — `view/`, derived from the registers and collections by the
   canon's builder and never committed. The home coordinator `nixos`
-  serves it at `deck:8002/sdr/`, in the home group's site, from a clean
-  commit of the checkout on `deck`.
+  serves it at `neve:8002/sdr/`, in the home group's site, from a clean
+  commit of the checkout on `neve`.
 - `screenshots/` — captures of the setup in use, referenced by the
   records: they are evidence, not decoration.
 

@@ -41,7 +41,7 @@ through the `method/` symlink, without a tag.
 
 Aligned with the canon at the marker (`main` at `8a1f806`), with the
 adaptations above. The view's accent is assigned by `nixos`, the
-coordinator on deck; `ACCENT` in `o3/view/project.py` is its fallback copy.
+coordinator on neve; `ACCENT` in `o3/view/project.py` is its fallback copy.
 
 ## Limits
 
