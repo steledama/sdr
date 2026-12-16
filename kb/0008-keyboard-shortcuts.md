@@ -130,7 +130,7 @@ sessions, the stack its sidebar shows on the left; in herdr it walked the
 workspaces. Ctrl+Shift+Up and Ctrl+Shift+Down, new with TUIOS, walk the
 hosts, the machines a TUIOS link reaches. The gesture
 can be read on the screen: COSMIC's panel stands vertically on the left
-edge with the workspace widget in the middle, so the stack the arrows walk
+edge with the workspace widget, so the stack the arrows walk
 is visible in the same direction.
 
 *Rejected:* horizontal workspaces. They would compete with the left and

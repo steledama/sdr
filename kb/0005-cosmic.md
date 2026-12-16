@@ -41,56 +41,44 @@ For me it is the right balance between a full desktop and a window manager:
   and work together. I do not assemble the desktop out of parts. The one
   exception is the terminal: I use foot, because COSMIC's terminal captures
   Ctrl+Tab, which my terminal multiplexer needs, and its shortcuts cannot be
-  configured (**measured**).
+  configured (**measured**; see [0012](0012-terminal-tuios.md)).
 - **Written in Rust and actively maintained,** by a company (System76) that
   ships it on its own hardware (**declared**).
 
 In one word: fantastic.
 
-### The panel: vertical, on the left, workspaces in the middle
+### The panel: on the left, as a guideline
 
 *Kind:* manual, in COSMIC's settings (see
-[0008](0008-keyboard-shortcuts.md) for the kinds).
+[0008](0008-keyboard-shortcuts.md) for the kinds); a guideline, not a
+fixed layout.
 
-The panel stands vertically on the left edge, stretched to the screen's
-edges, with the power applet at the top, the workspace widget in the
-middle and the application library last at the bottom; the dock is off. Its size
-(XS today) is left to each host, since it may change with the screen. On a wide screen, height is the scarce dimension and width is
-abundant. A horizontal panel takes rows from every window. A vertical one
-takes columns from a dimension the screen has in excess. On a 21:9 monitor
-at 2560×1080, a strip of the same thickness costs about 2.4 times less of
-the screen on the long side than on the short one (**derived**, 2560/1080).
-Nothing is lost in function: clock, tray, launcher and workspaces are all
-still there.
+As a guideline, the panel stands vertically on the left edge, and it
+carries the workspace widget. On a wide screen, height is the scarce
+dimension and width is abundant. A horizontal panel takes rows from every
+window. A vertical one takes columns from a dimension the screen has in
+excess. On a 21:9 monitor at 2560×1080, a strip of the same thickness
+costs about 2.4 times less of the screen on the long side than on the
+short one (**derived**, 2560/1080). Nothing is lost in function: clock,
+tray, launcher and workspaces are all still there.
 
 It also matches the keys. The workspaces form a vertical stack, and the up
 and down arrows walk it (see [0008](0008-keyboard-shortcuts.md)), so the
-gesture and the widget point in the same direction. herdr's sidebar of
-spaces sits on the left too, so the eye finds navigation on the same side
-at both levels. It works well even on a 16:10 laptop screen
+gesture and the widget point in the same direction. TUIOS's sidebar of
+sessions sits on the left too, so the eye finds navigation on the same
+side at both levels. It works well even on a 16:10 laptop screen
 (**measured**), and on a 21:9 it is the natural layout.
 
-Three places on the panel are fixed, from top to bottom:
+Everything else on the panel is free and set by hand on each host: its
+size, whether it reaches the edges, which applets it holds and in what
+order, and the dock. The fixed places it had until 2026-12-16 are in
+Alternatives.
 
-- **At the top, the power applet** (`CosmicAppletPower`): locking,
-  logging out, suspending and shutting down sit at the start of the
-  strip, where the eye begins.
-- **In the middle, the workspaces**, as above.
-- **At the bottom, last, the application library** (`CosmicPanelAppButton`),
-  where Windows keeps its Start menu: someone coming from Windows looks
-  for it there and finds it (see [0000](0000-human-centered-design.md)).
-  It is also the way to open an application without the keyboard: on
-  2026-12-13, with the default shortcuts gone, it was the only one left
-  (see Consequences). With the dock off, the button is on no panel unless
-  it is added.
+### Workspaces: vertical, never horizontal, shown in the panel
 
-The rest of the two wings is free and may follow the host (battery,
-Bluetooth and so on). On deck, as an example, the top wing holds power
-and clock; the bottom wing holds notifications, kept at the bottom on
-purpose, then status area, battery, audio, Bluetooth, network and the
-library (**measured**, from COSMIC's user file, 2026-12-13).
-
-### Workspaces: vertical, never horizontal
+This and the panel on the left are the two indications that hold on every
+host, both for cognitive affordance; the rest of the desktop is free (see
+below).
 
 *Kind:* none: vertical workspaces are COSMIC's default, kept on purpose,
 so they cost no setup (**measured**: no home machine stores the setting).
@@ -125,25 +113,18 @@ COSMIC writes the chosen command into its "Terminal" system action
 (`Terminal: "foot"` in the shortcuts' `system_actions` file). The file looks
 generated rather than hand-written (**derived** from its form).
 
-### Tiling, look and clock: the same on every machine
+### Everything else: free, per host
 
-*Kind:* manual, in COSMIC's settings.
+*Kind:* none: set by hand from Settings on each host, and recorded
+nowhere.
 
-A few more settings are part of how I work, not of one machine, so they
-travel with me (chosen on 2026-12-11, against the list of non-default keys
-**measured** on deck):
-
-- **Tiling on by default, per workspace** (`autotile`, behaviour
-  `PerWorkspace`): the keyboard-driven workflow is the starting point, and
-  a workspace can still float.
-- **Dark theme, compact density, small gaps and hint**: interface and
-  header density compact, gaps between windows 4 instead of 8, active
-  window hint 2 instead of 3. Less chrome, more room for the content.
-- **24-hour clock** in the panel.
-
-The rest stays with each host: panel size, keyboard layout, wallpaper,
-screen-off and suspend timings (a rule of the `nixos` clients), and the
-state that apps write on their own.
+On 2026-12-16 the custodian chose direct control of the desktop, without
+harnessing it. Beyond vertical workspaces with the panel's widget, the
+panel on the left as a guideline, and foot as the default terminal,
+COSMIC's settings are free: tiling, theme, density, gaps, clock, panel
+size and applets, keyboard layout, wallpaper, and the state that apps
+write on their own are chosen on each host from Settings. Screen-off and
+suspend timings stay a rule of the `nixos` clients.
 
 ## Alternatives
 
@@ -156,6 +137,32 @@ state that apps write on their own.
 - **Niri with Noctalia:** I loved its scrollable tiling. Still, the
   environment around it is something you assemble yourself, line by line,
   and it never becomes fully homogeneous.
+- **A fixed set of universal settings** (2026-12-11 to 2026-12-16):
+  tiling on by default per workspace; dark theme, compact density, gaps 4
+  instead of 8, active window hint 2 instead of 3; 24-hour clock; and
+  three fixed places on the panel, edge to edge with the dock off: the
+  power applet at the top, the workspaces in the middle, the application
+  library last at the bottom, where someone coming from Windows looks for
+  its Start menu (see [0000](0000-human-centered-design.md)). They were
+  chosen against the non-default keys **measured** on deck. Dropped
+  because the custodian wants direct control of the desktop rather than a
+  harness: they are taste, not affordance, and each host sets them in
+  minutes. Only the vertical workspaces with their widget and the panel
+  on the left stay, the two choices whose mapping the eye and the keys
+  depend on.
+- **Declaring the settings in Nix:** the fixed set was declared in
+  `nixos` (commit 52728a3) as defaults in the Home Manager profile, under
+  `share/cosmic` in the data directories, so that Settings could still
+  change any key and COSMIC's user file in `~/.config/cosmic` would win.
+  Tried on deck with the 24-hour clock, it worked (commit d61fba5). It
+  has one condition: COSMIC reads a component's defaults from the first
+  data directory that has its folder, so a declared folder hides the
+  system's one whole, and must carry every system file of that component
+  (declaring a few shortcuts hid every default one, commit bd3c6f1).
+  Removed with the fixed set (commit 8f753d9): with nothing universal
+  left beyond defaults and two indications, there is nothing to declare
+  (**declared**, from the `nixos` knowledge base). If declaring returns,
+  the way and its condition are these.
 
 ## Consequences
 
@@ -165,34 +172,12 @@ state that apps write on their own.
   minimalist, that is mostly a feature.
 - Much of COSMIC's configuration (panel, tiling, keyboard, shortcuts,
   displays) lives in its own settings files rather than in a declarative
-  module. This is a tension with [0004](0004-nixos.md): the desktop is set
-  from its panels, and those settings are copied between machines rather
-  than declared. In practice they are few and take minutes to redo
-  (**measured**). *[to evaluate as Nix support matures]*
-- The way to declare them keeps a fixed part and a free part apart
-  without conflict. COSMIC stores one file per key in `~/.config/cosmic`,
-  and reads defaults from `share/cosmic` in the data directories
-  (**measured** on deck). The chosen values are declared as defaults
-  there, in the Home Manager profile, rather than as read-only links in
-  the user's directory, so the Settings panel can still change any key
-  locally, as TUIOS's common file does with `config.toml` (see
-  [0012](0012-terminal-tuios.md)). Tried on deck with the 24-hour clock:
-  with no user file the panel and Settings show the declared default;
-  changed from Settings, COSMIC writes the user file, which wins; a Home
-  Manager switch leaves it alone (**declared**, from the `nixos`
-  knowledge base, commit d61fba5). The values are still written in
-  COSMIC's internal format.
-- That way has one condition. COSMIC reads a component's defaults from
-  the first data directory that has its folder, and the Home Manager
-  profile comes before the system: a declared folder hides the system's
-  one whole, not key by key. Declaring a few shortcuts in
-  `com.system76.CosmicSettings.Shortcuts` hid every default shortcut at
-  the next session (`shortcuts defaults config error: NotFound` in the
-  journal); the clock test could not show it, because its component has
-  no system defaults. So the declared folder must also carry, without
-  overriding the declared keys, every file the system provides for the
-  same component (**declared**, from the `nixos` knowledge base, commit
-  bd3c6f1, checked on deck and applied to game and neve).
+  module. This is a tension with [0004](0004-nixos.md), settled on
+  2026-12-16 on the desktop's side: COSMIC is set by hand from its panels
+  on each host, and none of it is declared (see Alternatives). What every
+  host repeats is short: the panel on the left with the workspace widget,
+  foot as the default terminal, and one screen-off shortcut (see
+  [0008](0008-keyboard-shortcuts.md)).
 
 ## Revisit when
 
@@ -204,7 +189,7 @@ state that apps write on their own.
 Connections:
 
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
-- [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
+- [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
