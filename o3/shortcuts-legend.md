@@ -31,7 +31,7 @@ Kind: unmarked = default, **(D)** = declared (NixOS, and TUIOS's common file
 | Swap windows / change orientation                               | `Super + X` / `Super + O`                      |
 | Resize (grow / shrink)                                          | `Super + R` / `Super + Shift + R`              |
 | Launcher / workspace overview                                   | `Super` / `Super + W`                          |
-| Terminal                                                        | `Super + T`                                    |
+| Terminal (foot)                                                 | `Super + Enter` (M)                            |
 | Turn the screen off (wakes on keyboard or mouse)                | `Super + Shift + O` (M)                            |
 | Lock the screen / log out                                       | `Super + Esc` / `Super + Shift + Esc`          |
 

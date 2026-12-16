@@ -201,19 +201,26 @@ same.
 - The key left of 1, which is a dead key on a US international layout and
   would reach the multiplexer only on the second press.
 
-### One desktop addition
+### Two desktop additions
 
-*Kind:* manual, in COSMIC's settings. The screen-off tool it calls is declared.
+*Kind:* manual, custom shortcuts in COSMIC's settings. The screen-off tool
+it calls is declared.
+
+Super+Enter opens foot, the terminal ([0012](0012-terminal-tuios.md)),
+set by hand on every host since 2026-12-16. It replaces the default
+Super+T, which opened foot only because foot was chosen as the default
+terminal through COSMIC's "Terminal" system action; the custodian found
+the custom shortcut more practical than changing that action, and Super+T
+no longer opens the terminal ([0005](0005-cosmic.md), Alternatives).
 
 Super+Shift+O turns the screen off. It fires after one second, because the
 compositor wakes the screens on the first input, key release included, and
 the screen turns back on from the keyboard or the mouse.
 
-Two other additions were tried and dropped, because each manual key is one
+One other addition was tried and dropped, because each manual key is one
 more thing to redo on every machine and minimalism weighs more than a small
 gain:
 
-- **Super+Enter for the terminal.** The default Super+T already does it.
 - **Super+Shift+P for the power dialog.** COSMIC binds its power action
   (`cosmic-osd shutdown`) only to the physical power button, and the
   settings app does not offer it in its list, so the key had to be written

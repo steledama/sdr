@@ -101,17 +101,16 @@ on every switch. Either way it makes no sense. Vertical workspaces give the
 shortest path, the clearest feedback and the same direction as the widget
 and the keys.
 
-### foot as the default terminal
+### foot from Super+Enter
 
-*Kind:* manual, in COSMIC's settings, under default applications.
+*Kind:* manual, a custom shortcut in COSMIC's settings (see
+[0008](0008-keyboard-shortcuts.md)).
 
-foot is chosen as the default terminal, for the reason given above, and the
-default `Super + T` then opens it with no shortcut to change. For the
-browser, the shortcut runs `xdg-open http://` and follows the system's
-default handler. No such freedesktop standard exists for terminals, so
-COSMIC writes the chosen command into its "Terminal" system action
-(`Terminal: "foot"` in the shortcuts' `system_actions` file). The file looks
-generated rather than hand-written (**derived** from its form).
+foot, for the reason given above, opens from `Super + Enter`, a custom
+shortcut that runs `foot`, set by hand on every host (decided by the
+custodian on 2026-12-16). `Super + T` no longer opens the terminal, and
+COSMIC's "Terminal" system action is no longer changed. The earlier way is
+in Alternatives.
 
 ### Everything else: free, per host
 
@@ -120,7 +119,7 @@ nowhere.
 
 On 2026-12-16 the custodian chose direct control of the desktop, without
 harnessing it. Beyond vertical workspaces with the panel's widget, the
-panel on the left as a guideline, and foot as the default terminal,
+panel on the left as a guideline, and foot on Super+Enter,
 COSMIC's settings are free: tiling, theme, density, gaps, clock, panel
 size and applets, keyboard layout, wallpaper, and the state that apps
 write on their own are chosen on each host from Settings. Screen-off and
@@ -163,6 +162,16 @@ suspend timings stay a rule of the `nixos` clients.
   left beyond defaults and two indications, there is nothing to declare
   (**declared**, from the `nixos` knowledge base). If declaring returns,
   the way and its condition are these.
+- **foot as the default terminal behind Super+T** (until 2026-12-16):
+  foot chosen under default applications, so that the default `Super + T`
+  opened it with no shortcut to change. No freedesktop standard exists for
+  terminals (the browser's shortcut runs `xdg-open http://` and follows
+  the system's handler), so COSMIC writes the chosen command into its
+  "Terminal" system action (`Terminal: "foot"` in the shortcuts'
+  `system_actions` file), a file that looks generated rather than
+  hand-written (**derived** from its form). Dropped because a custom
+  shortcut on Super+Enter is more practical than changing that system
+  action (**declared**, the custodian's choice).
 
 ## Consequences
 
@@ -176,8 +185,8 @@ suspend timings stay a rule of the `nixos` clients.
   2026-12-16 on the desktop's side: COSMIC is set by hand from its panels
   on each host, and none of it is declared (see Alternatives). What every
   host repeats is short: the panel on the left with the workspace widget,
-  foot as the default terminal, and one screen-off shortcut (see
-  [0008](0008-keyboard-shortcuts.md)).
+  and two custom shortcuts, Super+Enter for foot and Super+Shift+O to
+  turn the screen off (see [0008](0008-keyboard-shortcuts.md)).
 
 ## Revisit when
 

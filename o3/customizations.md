@@ -23,7 +23,7 @@ nothing.
 | Customization                                                          | Kind | Where                             | Record                                   |
 | ---------------------------------------------------------------------- | ---- | --------------------------------- | ---------------------------------------- |
 | Panel on the left, as a guideline, with the workspace widget           | M    | COSMIC Settings, panel            | [0005](../kb/0005-cosmic.md)             |
-| foot as the default terminal                                           | M    | COSMIC Settings, default apps     | [0005](../kb/0005-cosmic.md)             |
+| `Super + Enter` opens foot                                             | M    | COSMIC Settings, custom shortcut  | [0008](../kb/0008-keyboard-shortcuts.md) |
 | `Super + Shift + O` turns the screen off                               | M    | COSMIC Settings, custom shortcut  | [0008](../kb/0008-keyboard-shortcuts.md) |
 
 The screen-off command needs `wlopm`, which is declared. Tiling, look,
