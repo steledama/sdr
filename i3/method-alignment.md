@@ -1,8 +1,8 @@
 ---
 cycle: dev
 objective: S
-method_commit: 8a1f80645191d0a00d05ae2be6c9177d0d83bc20
-reviewed_at: 2026-12-11
+method_commit: 63617c2f31b8e5071a4be02465d37533bc59db61
+reviewed_at: 2026-12-17
 status: aligned
 ---
 
@@ -39,7 +39,7 @@ through the `method/` symlink, without a tag.
 
 ## Verdict
 
-Aligned with the canon at the marker (`main` at `8a1f806`), with the
+Aligned with the canon at the marker (`main` at `63617c2`, v0.15.2), with the
 adaptations above. The view's accent is assigned by `nixos`, the
 coordinator on neve; `ACCENT` in `o3/view/project.py` is its fallback copy.
 

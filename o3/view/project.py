@@ -12,9 +12,10 @@ CODE = "sdr"
 LANGUAGE = "en"
 
 # Fallback accent color, for the preview: the published view takes the one
-# assigned by its publisher with --accent (method kb/view-publishing.md,
-# «Accent of the group»). For sdr that is nixos, in `accents` of
-# o3/presentations.nix; keep this copy aligned with it.
+# assigned by its publisher with --accent (method kb/group-communication.md,
+# «Accent of the group»; its view form is in kb/view-publishing.md). For sdr
+# that is nixos, in `accents` of o3/presentations.nix; keep this copy aligned
+# with it.
 ACCENT = "#a21caf"
 
 # Descriptions of the stages on the home page, in this domain's words.
