@@ -66,9 +66,9 @@ content by what it does, not by habit:
 Collection items carry the frontmatter `cycle: runtime | dev`; the
 registers, indexes, README and this file carry none.
 
-- Before the first act of a session, `hostname`: on `neve` this checkout
+- Before the first act of a session, `hostname`: on `luna` this checkout
   is the served one, and every change of HEAD (commit or pull) republishes
-  the view at `neve:8002/sdr/`. A push alone releases nothing. Check the
+  the view at `luna:8002/sdr/`. A push alone releases nothing. Check the
   view with `python3 method/../o3/view/build.py --root . --check` before
   such a commit.
 - Bootstrap: `README.md`, then this file, then only the record or node

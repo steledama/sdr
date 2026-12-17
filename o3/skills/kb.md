@@ -34,5 +34,5 @@ customization and shortcut, its kind, the counts and the totals.
 
 ## After an intervention
 
-Rerun the audit above and, on `neve`, the view check
+Rerun the audit above and, on `luna`, the view check
 `python3 method/../o3/view/build.py --root . --check`.
