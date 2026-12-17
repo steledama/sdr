@@ -38,6 +38,9 @@ On top of 0002's criteria, I set these:
 16 GB LPDDR5X-8533 and a 512 GB SSD**, at €549.99 on GMKtec's European
 store, shipped free from its EU warehouse with a two-year warranty, or
 about €610 on Amazon Italy with a coupon (November 2026, **declared**).
+It reached the desk on 2026-12-16 as `luna`, with €94.44 of import
+duties paid at the door, which GMKtec promised to refund (**declared**,
+home configuration repository).
 
 - **Platform.** Lunar Lake (2024): 4 P-cores and 4 E-cores, Arc 130V,
   memory on the package. Three power modes: 20 W silent, 25 W balanced,
@@ -71,6 +74,12 @@ about €610 on Amazon Italy with a coupon (November 2026, **declared**).
 ## Alternatives
 
 Scored against the [watchlist](../i2/watchlist.md), November 2026:
+
+- **A return within the window on an I226-V fault**: the check of the
+  card was to close before the window, so that a fault meant a return.
+  Dropped on 2026-12-16: the box is kept unless something exceptional
+  turns up, and a fault has cheaper ways out than sending back a box
+  that is cool, quiet and already installed.
 
 - **GMKtec K13, Core Ultra 7 256V**: the same platform in GMKtec's
   previous, smaller box, with a faster chip, but it costs more on the same
@@ -120,11 +129,18 @@ Scored against the [watchlist](../i2/watchlist.md), November 2026:
 - The efficiency premium is not paid back in electricity: 3 W less at
   idle, around the clock, is about 26 kWh, or about €8, a year at
   €0.30/kWh (**derived**). It is paid back in heat, noise and lifetime.
-- To measure once it arrives: idle power at the wall under Linux, noise,
-  and whether the I226-V works without tuning: no NETDEV WATCHDOG and
-  `tx_timeout_count` at zero for days. *[to verify]*
-- The I226-V check closes within the return window: a fault there means
-  a return, not a box kept. *[to verify]*
+- At the Balance power mode the fan is inaudible at idle: cool and
+  silent (**measured**, by ear at the desk, 2026-12-17). Still to
+  measure under Linux: idle power at the wall, and noise under load.
+  *[to verify]*
+- The I226-V (revision 04, NVM `2014:8877`) shows no NETDEV WATCHDOG and
+  `tx_timeout_count` at zero over three boots since 2026-12-16
+  (**measured**, home configuration repository, 2026-12-17). It has to
+  hold for days, under the watch kept there. *[to verify]*
+- No return: the box is kept unless something exceptional turns up. A
+  hang of the I226-V leads first to the switch, then to a second port
+  outside `igc`, the USB adapter at the limit, with no purchase in
+  advance (the custodian, 2026-12-16).
 - A USB 2.5 GbE adapter outside `igc` (Realtek RTL8156B, driver
   `r8152`, mainline) is the spare port for the gateway, about €20
   (**derived**).
@@ -134,8 +150,8 @@ Scored against the [watchlist](../i2/watchlist.md), November 2026:
 - The measured idle on Linux is well above 7 W, or the fan is audible
   at idle.
 - The I226-V hangs in transmission (NETDEV WATCHDOG, `tx_timeout`):
-  return it within the window, or after it make the USB adapter the
-  main port.
+  try the switch first, then a second port outside `igc`, the USB
+  adapter at the limit.
 - A Wildcat Lake or Krackan box reaches the K17's CPU at lower power and
   price.
 

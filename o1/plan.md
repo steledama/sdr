@@ -6,16 +6,17 @@ cycle: runtime
 
 ## Direction
 
-The records are in place and the setup is in daily use. Nothing is ready
-to do here: the work left waits for the World, one point for a TUIOS
-release, one for a restart of TUIOS's daemon, two for hardware to reach the desk and be measured.
-New work enters only with a real need.
+The records are in place and the setup is in daily use. The one ready
+row is the custodian's: measuring the K17, on the desk as `luna`. The
+rest waits for the World, one point for a TUIOS release, one for a
+restart of TUIOS's daemon, one for hardware to reach the desk. New work
+enters only with a real need.
 
 ## Tasks
 
 | Cycle   | Obj. | Task                                          | Dep. |
 | ------- | ---- | --------------------------------------------- | ---- |
-| runtime | 1    | Measure the K17 on Linux                      | p1   |
+| runtime | 1    | Measure the K17 on Linux                      | —    |
 | runtime | 1    | Measure pole A on the children's games        | p2   |
 | runtime | 1    | Measure TUIOS's host disconnect on deck       | w2   |
 | runtime | 1    | Measure the session colours from the hook     | w3   |
@@ -23,17 +24,15 @@ New work enters only with a real need.
 - Pole A on the games: [0002](../kb/0002-desktop-compute.md), the check
   in its Consequences.
 - K17: [0009](../kb/0009-home-server-k17.md), the points marked to verify.
+  The custodian measures idle power at the wall and the noise under load
+  on `luna`; the I226-V is read from the watch in the `nixos` task
+  («Server di casa su un mini PC al posto di neve»).
 - TUIOS host disconnect: [0012](../kb/0012-terminal-tuios.md), Current
   limits.
 - Session colours: [0012](../kb/0012-terminal-tuios.md), Consequences.
 
 Waits and pauses:
 
-- **p1** — the K17 is chosen and not yet on the desk.
-  arrival: it is on the desk. Then measure idle power at the wall, noise
-  and the I226-V under Linux; the I226-V check, run by the `nixos` task,
-  closes within the return window. Close this row together with `w5` in the `nixos` plan
-  («Server di casa su un mini PC al posto di neve»). by: 2027-01.
 - **p2** — the custodian wants to replace the gaming tower with a pole-A
   box, and none is bought yet. arrival: a pole-A box is on the desk. Then
   measure average and 1% low fps in Fortnite with the children's
