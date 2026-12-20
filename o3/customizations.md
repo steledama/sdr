@@ -69,6 +69,12 @@ Chromium's keys stay at their defaults. Firefox's two manual keys for split
 view and its declared telemetry policy left with Firefox
 ([0007](../kb/0007-firefox.md)).
 
+## WireGuard — 1, declared
+
+| Customization                                                       | Kind | Where                     | Record                                          |
+| ------------------------------------------------------------------- | ---- | ------------------------- | ----------------------------------------------- |
+| A preshared key per peer, on top of X25519; its value in the vault  | D    | NixOS configuration       | [0015](../kb/0015-vpn-preshared-key.md)         |
+
 ## Totals
 
-6 manual, 10 declared.
+6 manual, 11 declared.

@@ -19,3 +19,4 @@ name, and its status is the one in its frontmatter.
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md) (accepted)
 - [0013 — Chromium](0013-chromium.md) (accepted)
 - [0014 — Bookmarks: Floccus](0014-bookmarks-floccus.md) (accepted)
+- [0015 — VPN: a preshared key per WireGuard peer](0015-vpn-preshared-key.md) (proposed)

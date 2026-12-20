@@ -36,9 +36,13 @@ history.
 
 It is also the single source of truth for my own machines. My NixOS
 configurations, at home and at work, follow these records. Each
-configuration declares where and why it diverges. Finding those
-divergences is part of the point: an inconsistency between two machines is
-exactly what breaks muscle memory and makes work frustrating.
+configuration keeps its alignment with them in its own knowledge base,
+the way this repository keeps its alignment with the method: the last
+commit of this repository it has read, and for every record that
+concerns it whether it is adopted, diverges and why, or does not apply.
+This repository keeps no list of them. Finding those divergences is part
+of the point: an inconsistency between two machines is exactly what
+breaks muscle memory and makes work frustrating.
 
 ## How to read a record
 

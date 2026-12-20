@@ -117,8 +117,19 @@ work secrets never share a vault (**declared**, by the custodian).
   and its outcome; for a value it shows at most a fingerprint or a
   truncated hash.
 - **Creating is separate from checking.** A repository may offer a mode
-  that creates the missing notes. It is a separate mode, run on purpose;
-  the check itself stays read-only.
+  that creates the missing notes. It is a separate mode, run on purpose
+  by the custodian like the check, which itself stays read-only. The mode
+  keeps four rules (**measured**, home configuration repository, which
+  offers it since 2026-12-20):
+  - it creates a note only for a name that the inventory marks as one
+    the vault must hold, and only when the folder has no entry with that
+    name;
+  - it never overwrites or edits an entry that exists: a *different*
+    value is the custodian's to resolve;
+  - the value comes only through a pipe, from standard input or from the
+    entry's reference file, never from the command's arguments;
+  - after writing, it reads the note back and compares it with what it
+    was given, and reports the outcome as the check does.
 
 ### Where the tool lives
 
@@ -208,7 +219,8 @@ works at once.
 ## Revisit when
 
 - Both configuration repositories pass the check with no divergence left
-  undeclared: the record moves to `accepted`.
+  undeclared, each in its alignment with these records (see the README,
+  «Decisions, not a list»): the record moves to `accepted`.
 - A secret has to be read by a machine without the custodian (a
   bootstrap, an unattended host): the rule that only the custodian
   unlocks the vault no longer holds.

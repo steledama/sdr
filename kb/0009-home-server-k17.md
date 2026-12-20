@@ -54,7 +54,8 @@ home configuration repository).
   PCIe 4.0 x2; no soldered storage and no SATA (**declared**, GMKtec).
 - **Network.** One 2.5 GbE port on an Intel I226-V (**declared**,
   GMKtec), driven by `igc`, in the mainline kernel for years. One port is
-  enough for a WireGuard endpoint behind the router. Wi-Fi 6E, chip not
+  enough for a WireGuard endpoint behind the router, whose peers each
+  carry a preshared key ([0015](0015-vpn-preshared-key.md)). Wi-Fi 6E, chip not
   named. The house has a precedent on the same driver: `game`'s I225-V
   rev 02 periodically hangs in transmission (NETDEV WATCHDOG, adapter
   resets every 30–40 s, link drops), with ASPM, EEE, firmware, offloads
@@ -174,3 +175,4 @@ Connections:
 - [0002 — Desktop compute: a laptop first, a mini PC only at the two poles](0002-desktop-compute.md)
 - [Hardware watchlist](../i2/watchlist.md)
 - [0011 — Home switch: the TL-SG108 stays, a D-Link in front of `game`](0011-home-switch.md)
+- [0015 — VPN: a preshared key per WireGuard peer](0015-vpn-preshared-key.md)
