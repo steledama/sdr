@@ -127,13 +127,14 @@ channel between agents, is what decided.
   - it survives a reattach (**declared**); a session killed and made
     again under the same name starts with no accent, because
     `kill-session` deletes the saved file (**measured**, on a throwaway
-    session), and the hook gives it back; a daemon restart or
-    `tuios resurrect` should keep it, since both restore from that file
-    (**derived**, not measured: a restart would disturb every open
-    session);
+    session), and the hook gives it back;
   - the daemon reads its hooks when it starts (**declared**,
-    `tuios --skill config`): the hook works from the next daemon restart,
-    and until then the accents are the ones set by hand.
+    `tuios --skill config`). After the restart of the daemon on luna on
+    2026-12-20 every session of the group had its accent and `arte` the
+    grey (**measured**, `tuios ls --json`, 2026-12-22), though that alone
+    does not tell the saved file from the hook;
+  - the hook works (**measured** on luna, 2026-12-22): a throwaway
+    session was born grey, and a new window in `sdr` kept its accent.
 
   The colour is the coordinator's, not a setting of this desk, so the
   sheets do not list it.
