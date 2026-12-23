@@ -66,11 +66,16 @@ content by what it does, not by habit:
 Collection items carry the frontmatter `cycle: runtime | dev`; the
 registers, indexes, README and this file carry none.
 
-- Before the first act of a session, `hostname`: on `luna` this checkout
-  is the served one, and every change of HEAD (commit or pull) republishes
-  the view at `luna:8002/sdr/`. A push alone releases nothing. Check the
-  view with `python3 method/../o3/view/build.py --root . --check` before
-  such a commit.
+- Two checkouts are live: `luna` (home, served) and `svezia` (work, the
+  bridge to the work NixOS configuration). Before the first act of a
+  session and before every commit, `hostname`, then `git pull --ff-only`:
+  if the checkouts have diverged, stop and tell the custodian instead of
+  merging.
+- On `luna` this checkout is the served one, and every change of HEAD
+  (commit or pull) republishes the view at `luna:8002/sdr/`. A push alone
+  releases nothing. So whoever commits, on either host, checks the view
+  with `python3 method/../o3/view/build.py --root . --check` first, and a
+  pull on `luna` never publishes a broken view.
 - Bootstrap: `README.md`, then this file, then only the record or node
   that the work needs. `goal.md` and `world.md` are opened when the
   work touches purpose or territory.

@@ -21,6 +21,11 @@ Register of the World pole, twin of [`goal.md`](goal.md). Contract in
   canon's builder and never committed. The home coordinator `nixos`
   serves it at `luna:8002/sdr/`, in the home group's site, from a clean
   commit of the checkout on `luna`.
+- The checkouts — two, kept in step through GitHub: `luna` at home,
+  which serves the view, and `svezia` at work, the server that also hosts
+  the work NixOS configuration. `sdr` is the public bridge between the
+  two private NixOS repositories, so each side reads and updates it where
+  it works ([CLAUDE.md](CLAUDE.md)).
 - `screenshots/` — captures of the setup in use, referenced by the
   records: they are evidence, not decoration.
 
