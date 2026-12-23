@@ -94,6 +94,15 @@ channel between agents, is what decided.
   `~/.config/tuios/config.d/`; `config.toml` stays mutable,
   for trials and host-local settings, and wins. Its keys carry the
   gestures of [0008](0008-keyboard-shortcuts.md).
+- **Pi text clipboard over a remote TUIOS link.** In Pi 1.10.0 on
+  svezia, reached through TUIOS from norvegia, the pane sees a Wayland
+  proxy but not the SSH variables Pi uses to recognize a remote session.
+  Home Manager sets `PI_CLIPBOARD_OSC52=1` only for `sviluppo@svezia`
+  (`nixos` `44e3129`), so Pi sends copied text to the client terminal over
+  OSC 52. After the Home Manager switch, the custodian copied text from a
+  plain `pi` in a new pane and pasted it on norvegia without restarting
+  TUIOS or changing norvegia (**measured**, 2026-12-23). This is a
+  host-local workaround, not a setting to apply on every machine.
 - **Pane permissions stay open.** No `[agents.permissions]` is set, so
   TUIOS's default `mode = "open"` holds and every pane has `admin`
   (**measured**, `tuios pane-grants`, deck, 2026-12-11). Talking to another

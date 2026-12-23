@@ -105,13 +105,13 @@ In TUIOS it means split the pane vertically and close it.
   and in AI agents, and Ctrl+Alt+Backspace can be the X keyboard option
   that kills the session.
 
-### Between panes: Ctrl+Alt+Left and Ctrl+Alt+Right
+### Between panes: Ctrl+Alt+arrows
 
 *Kind:* declared.
 
-These move between TUIOS panes side by side, completing the Ctrl+Alt family
-of panes. TUIOS's own keys (Alt+arrows in a pane, the prefix then the
-arrows) still work.
+Ctrl+Alt with any arrow focuses the TUIOS pane in that direction, whether
+beside, above or below the current pane. TUIOS's own keys (Alt+arrows in a
+pane, the prefix then the arrows) still work.
 
 *Rejected:*
 - Ctrl+Alt+Tab, more consistent by name but awkward to press.

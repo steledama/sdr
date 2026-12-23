@@ -41,7 +41,7 @@ Kind: unmarked = default, **(D)** = declared (NixOS, and TUIOS's common file
 | ------------------------------------------------------------ | --------------------------------------------------- |
 | Next / previous workspace                                    | `Ctrl + Tab` / `Ctrl + Shift + Tab` (D) |
 | Split vertically / close the pane                            | `Ctrl + Alt + Enter` / `Ctrl + Alt + Shift + Enter` (D) |
-| Pane left / right                                            | `Ctrl + Alt + ← / →` (D) |
+| Focus the pane left / right / above / below                   | `Ctrl + Alt + arrows` (D) |
 | Session above / below                                        | `Ctrl + ↑ / ↓` (D) |
 | Host above / below                                           | `Ctrl + Shift + ↑ / ↓` (D) |
 | Detach (the session stays alive)                             | `Ctrl + Q` (D) |

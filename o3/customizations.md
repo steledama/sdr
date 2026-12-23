@@ -44,7 +44,7 @@ live on here.
 | Tiled daemon at startup, sidebar on the left (sessions, git of the active pane's repository, agents; active row as a pill; no marquee), window buttons on the right, notifications for 6 s | D | [0012](../kb/0012-terminal-tuios.md) |
 | `Ctrl + Tab` / `Ctrl + Shift + Tab` for workspaces            | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + Alt + Enter` / `Ctrl + Alt + Shift + Enter` split and close | D | [0008](../kb/0008-keyboard-shortcuts.md)        |
-| `Ctrl + Alt + ← / →` between panes                            | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
+| `Ctrl + Alt + arrows` between panes in all four directions    | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + ↑ / ↓` between sessions                               | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + Shift + ↑ / ↓` between hosts                          | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + Q` detaches                                           | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
