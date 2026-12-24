@@ -19,6 +19,7 @@ enters only with a real need.
 | runtime | 1    | Measure the K17 on Linux                      | —    |
 | runtime | 1    | Measure pole A on the children's games        | p2   |
 | runtime | 1    | Measure TUIOS's host disconnect on deck       | w2   |
+| runtime | 1    | Try Vim, micro and Fresh on luna              | —    |
 
 - Pole A on the games: [0002](../kb/0002-desktop-compute.md), the check
   in its Consequences.
@@ -28,6 +29,9 @@ enters only with a real need.
   («Server di casa su un mini PC al posto di neve»).
 - TUIOS host disconnect: [0012](../kb/0012-terminal-tuios.md), Current
   limits.
+- Editors: [0016](../kb/0016-terminal-editor.md), the trial in its
+  Decision. The home `nixos` installs them; the custodian copies and
+  pastes from each over SSH from norvegia.
 
 Waits and pauses:
 

@@ -1,0 +1,150 @@
+---
+status: proposed
+---
+
+# 0016 — Terminal text editor: a trial of Vim, micro and Fresh
+
+- **Area:** terminal text editor
+
+## Context
+
+The editor was Helix, named in passing in [0006](0006-terminal.md) and
+never decided in a record of its own. On `luna` it was the only editor
+installed besides nano: `EDITOR`/`VISUAL=hx`, in the home and in the
+system packages as a rescue editor, with `clipboard-provider =
+"termcode"`, that is OSC 52 (**measured** by the home `nixos` session,
+2026-12-24).
+
+Two things changed:
+
+- With the agents doing most of the work, the editor is opened less and
+  less, only now and then.
+- Helix's development looks stalled: no release since 25.07.1
+  (2025-07-18), seventeen months (**declared**, upstream tags).
+
+The criteria, in order:
+
+1. **Copy and paste that flows** in the environment the other records
+   fix: foot with TUIOS ([0012](0012-terminal-tuios.md)), sessions
+   reached over SSH and over TUIOS links, OSC 52, COSMIC on Wayland
+   ([0005](0005-cosmic.md)).
+2. **Regular development**, measured.
+3. A modal editor stays possible, not excluded up front.
+
+One trap applies to every candidate. The TUIOS pane sees a Wayland proxy,
+as Pi did in 0012: an editor that picks its clipboard by itself prefers
+`wl-copy` when it finds it, and the copied text stays on the host instead
+of reaching the client. Helix does exactly this, and falls back to OSC 52
+only last (**declared**, `helix-view/src/clipboard.rs`). So whatever wins
+has OSC 52 forced in its configuration. Pasting goes through the
+terminal's own paste (bracketed paste) everywhere: reading the clipboard
+over OSC 52 is refused or off by default for safety.
+
+## Measurements
+
+Counted on 2026-12-24 from the upstream repositories, default branch,
+over the last twelve months (`git log --since=2025-12-24`; open PRs and
+issues from GitHub): **measured** for the counts, **declared** for the
+release dates, which are the upstream tags.
+
+| Editor | Recent releases | Commits | Authors · who merges | Open PRs / issues |
+|---|---|---|---|---|
+| Helix | 25.07.1, 2025-07-18; none since | 717; none in Aug and Oct 2026, 5 in Sep | 185 · 2 | 683 / 1145 |
+| Neovim | 0.13.0, 2026-12-09; 0.12.x patches in Jun, Jul, Aug, Oct, Dec | 4342 | 303 · 6 or more | 348 / 1690 |
+| Vim | 9.2, 2026-02-14; a patch tag every day | 2510 | 345 · 1 (2506 of 2510) | 196 / 1626 |
+| Kakoune | 2026.04.12, 2026.05.21; before them 2025.06.03 | 252 | 50 · 1 | 165 / 765 |
+| micro | 2.0.15, 2025-12-31, 16 months after 2.0.14; then nightlies | 118 | 35 · a few | 203 / 710 |
+| nano | 8.7.1, 9.0, 9.1, 9.2, 9.3, 9.4 (2026-12-17): about every two months | 386 | 5 · 1 | Savannah, not counted |
+| Microsoft Edit | 2.0.0, 2026-04-28; 2.1.0, 2026-12-23 | 149 | 58 · 1 main | 27 / 127 |
+| Fresh | 0.5.x, one every one or two weeks (161 tags in a year) | 7264, 5078 of them authored by an agent | 89 · 1 (6792 of 7264) | 78 / 316 |
+
+How each handles the clipboard (**declared**, upstream documentation and
+source):
+
+| Editor | OSC 52 | What it needs |
+|---|---|---|
+| Helix | built in, copy only | `clipboard-provider = "termcode"` |
+| Neovim | built in since 0.10; detection may fail in a multiplexer | `vim.g.clipboard = 'osc52'`, `clipboard=unnamedplus` |
+| Vim | the bundled `osc52` package (9.2) | `packadd! osc52`, `clipmethod+=osc52` on `VimEnter`, `clipboard=unnamedplus` |
+| micro | built in | `"clipboard": "terminal"` |
+| Microsoft Edit | built in, on by default, copy only | nothing |
+| Fresh | built in, on by default, beside the system clipboard | nothing; `use_system_clipboard: false` if the Wayland trap bites |
+| nano | none; an example binding pipes the marked region to `printf` | a hand-written binding |
+| Kakoune | none, no clipboard integration | hand-written hooks to the client's terminal |
+
+## Decision
+
+**Three finalists on equal terms, each tried on `luna` with a minimal
+configuration; the pick is expected to follow from the trial.** Helix
+leaves now.
+
+- **Vim**, for the modal side. Light, everywhere on remote machines that
+  are not NixOS, thirty years of a stable interface, and a release line
+  that moves every day. OSC 52 comes with it, as a bundled package.
+- **micro**, for the side without modes. Ctrl+C and Ctrl+V as on the
+  desktop, which keeps one model across layers
+  ([0000](0000-human-centered-design.md)), and one setting for OSC 52.
+- **Fresh**, for the side of agentic development. VS Code's model in the
+  terminal, zero configuration, OSC 52 on by default. Developed mostly by
+  agents under one human maintainer, with a large test suite (1243 test
+  files, **measured**): a sign of a modern way of working, which the
+  trial weighs.
+
+The trial, for each editor, is the one Pi passed in 0012: the editor in a
+new TUIOS pane on `luna`, reached over SSH from norvegia; copy, paste on
+norvegia; paste into the editor with the terminal's paste. The outcome
+enters here as **measured**, with the `nixos` commit.
+
+nano stays as the rescue editor of the NixOS base.
+
+## Alternatives
+
+- **Helix:** the editor until 2026-12-24. Dropped on development: no
+  release in seventeen months, two people who merge, the largest backlog
+  of the list. Its copy over OSC 52 worked here.
+- **Neovim:** the strongest on regularity, with several maintainers and
+  readable releases, and OSC 52 built in. Dropped in favour of Vim for
+  this use: the editor is opened now and then, so what Neovim adds (Lua,
+  LSP and treesitter built in) weighs little, and Vim is lighter and
+  present on more remote machines. Its edge is that it does not hang on
+  one person, as Vim does.
+- **Microsoft Edit:** minimal, without modes, OSC 52 with nothing to
+  configure, releases more regular than micro's. Dropped as a finalist:
+  micro covers the same model with more features.
+- **Kakoune:** modal, regular releases this year, but one maintainer and
+  no clipboard integration: OSC 52 needs hand-written hooks.
+- **nano:** regular releases, but one maintainer and no OSC 52 beyond a
+  hand-written binding for the marked region. Kept only as the rescue
+  editor.
+
+## Consequences
+
+- **The home `nixos` applies the trial on `luna`:** Helix and its
+  configuration leave; Vim, micro and Fresh are installed with only the
+  clipboard settings above; `EDITOR`/`VISUAL` point to micro during the
+  trial, unless the custodian decides otherwise. Asked of the home
+  `nixos` session on 2026-12-24.
+- **The sheets wait for the winner.** The three configurations are a
+  trial on one host, not settings that every machine pays, so they do
+  not enter [the customizations](../o3/customizations.md) yet. When the
+  trial picks an editor, its settings enter there, the two others go to
+  Alternatives with the trial's outcome, and this record becomes
+  accepted.
+- The work configuration follows once the choice is made.
+
+## Revisit when
+
+- Helix releases regularly again, or more people can merge.
+- Neovim's edge grows: Vim's one committer steps back.
+- Fresh reaches 1.0 or a second maintainer who merges.
+- The chosen editor's development slows.
+- TUIOS stops forwarding OSC 52, or a standard way to read the clipboard
+  arrives.
+
+Connections:
+
+- [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
+- [0006 — Terminal: foot with herdr](0006-terminal.md)
+- [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
+- [0005 — COSMIC desktop](0005-cosmic.md)
+- [Customizations](../o3/customizations.md)

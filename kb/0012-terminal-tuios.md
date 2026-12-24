@@ -112,6 +112,8 @@ channel between agents, is what decided.
   Shells opened before the switch do not see the variable. This is a
   host-local workaround, not a setting to apply on every machine; deck
   and game are untested.
+  The terminal editor meets the same Wayland proxy, and forces OSC 52
+  for the same reason ([0016](0016-terminal-editor.md)).
 - **Pane permissions stay open.** No `[agents.permissions]` is set, so
   TUIOS's default `mode = "open"` holds and every pane has `admin`
   (**measured**, `tuios pane-grants`, deck, 2026-12-11). Talking to another
@@ -210,3 +212,4 @@ Connections:
 - [0006 — Terminal: foot with herdr](0006-terminal.md)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [TUIOS common configuration](../o3/tuios-common.toml)
+- [0016 — Terminal text editor: a trial of Vim, micro and Fresh](0016-terminal-editor.md)
