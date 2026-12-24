@@ -138,17 +138,24 @@ right arrows already used for windows and panes, break the mapping with the
 vertical widget, and make every switch animation longer on a wide screen
 (see [0005](0005-cosmic.md)).
 
-### Leaving: Super+Q closes, Ctrl+Q detaches
+### Leaving: Super+Q closes, the prefix then `d` detaches
 
-*Kind:* default in COSMIC, declared in TUIOS.
+*Kind:* default.
 
-In COSMIC, Super+Q closes the window. In TUIOS, Ctrl+Q detaches the client,
-like the prefix then `d`: the session stays alive in the daemon and comes
-back with `tuios`, so an accidental press costs nothing. Ctrl+Q is free in
-the shell, the editor and AI agents. The terminal flow control that would
-use it (XON/XOFF) is already off by default, with or without a multiplexer,
-and nothing in the configuration turns it
-off (**measured**, `stty -a` shows `-ixon`).
+In COSMIC, Super+Q closes the window. In TUIOS, the prefix then `d`
+detaches the client, TUIOS's default: the session stays alive in the
+daemon and comes back with `tuios`.
+
+*Dropped:* Ctrl+Q to detach, declared in TUIOS from the move to it until
+2026-12-24. The reasoning was that Ctrl+Q is free in the shell, the
+editor and AI agents, and that the terminal flow control that would use
+it (XON/XOFF) is already off (**measured**, `stty -a` shows `-ixon`). The
+editor trial of [0016](0016-terminal-editor.md) proved it not free: micro
+and Fresh quit with Ctrl+Q, and TUIOS took it first, detaching the client
+with micro still open (**measured**). The custodian dropped it whatever
+editor wins: a default to get used to costs less than a custom key, and
+each custom key is one more potential collision; this was the first one
+found.
 
 ### New and close pane stay TUIOS's defaults
 
@@ -268,3 +275,4 @@ Connections:
 - [0007 — Firefox](0007-firefox.md)
 - [Shortcuts legend](../o3/shortcuts-legend.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
+- [0016 — Terminal text editor: a trial of Vim, micro and Fresh](0016-terminal-editor.md)

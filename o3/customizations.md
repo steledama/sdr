@@ -31,7 +31,7 @@ clock and the panel's fixed places left the sheet on 2026-12-16, with
 their declaration in `nixos` ([0005](../kb/0005-cosmic.md),
 Alternatives).
 
-## TUIOS — 7, all declared
+## TUIOS — 6, all declared
 
 All in the common file [`tuios-common.toml`](tuios-common.toml), which the
 flakes install read-only in `~/.config/tuios/config.d/`; `config.toml`
@@ -47,7 +47,6 @@ live on here.
 | `Ctrl + Alt + arrows` between panes in all four directions    | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + ↑ / ↓` between sessions                               | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + Shift + ↑ / ↓` between hosts                          | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
-| `Ctrl + Q` detaches                                           | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 
 ## Keyboard — 1, declared
 
@@ -77,4 +76,4 @@ view and its declared telemetry policy left with Firefox
 
 ## Totals
 
-6 manual, 11 declared.
+6 manual, 10 declared.

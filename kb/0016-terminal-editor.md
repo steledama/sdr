@@ -65,7 +65,7 @@ source):
 |---|---|---|
 | Helix | built in, copy only | `clipboard-provider = "termcode"` |
 | Neovim | built in since 0.10; detection may fail in a multiplexer | `vim.g.clipboard = 'osc52'`, `clipboard=unnamedplus` |
-| Vim | the bundled `osc52` package (9.2) | `packadd! osc52`, `clipmethod=osc52` on `VimEnter`, `clipboard=unnamedplus` |
+| Vim | the bundled `osc52` package (9.2); it turns on only if the terminal's DA1 answer names OSC 52 | `g:osc52_force_avail` and `g:osc52_disable_paste`, `packadd! osc52`, `clipmethod=osc52` on `VimEnter`, `clipboard=unnamedplus` |
 | micro | built in | `"clipboard": "terminal"` |
 | Microsoft Edit | built in, on by default, copy only | nothing |
 | Fresh | built in, on by default, beside the system clipboard | nothing; `use_system_clipboard: false` if the Wayland trap bites |
@@ -154,8 +154,66 @@ nano stays as the rescue editor of the NixOS base.
     ten minutes, tests included, a cost that comes back at every update
     and on every host.
 
-  All three are declared; the copy and paste from norvegia is the
-  custodian's to measure.
+  All three are declared until each passes the trial.
+- **micro passes** (**measured** by the custodian, 2026-12-24): from
+  deck over the TUIOS link to `luna`, micro in a pane of a `luna`
+  session. Copy from micro reached deck's clipboard and pasted outside
+  TUIOS; deck's clipboard pasted into micro with Ctrl+Shift+V, and
+  micro showed «Pasted clipboard». The path is the TUIOS link, the
+  one 0012 leaves untested for Pi, not SSH from norvegia.
+- **Ctrl+Q collided, and TUIOS gave it up.** micro and Fresh quit with
+  Ctrl+Q by default (**declared**, their default keymaps), and TUIOS took
+  it first to detach the client, a gesture of
+  [0008](0008-keyboard-shortcuts.md) declared in
+  [`tuios-common.toml`](../o3/tuios-common.toml) (**measured** with
+  micro: the client detached and micro stayed open). The custodian
+  dropped TUIOS's Ctrl+Q whatever editor wins, back to TUIOS's default,
+  the prefix then `d`; the reasons are in 0008.
+- **Vim passes, after a fix** (**measured** by the custodian, 2026-12-24,
+  the same path as micro). At first `y` did not reach deck: the `osc52`
+  package turns on only if the terminal's DA1 answer names OSC 52, and
+  behind TUIOS it does not, so Vim fell back to its own register without
+  a word (the documentation warns of it for tmux); no OSC 52 sequence
+  left Vim (**measured** in a pty by the home `nixos` session). Home
+  `nixos` `52de9c5` sets `g:osc52_force_avail = 1` and
+  `g:osc52_disable_paste = 1` before `packadd! osc52`: the second keeps
+  `p` from waiting for an OSC 52 answer, so `p` stays internal and deck
+  pastes with Ctrl+Shift+V. Then the copy reached deck. With a `~/.vimrc`
+  Vim does not load `defaults.vim`, so the mouse stays off and a mouse
+  selection is TUIOS's: screen cells, with lines broken by the wrap or
+  cut at the pane's width. In micro the mouse is micro's.
+- **Fresh passes with no configuration** (**measured** by the custodian,
+  2026-12-24, the same path). Copy with Shift+arrows or the mouse and
+  Ctrl+C reached deck's browser, with the defaults (`use_osc52` and
+  `use_system_clipboard` both on); turning the system clipboard off was
+  not needed. Ctrl+Shift+V pasted into it. Fresh has no modes by
+  default (its vi mode is an experimental plugin, off). Its interface
+  and command names follow the system language: the palette knows
+  «Esci», not `quit`, so a command read in an English guide is not
+  found. Inside TUIOS it loses both its exit, Ctrl+Q (above), and its
+  palette, Ctrl+P, which is TUIOS's own command palette by default: the
+  custodian met TUIOS's palette instead, and left Fresh only from the
+  mouse, File then «Esci».
+- **What TUIOS keeps from the pane** (**measured**, `tuios keybinds
+  doctor` on `luna` by the home `nixos` session), as far as the editors
+  are concerned:
+  - Ctrl+Q, detach, ours (dropped above); Ctrl+P, the command palette,
+    Ctrl+B, the prefix, and Alt+Space, the launcher, all TUIOS's
+    defaults. The doctor names Ctrl+P's known clashes: completion in Vim
+    and Neovim, history back in fish;
+  - Shift+Up and Shift+Down scroll TUIOS's scrollback (a default): in
+    micro and Fresh a selection over several lines with them does not
+    reach the editor, while Shift+Left and Shift+Right do. To be checked
+    in use;
+  - Ctrl+Shift+V, Super+V and the middle button are TUIOS's paste from
+    the host clipboard: TUIOS pastes, not foot nor the editor, which is
+    why pasting works the same in all three.
+
+  Summing up: the copy works in all three, micro at once, Vim after the
+  fix, Fresh with nothing to set; keys lost to TUIOS: micro Ctrl+Q, Fresh
+  Ctrl+Q and Ctrl+P, Vim none (`:q`, and Esc reaches the pane). SSH from
+  norvegia is untried. Ctrl+P stays a TUIOS default, an open point for
+  the pick.
 - **The sheets wait for the winner.** The three configurations are a
   trial on one host, not settings that every machine pays, so they do
   not enter [the customizations](../o3/customizations.md) yet. When the
@@ -179,4 +237,6 @@ Connections:
 - [0006 — Terminal: foot with herdr](0006-terminal.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [0005 — COSMIC desktop](0005-cosmic.md)
+- [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [Customizations](../o3/customizations.md)
+- [TUIOS common configuration](../o3/tuios-common.toml)
