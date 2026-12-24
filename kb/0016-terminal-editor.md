@@ -1,8 +1,8 @@
 ---
-status: proposed
+status: accepted
 ---
 
-# 0016 — Terminal text editor: Vim or micro
+# 0016 — Terminal text editor: Vim
 
 - **Area:** terminal text editor
 
@@ -93,33 +93,36 @@ Fresh's wrapper puts Python 3.14 (137 MB) on the `PATH`: already on
 
 ## Decision
 
-**Two finalists, Vim and micro, now in a trial of use; the pick is
-expected to follow from it.** Helix left on 2026-12-24. The trial began
-with three finalists on equal terms, each tried on `luna` with a minimal
-configuration; Fresh left after it (see Alternatives).
+**Vim, with OSC 52 forced; nano stays as the rescue editor.** Decided by
+the custodian on 2026-12-25, after the trial of copy and paste on `luna`
+and before the trial of use that was planned between Vim and micro: the
+most minimal choice from several sides.
 
-- **Vim**, for the modal side. Light, everywhere on remote machines that
-  are not NixOS, thirty years of a stable interface, and a release line
-  that moves every day. OSC 52 comes with it, as a bundled package.
-- **micro**, for the side without modes. Ctrl+C and Ctrl+V as on the
-  desktop, which keeps one model across layers
-  ([0000](0000-human-centered-design.md)), and one setting for OSC 52.
+- **No key in common with TUIOS.** Vim works with letters, so none of
+  the keys TUIOS takes from the pane, its defaults or ours, reaches into
+  it (`:q` quits, Esc reaches the pane). The keys of
+  [0008](0008-keyboard-shortcuts.md) stay as they are.
+- **Light and everywhere.** 7 MB at rest (**measured**, in Measurements), present
+  on most remote machines that are not NixOS, thirty years of a stable
+  interface, a release line that moves every day.
+- **Copy and paste passed** on `luna` from deck over the TUIOS link,
+  once the `osc52` package was forced (see Consequences).
+- **The cost is known:** a modal grammar for an editor opened now and
+  then, and one person who merges upstream (see Revisit when).
 
-The two ways of living with TUIOS are opposite. Vim collides with none
-of its keys, since it works with letters, but asks a modal grammar of
-someone who opens it now and then, and five lines of configuration for
-the clipboard. micro asks nothing to learn, with the desktop's keys, but
-those are the keys TUIOS takes: Shift and Ctrl with the arrows. micro can
-rebind them, and each rebinding is one more customization.
+The configuration, all of it for the clipboard, before anything else in
+the `vimrc`:
 
-The first trial was copy and paste, the one Pi passed in 0012: the
-editor in a TUIOS pane on `luna`, copy there and paste on the client,
-paste into the editor with Ctrl+Shift+V; its outcome is in
-Consequences. The second is a trial of use: for a few days the
-custodian opens Vim or micro whenever an editor is really needed, and
-notes what gets in the way.
+```vim
+let g:osc52_force_avail = 1
+let g:osc52_disable_paste = 1
+packadd! osc52
+autocmd VimEnter * ++once set clipmethod=osc52
+set clipboard=unnamedplus
+```
 
-nano stays as the rescue editor of the NixOS base.
+`EDITOR` and `VISUAL` are `vim`; nano, in the NixOS base, is the rescue
+editor.
 
 ## Alternatives
 
@@ -132,6 +135,16 @@ nano stays as the rescue editor of the NixOS base.
   LSP and treesitter built in) weighs little, and Vim is lighter and
   present on more remote machines. Its edge is that it does not hang on
   one person, as Vim does.
+- **micro:** a finalist to the end, without modes: Ctrl+C and Ctrl+V as
+  on the desktop, one model across layers
+  ([0000](0000-human-centered-design.md)), one setting for OSC 52, and
+  the cleanest copy and paste of the trial, its mouse selection its own.
+  Dropped on 2026-12-25 before the trial of use: the desktop's keys are
+  the ones TUIOS takes (Shift+Up and Shift+Down, a default; Ctrl+Up and
+  Ctrl+Down, Ctrl+Shift+Up and Ctrl+Shift+Down, ours; Alt+Up and
+  Alt+Down, Ctrl+P and Ctrl+B, defaults), and each answer was one more
+  customization, in micro or in TUIOS. Its releases are also slow:
+  16 months between 2.0.14 and 2.0.15.
 - **Fresh:** a finalist in the first trial, dropped after it on
   2026-12-24. It passed copy and paste with nothing to configure, and
   its agentic development, with a large test suite, counted in its
@@ -238,22 +251,23 @@ nano stays as the rescue editor of the NixOS base.
   Summing up: the copy works in all three, micro at once, Vim after the
   fix, Fresh with nothing to set; keys lost to TUIOS: micro Ctrl+Q, Fresh
   Ctrl+Q and Ctrl+P, Vim none (`:q`, and Esc reaches the pane). SSH from
-  norvegia is untried. Ctrl+P stays a TUIOS default, an open point for
-  the pick.
-- **The sheets wait for the winner.** The configurations are a trial
-  on one host, not settings that every machine pays, so they do not
-  enter [the customizations](../o3/customizations.md) yet. When the
-  trial of use picks an editor, its settings enter there, the other goes
-  to Alternatives with the trial's outcome, and this record becomes
-  accepted.
-- The work configuration follows once the choice is made.
+  norvegia is untried. With Vim, Ctrl+P costs only its completion in
+  insert mode, which Ctrl+N still offers.
+- **The sheets.** Vim's clipboard configuration and `EDITOR`/`VISUAL`
+  are in [the customizations](../o3/customizations.md), declared. Vim
+  adds no shortcut: the legend does not change.
+- **The home `nixos` keeps Vim and drops micro and Fresh**, with their
+  configurations; `EDITOR`/`VISUAL` go from micro to vim.
+- The work configuration follows, or declares where it diverges.
 
 ## Revisit when
 
 - Helix releases regularly again, or more people can merge.
-- Neovim's edge grows: Vim's one committer steps back.
 - Fresh reaches 1.0 or a second maintainer who merges.
-- The chosen editor's development slows.
+- Vim's development slows, or its one committer steps back: Neovim is
+  the modal editor ready behind it.
+- The editor is opened often again: then a modal grammar learned by
+  habit weighs less, and so does micro's ease.
 - TUIOS stops forwarding OSC 52, or a standard way to read the clipboard
   arrives.
 

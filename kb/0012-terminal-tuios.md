@@ -212,4 +212,4 @@ Connections:
 - [0006 — Terminal: foot with herdr](0006-terminal.md)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [TUIOS common configuration](../o3/tuios-common.toml)
-- [0016 — Terminal text editor: Vim or micro](0016-terminal-editor.md)
+- [0016 — Terminal text editor: Vim](0016-terminal-editor.md)

@@ -275,4 +275,4 @@ Connections:
 - [0007 — Firefox](0007-firefox.md)
 - [Shortcuts legend](../o3/shortcuts-legend.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
-- [0016 — Terminal text editor: Vim or micro](0016-terminal-editor.md)
+- [0016 — Terminal text editor: Vim](0016-terminal-editor.md)
