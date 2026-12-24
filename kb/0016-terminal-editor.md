@@ -65,12 +65,31 @@ source):
 |---|---|---|
 | Helix | built in, copy only | `clipboard-provider = "termcode"` |
 | Neovim | built in since 0.10; detection may fail in a multiplexer | `vim.g.clipboard = 'osc52'`, `clipboard=unnamedplus` |
-| Vim | the bundled `osc52` package (9.2) | `packadd! osc52`, `clipmethod+=osc52` on `VimEnter`, `clipboard=unnamedplus` |
+| Vim | the bundled `osc52` package (9.2) | `packadd! osc52`, `clipmethod=osc52` on `VimEnter`, `clipboard=unnamedplus` |
 | micro | built in | `"clipboard": "terminal"` |
 | Microsoft Edit | built in, on by default, copy only | nothing |
 | Fresh | built in, on by default, beside the system clipboard | nothing; `use_system_clipboard: false` if the Wayland trap bites |
 | nano | none; an example binding pipes the marked region to `printf` | a hand-written binding |
 | Kakoune | none, no clipboard integration | hand-written hooks to the client's terminal |
+
+What each costs on `luna` (**measured** by the home `nixos` session on
+2026-12-24, home `nixos` `d300249`). Disk is from `nix path-info`; the
+marginal cost is the closure minus what the system already holds, so it
+may differ on deck and game. Memory is the PSS summed over the process
+tree, in a 200×50 pty with the configuration installed and the file
+open and unmodified, three runs each, spread under 5%: at rest, with no
+large file and no long editing.
+
+| Editor | Package / closure / marginal | Text file, 12 KB, after 5 s | `.nix` file, after 15 s |
+|---|---|---|---|
+| nano 9.3 | 2.6 / 53 / 0 MB (NixOS base) | 3.2 MB | 8.5 MB |
+| Vim 9.2.1252 | 43.8 / 96 / 43.8 MB (runtime, docs, syntax) | 7.0 MB | 7.0 MB |
+| micro 2.0.15 | 13.5 / 53 / 13.5 MB (one Go binary) | 18.2 MB | 18.2 MB |
+| Fresh 0.5.11 | 45.3 / 259 / 45.3 MB | 70–73 MB | 70 MB |
+| Helix 25.07.1 | 30 / 263 MB; about 215 MB alone, 184 MB of it grammars | 18.0 MB | 27 MB, with the `nil` language server it starts by itself |
+
+Fresh's wrapper puts Python 3.14 (137 MB) on the `PATH`: already on
+`luna`, not on a minimal host.
 
 ## Decision
 
@@ -119,11 +138,24 @@ nano stays as the rescue editor of the NixOS base.
 
 ## Consequences
 
-- **The home `nixos` applies the trial on `luna`:** Helix and its
-  configuration leave; Vim, micro and Fresh are installed with only the
-  clipboard settings above; `EDITOR`/`VISUAL` point to micro during the
-  trial, unless the custodian decides otherwise. Asked of the home
-  `nixos` session on 2026-12-24.
+- **The home `nixos` applies the trial on `luna`** (home `nixos`
+  `d300249`, home switched, **measured** by the home `nixos` session on
+  2026-12-24):
+  - Helix leaves the home; it leaves the system packages in the
+    repository, and the system at the next rebuild of `luna`;
+  - `EDITOR`/`VISUAL` point to micro, confirmed by the custodian;
+  - micro 2.0.15 with `"clipboard": "terminal"`;
+  - Vim 9.2.1252, the standard build, which has `+clipboard_provider`.
+    Its documentation's `set clipmethod+=osc52` gives
+    `wayland,x11,osc52`, the Wayland trap again: OSC 52 is set alone,
+    `clipmethod=osc52`, checked headless;
+  - Fresh 0.5.11 with no configuration. It is not in the binary cache
+    (`cache.nixos.org` answers 404): `luna` built it from source in about
+    ten minutes, tests included, a cost that comes back at every update
+    and on every host.
+
+  All three are declared; the copy and paste from norvegia is the
+  custodian's to measure.
 - **The sheets wait for the winner.** The three configurations are a
   trial on one host, not settings that every machine pays, so they do
   not enter [the customizations](../o3/customizations.md) yet. When the
