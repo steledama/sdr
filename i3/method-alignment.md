@@ -1,8 +1,8 @@
 ---
 cycle: dev
 objective: S
-method_commit: 63617c2f31b8e5071a4be02465d37533bc59db61
-reviewed_at: 2026-12-17
+method_commit: cb8a1cce6c5cbe94d29e98000a577c6f48bcc0c5
+reviewed_at: 2026-12-24
 status: aligned
 ---
 
@@ -32,14 +32,15 @@ through the `method/` symlink, without a tag.
   `commit` are wrappers of the canon's protocols (`85e61ed`, prescription
   `skills-pilot-sdr`); `kb` and `method` joined them after the pilot, so
   `/kb` and `/method` no longer mean reading the canon by hand. Profiles
-  exist for `eval`, `exec` and `kb`, which declares the audit commands.
+  exist for `eval`, `exec`, `kb`, which declares the audit commands, and
+  `method`, which declares `mode: main` (canon `0ab35b1`).
   There is no `autonomy.md` and no `o3/commit_gate.toml`: every outcome
   beyond the ordinary is a proposal ratified in session, and audit and
   view check run by hand.
 
 ## Verdict
 
-Aligned with the canon at the marker (`main` at `63617c2`, v0.15.2), with the
+Aligned with the canon at the marker (`main` at `cb8a1cc`), with the
 adaptations above. The view's accent is assigned by `nixos`, the
 coordinator on luna; `ACCENT` in `o3/view/project.py` is its fallback copy.
 

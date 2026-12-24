@@ -103,8 +103,9 @@ registers, indexes, README and this file carry none.
   are installed as wrappers in `.claude/skills/`, which name the canonical
   protocol and the profile in `o3/skills/<skill>.md` (pilot, method
   `o3/skills-pilot-sdr.md`). Profiles exist only for `eval` (channels of
-  `perceive`), `exec` (acts and their limits) and `kb` (audit commands);
-  `cycle`, `commit` and `method` follow the protocol alone with this file.
+  `perceive`), `exec` (acts and their limits), `kb` (audit commands) and
+  `method` (`mode: main`); `cycle` and `commit` follow the protocol alone
+  with this file.
 - Every commit carries the canon's trailers: `Autonomy: agreed` when the
   custodian decided or ratified the change; `Autonomy: agent`, with
   `Impact: low|medium|high` and `Impact-reason:`, when the agent decided
