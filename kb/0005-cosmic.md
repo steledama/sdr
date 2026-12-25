@@ -103,12 +103,14 @@ and the keys.
 
 ### foot from Super+Enter
 
-*Kind:* manual, a custom shortcut in COSMIC's settings (see
-[0008](0008-keyboard-shortcuts.md)).
+*Kind:* declared, a custom shortcut that Home Manager installs as a
+COSMIC default (see [0008](0008-keyboard-shortcuts.md)).
 
 foot, for the reason given above, opens from `Super + Enter`, a custom
-shortcut that runs `foot`, set by hand on every host (decided by the
-custodian on 2026-12-16). `Super + T` no longer opens the terminal, and
+shortcut that runs `foot` (decided by the custodian on 2026-12-16). It was
+set by hand on every host until 2026-12-25, when the custodian chose to
+declare it: Home Manager installs it in the profile's `share/cosmic`, as a
+default that Settings can still override (see Alternatives for the way). `Super + T` no longer opens the terminal, and
 COSMIC's "Terminal" system action is no longer changed. The earlier way is
 in Alternatives.
 
@@ -160,8 +162,13 @@ suspend timings stay a rule of the `nixos` clients.
   (declaring a few shortcuts hid every default one, commit bd3c6f1).
   Removed with the fixed set (commit 8f753d9): with nothing universal
   left beyond defaults and two indications, there is nothing to declare
-  (**declared**, from the `nixos` knowledge base). If declaring returns,
-  the way and its condition are these.
+  (**declared**, from the `nixos` knowledge base). The way returned on
+  2026-12-25 for the two custom shortcuts alone: the shortcuts' `custom`
+  file sits in the Home Manager profile's `share/cosmic`, next to copies
+  of the `defaults` and `system_actions` files from the COSMIC packages,
+  which meet the condition (`nixos` commit c2ef2ea, **declared**, from the
+  `nixos` session). Settings stay free: the user file they write still
+  wins, and the declaration serves new hosts.
 - **foot as the default terminal behind Super+T** (until 2026-12-16):
   foot chosen under default applications, so that the default `Super + T`
   opened it with no shortcut to change. No freedesktop standard exists for
@@ -183,10 +190,11 @@ suspend timings stay a rule of the `nixos` clients.
   displays) lives in its own settings files rather than in a declarative
   module. This is a tension with [0004](0004-nixos.md), settled on
   2026-12-16 on the desktop's side: COSMIC is set by hand from its panels
-  on each host, and none of it is declared (see Alternatives). What every
-  host repeats is short: the panel on the left with the workspace widget,
-  and two custom shortcuts, Super+Enter for foot and Super+Shift+O to
-  turn the screen off (see [0008](0008-keyboard-shortcuts.md)).
+  on each host (see Alternatives). On 2026-12-25 the two custom
+  shortcuts, Super+Enter for foot and Super+Shift+O to turn the screen
+  off, moved to the declared side, as defaults that Settings can override
+  (see [0008](0008-keyboard-shortcuts.md)). What every host still repeats
+  by hand is the panel on the left with the workspace widget.
 
 ## Revisit when
 

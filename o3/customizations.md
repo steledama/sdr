@@ -18,15 +18,17 @@ Defaults are not listed, even those a record keeps on purpose, such as
 COSMIC's vertical workspaces ([0005](../kb/0005-cosmic.md)): they cost
 nothing.
 
-## COSMIC — 3, all manual
+## COSMIC — 1 manual, 2 declared
 
 | Customization                                                          | Kind | Where                             | Record                                   |
 | ---------------------------------------------------------------------- | ---- | --------------------------------- | ---------------------------------------- |
 | Panel on the left, as a guideline, with the workspace widget           | M    | COSMIC Settings, panel            | [0005](../kb/0005-cosmic.md)             |
-| `Super + Enter` opens foot                                             | M    | COSMIC Settings, custom shortcut  | [0008](../kb/0008-keyboard-shortcuts.md) |
-| `Super + Shift + O` turns the screen off                               | M    | COSMIC Settings, custom shortcut  | [0008](../kb/0008-keyboard-shortcuts.md) |
+| `Super + Enter` opens foot                                             | D    | Home Manager, `share/cosmic`      | [0008](../kb/0008-keyboard-shortcuts.md) |
+| `Super + Shift + O` turns the screen off                               | D    | Home Manager, `share/cosmic`      | [0008](../kb/0008-keyboard-shortcuts.md) |
 
-The screen-off command needs `wlopm`, which is declared. Tiling, look,
+The two shortcuts are COSMIC defaults in the Home Manager profile, next
+to copies of COSMIC's own default files; Settings can still override them.
+The screen-off command needs `wlopm`, declared with them. Tiling, look,
 clock and the panel's fixed places left the sheet on 2026-12-16, with
 their declaration in `nixos` ([0005](../kb/0005-cosmic.md),
 Alternatives).
@@ -87,4 +89,4 @@ view and its declared telemetry policy left with Firefox
 
 ## Totals
 
-6 manual, 11 declared.
+4 manual, 13 declared.

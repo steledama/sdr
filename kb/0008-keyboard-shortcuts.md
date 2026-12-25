@@ -226,11 +226,20 @@ same.
 
 ### Two desktop additions
 
-*Kind:* manual, custom shortcuts in COSMIC's settings. The screen-off tool
-it calls is declared.
+*Kind:* declared, custom shortcuts that Home Manager installs as COSMIC
+defaults, with the screen-off tool they call. Until 2026-12-25 they were
+manual, set by hand in COSMIC's settings on every host.
+
+The two keys sit in the shortcuts' `custom` file in the Home Manager
+profile's `share/cosmic`, which comes before the system's one in the data
+directories; copies of COSMIC's `defaults` and `system_actions` files sit
+next to it, or the folder would hide the base shortcuts
+([0005](0005-cosmic.md), Alternatives). It is not a read-only file in
+`~/.config`: Settings stay free and the user file they write wins
+(**declared**, `nixos` commit c2ef2ea, from the `nixos` session).
 
 Super+Enter opens foot, the terminal ([0012](0012-terminal-tuios.md)),
-set by hand on every host since 2026-12-16. It replaces the default
+since 2026-12-16. It replaces the default
 Super+T, which opened foot only because foot was chosen as the default
 terminal through COSMIC's "Terminal" system action; the custodian found
 the custom shortcut more practical than changing that action, and Super+T
@@ -240,8 +249,8 @@ Super+Shift+O turns the screen off. It fires after one second, because the
 compositor wakes the screens on the first input, key release included, and
 the screen turns back on from the keyboard or the mouse.
 
-One other addition was tried and dropped, because each manual key is one
-more thing to redo on every machine and minimalism weighs more than a small
+One other addition was tried and dropped, because each custom key is one
+more thing to keep on every machine and minimalism weighs more than a small
 gain:
 
 - **Super+Shift+P for the power dialog.** COSMIC binds its power action
@@ -258,8 +267,8 @@ gain:
   flakes of the home nixos and the work nixos take as an input and
   install read-only in `~/.config/tuios/config.d/`, while `config.toml` stays mutable and
   wins. Caps Lock as the prefix (keyd) is declared in the NixOS
-  configuration. COSMIC's are manual desktop settings outside the
-  declaration ([0005](0005-cosmic.md)). The browser has none: Chromium
+  configuration. COSMIC's two are declared in Home Manager as defaults
+  that Settings can override ([0005](0005-cosmic.md)). The browser has none: Chromium
   keeps its defaults ([0013](0013-chromium.md)).
 - A configuration that follows this record should declare every declared
   key exactly as written here, and list its manual keys as a checklist.
@@ -277,8 +286,10 @@ gain:
 
 - Any record below this one changes: a different desktop, terminal or
   browser means new free combinations and new collisions.
-- COSMIC's shortcuts become declarable, or Chromium lets keys be bound to
-  its own commands: the split view could then get a key again.
+- Chromium lets keys be bound to its own commands: the split view could
+  then get a key again.
+- COSMIC changes the layout of its shortcut files, or makes a declared
+  folder stop hiding the system's one.
 
 Connections:
 
