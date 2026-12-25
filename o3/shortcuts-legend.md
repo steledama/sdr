@@ -8,7 +8,7 @@ The one-page sheet for [0008](../kb/0008-keyboard-shortcuts.md), which
 gives the choices and their reasons.
 
 Rule: **without Shift** forward or do, **with Shift** back or undo.
-**Super** = windows (COSMIC), **Ctrl+Alt** = panes (TUIOS),
+**Super** = windows (COSMIC), **Alt** = panes (TUIOS),
 **Ctrl** = TUIOS workspaces and sessions, **Ctrl+Shift+↑ / ↓** = TUIOS hosts.
 
 Kind: unmarked = default, **(D)** = declared (NixOS, and TUIOS's common file
@@ -40,13 +40,12 @@ Kind: unmarked = default, **(D)** = declared (NixOS, and TUIOS's common file
 | Action                                                       | Shortcut                                            |
 | ------------------------------------------------------------ | --------------------------------------------------- |
 | Next / previous workspace                                    | `Ctrl + Tab` / `Ctrl + Shift + Tab` (D) |
-| Split vertically / close the pane                            | `Ctrl + Alt + Enter` / `Ctrl + Alt + Shift + Enter` (D) |
-| Focus the pane left / right / above / below                   | `Ctrl + Alt + arrows` (D) |
+| Focus the pane left / right / above / below                   | `Alt + arrows`, or prefix then arrows |
 | Session above / below                                        | `Ctrl + ↑ / ↓` (D) |
 | Host above / below                                           | `Ctrl + Shift + ↑ / ↓` (D) |
 | Workspace _n_ (stays in window mode)                         | `Alt + 1..9` |
 | Window mode (keys drive TUIOS) / back to terminal mode       | `Alt + Esc` or prefix `Esc` / `Enter` or `i` |
-| Prefix, then: new pane `c`, close pane `x`, detach `d`, help `?` | `Ctrl + B`, or `Caps Lock` alone (D) |
+| Prefix, then: split `\|` or `-`, new pane `c`, close pane `x`, detach `d`, help `?` | `Ctrl + B`, or `Caps Lock` alone (D) |
 | Prefix, then: workspace list `W`, rename workspace `w r`; prefix again closes the menu | `Ctrl + B`, or `Caps Lock` alone (D) |
 
 ## Chromium

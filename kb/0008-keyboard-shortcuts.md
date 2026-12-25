@@ -57,10 +57,16 @@ Each choice below says its kind, and the legend marks it.
 
 ### One modifier per layer
 
-**Super** acts on windows (COSMIC), **Ctrl+Alt** on panes (TUIOS), and **Ctrl** on TUIOS's workspaces and sessions, with
-**Ctrl+Shift** on the vertical arrows for its hosts. The layers stay apart
-because each family is free in the other programs: COSMIC uses Super, and
-neither foot nor COSMIC binds Ctrl+Alt.
+**Super** acts on windows (COSMIC), **Alt** on panes (TUIOS's default),
+and **Ctrl** on TUIOS's workspaces and sessions, with **Ctrl+Shift** on the
+vertical arrows for its hosts. The layers stay apart because each family
+is free in the other programs: COSMIC uses Super, and neither foot nor
+COSMIC binds Alt or Ctrl with the arrows. Alt with the arrows is TUIOS's
+own default, and in the pane it takes fish's Alt+Left and Alt+Right
+(directory history, or a word) (**declared**, fish's default bindings):
+a default's cost, accepted. Vim, the editor
+([0016](0016-terminal-editor.md)), uses none of these families; an editor
+without modes would, which is one reason it was dropped.
 
 *Rejected:* a single modifier for everything. It would collide with the
 desktop or with the shell, and the hand would no longer tell which layer it
@@ -87,13 +93,20 @@ In herdr the same keys moved between tabs.
 *Rejected:* COSMIC's terminal, which captures Ctrl+Tab. This is why the
 terminal is foot ([0012](0012-terminal-tuios.md)).
 
-### Vertical split: Ctrl+Alt+Enter, close with Ctrl+Alt+Shift+Enter
+### Split and close: the prefix
 
-*Kind:* declared.
+*Kind:* default.
 
-In TUIOS it means split the pane vertically and close it.
+In TUIOS the prefix then `|` (or `\`) splits the pane vertically, the
+prefix then `-` horizontally, and the prefix then `x` closes the pane.
 
-*Rejected:*
+*Dropped:* Ctrl+Alt+Enter to split vertically and Ctrl+Alt+Shift+Enter to
+close, declared in TUIOS until 2026-12-25. They were born to mirror the
+browser's split view, which left with Chromium
+([0013](0013-chromium.md)), so in the end they stood for the terminal
+alone. The custodian dropped them: the defaults do the job without
+trouble, and every custom key is a cost and one more possible collision.
+Rejected before them:
 - The same keys for the browser's split view. With Firefox they were a
   manual pair in `about:keyboard`, "Add to split view" and "Separate split
   view" ([0007](0007-firefox.md)). Chromium binds no keys to its own
@@ -105,15 +118,18 @@ In TUIOS it means split the pane vertically and close it.
   and in AI agents, and Ctrl+Alt+Backspace can be the X keyboard option
   that kills the session.
 
-### Between panes: Ctrl+Alt+arrows
+### Between panes: Alt+arrows
 
-*Kind:* declared.
+*Kind:* default.
 
-Ctrl+Alt with any arrow focuses the TUIOS pane in that direction, whether
-beside, above or below the current pane. TUIOS's own keys (Alt+arrows in a
-pane, the prefix then the arrows) still work.
+Alt with any arrow focuses the TUIOS pane in that direction, whether
+beside, above or below the current pane; the prefix then the arrows does
+the same.
 
-*Rejected:*
+*Dropped:* Ctrl+Alt with the arrows, declared in TUIOS until 2026-12-25
+(left and right first, all four from 2026-12-23). The custodian dropped
+it with the split keys and for the same reason: TUIOS's default is just
+as easy to press. Rejected before it:
 - Ctrl+Alt+Tab, more consistent by name but awkward to press.
 - Ctrl+Left and Ctrl+Right alone, which jump by word in the shell, the
   editor and AI agents.
@@ -262,7 +278,7 @@ gain:
 - Any record below this one changes: a different desktop, terminal or
   browser means new free combinations and new collisions.
 - COSMIC's shortcuts become declarable, or Chromium lets keys be bound to
-  its own commands: the split view could then take Ctrl+Alt+Enter again.
+  its own commands: the split view could then get a key again.
 
 Connections:
 

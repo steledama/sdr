@@ -38,7 +38,7 @@ means these principles:
   shortest path ([0005](0005-cosmic.md)).
 - **Consistency and conceptual model.** The same gesture means the same thing
   everywhere: Ctrl+Tab moves between tabs in the terminal and in the
-  browser, and Ctrl+Alt+Enter splits in both. One conceptual model across
+  browser. One conceptual model across
   layers makes the user's model match the system's
   ([0008](0008-keyboard-shortcuts.md)).
 - **Constraints.** Good design makes the wrong action hard. A detach that

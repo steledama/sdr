@@ -105,8 +105,9 @@ at work.
 
 - **The split-view shortcut is gone.** Chromium binds keys only to
   extension commands, not to its own, so `Ctrl + Alt + Enter` no longer
-  splits the browser. The Ctrl+Alt layer of 0008 is now the terminal's
-  alone, and two manual keys leave the checklist.
+  splits the browser. The Ctrl+Alt layer of 0008 became the terminal's
+  alone, until the terminal gave it up too on 2026-12-25, and two manual
+  keys leave the checklist.
 - **The dominant engine.** I give up 0007's argument for engine diversity.
   It weighs less than a browser that does the work.
 - **Desktop integration.** Chromium follows the GTK theme less well than
