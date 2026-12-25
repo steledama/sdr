@@ -31,7 +31,7 @@ clock and the panel's fixed places left the sheet on 2026-12-16, with
 their declaration in `nixos` ([0005](../kb/0005-cosmic.md),
 Alternatives).
 
-## TUIOS — 4, all declared
+## TUIOS — 5, all declared
 
 All in the common file [`tuios-common.toml`](tuios-common.toml), which the
 flakes install read-only in `~/.config/tuios/config.d/`; `config.toml`
@@ -42,6 +42,7 @@ live on here.
 | Customization                                                 | Kind | Record                                          |
 | ------------------------------------------------------------- | ---- | ----------------------------------------------- |
 | Tiled daemon at startup, sidebar on the left (sessions, git of the active pane's repository, agents; active row as a pill; no marquee), window buttons on the right, notifications for 6 s | D | [0012](../kb/0012-terminal-tuios.md) |
+| Fixed pane names, `<dir>@<host>` (such as `sdr@luna`), from an `after-new-window` hook; the agents' start hint no longer asks them to name their pane (`agents.name_hint = "off"`) | D | [0012](../kb/0012-terminal-tuios.md) |
 | `Ctrl + Tab` / `Ctrl + Shift + Tab` for workspaces            | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + ↑ / ↓` between sessions                               | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + Shift + ↑ / ↓` between hosts                          | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
@@ -86,4 +87,4 @@ view and its declared telemetry policy left with Firefox
 
 ## Totals
 
-6 manual, 10 declared.
+6 manual, 11 declared.

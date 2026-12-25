@@ -68,6 +68,17 @@ channel between agents, is what decided.
   grey for what stays outside the method: a hook now colours every
   session, members and others alike, and a session made again finds its
   colour without anyone remembering it.
+- **Pane names from the context:** TUIOS's default, held until
+  2026-12-25. The name followed the title the shell or the program wrote,
+  fish's default `fish_title` (with `[host]` only under SSH), overwritten
+  as soon as Claude Code started, and agents renamed their pane after
+  their task, because the start hint asked them to. Dropped because a
+  name that changes with what runs in the pane does not tell which
+  machine and which repository the pane belongs to.
+- **`[<host>] ~/<dir>` as the fixed name:** the form first chosen on
+  2026-12-25, the one the home nixos session had set by hand on luna.
+  Dropped the same day: a narrow sidebar shows only `[luna] ~/…`, the part
+  every pane shares, and cuts the repository.
 - **foot in server mode** (`foot --server` with `footclient`): one process
   for all windows, so new windows open faster and share fonts and memory.
   Here one foot window holds TUIOS (**measured**, one foot process on deck
@@ -158,6 +169,40 @@ channel between agents, is what decided.
 
   The colour is the coordinator's, not a setting of this desk, so the
   sheets do not list it.
+- **Pane names are fixed: `<dir>@<host>`.** Decided with the custodian
+  on 2026-12-25, at home and at work: a pane keeps the name of the last
+  folder of the directory it starts in and of the host, for example
+  `sdr@luna`, whatever runs in it. The repository comes first because a
+  narrow sidebar cuts the end of the name. An `after-new-window` hook in
+  [`tuios-common.toml`](../o3/tuios-common.toml) reads the pane's session
+  and directory from `tuios list-windows --all --json` and sets its name
+  with `tuios set-window --name`. `agents.name_hint = "off"` drops the
+  line of the start hint that asks an agent to name its pane, and the
+  hint then tells it not to rename it. What was found on luna on
+  2026-12-25, with TUIOS 0.13.3, on a throwaway daemon with its own
+  configuration and state (`--server`, separate XDG folders):
+  - the hook gets `TUIOS_WINDOW_ID`, `TUIOS_SESSION_ID` and `TUIOS_HOST`
+    (`luna`), but runs in the daemon's directory, not the pane's, so the
+    directory comes from `list-windows` (**measured**);
+  - `get-window` and `set-window` take the session by name, not by id
+    (**measured**), so the hook takes the name from `list-windows`
+    instead of trusting `TUIOS_SESSION_ID`, which the colour hook found
+    can be an id;
+  - the hook named four new panes `salute@luna`, `kb@luna` (in
+    `~/sdr/kb`), `~@luna` (in the home folder) and `tmp@luna`, as their
+    `custom_name` (**measured**);
+  - a custom name holds while the program in the pane changes the title:
+    this pane kept the name set by hand, `[luna] ~/sdr`, while Claude Code
+    titled it
+    (**measured**, 2026-12-25).
+
+  A key set in two configuration files is not merged, and `common.toml`
+  ranks above `casa.toml` (**measured**, `tuios config files`). The home
+  `nixos` therefore reads this file's `after-new-window` list and appends
+  its colour hook, in a file that ranks above the common one; until it
+  does, an update of the `sdr` input would replace the colour hook at the
+  next daemon restart (**derived**). The daemon reads its hooks when it
+  starts, so the names reach the real sessions only after a restart.
 - The method's node on group communication names TUIOS as its one current
   tool, pointing to this record; herdr has left the canon (method
   v0.14.0).
@@ -206,6 +251,9 @@ them, TUIOS 0.13.3 stays well ahead of herdr.
   then `strict` costs the channel nothing.
 - TUIOS adds a key that colours a session from the configuration: then
   the hook can give way to it.
+- TUIOS merges a hook list across configuration files, or adds a key
+  that names a pane from the configuration: then the home `nixos` stops
+  composing the list.
 
 Connections:
 

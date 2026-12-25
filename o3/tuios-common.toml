@@ -35,3 +35,33 @@ prev_session = ["ctrl+up"]
 next_session = ["ctrl+down"]
 prev_host = ["ctrl+shift+up"]
 next_host = ["ctrl+shift+down"]
+
+# Fixed pane names, '<dir>@<host>' from the last folder of the pane's
+# starting directory, such as 'sdr@luna': the repository comes first, so a
+# narrow sidebar still shows it. Neither the shell's title nor an agent
+# renames the pane (kb/0012): the agents' start hint stops asking them to.
+[agents]
+name_hint = "off"
+
+# A key set in two config files is not merged: the higher one wins, and
+# this file ranks above config.d/casa.toml. A host that adds its own
+# after-new-window hook reads this list and appends to it, in a file that
+# ranks above this one.
+[hooks]
+after-new-window = ['''
+w="${TUIOS_WINDOW_ID:-}"
+[ -n "$w" ] || exit 0
+found=$(tuios list-windows --all --json | awk -F'"' -v w="$w" '
+  $2 == "session" { s = $4 }
+  $2 == "window_id" { m = ($4 == w) }
+  m && $2 == "cwd" { print s; print $4; exit }')
+s=$(printf '%s\n' "$found" | sed -n 1p)
+d=$(printf '%s\n' "$found" | sed -n 2p)
+[ -n "$s" ] && [ -n "$d" ] || exit 0
+case "$d" in
+  "$HOME") d="~" ;;
+  /) ;;
+  *) d="${d##*/}" ;;
+esac
+exec tuios set-window -s "$s" -w "$w" --name "$d@${TUIOS_HOST:-$(uname -n)}"
+''']
