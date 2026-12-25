@@ -203,6 +203,15 @@ works at once.
 
 ## Consequences
 
+- The vault is not the desktop's keyring. COSMIC's NixOS module starts
+  `gnome-keyring` as the secret service, for the secrets that
+  applications store on their own (Chromium's encryption key, for one),
+  and the login unlocks it: greetd's PAM includes `login`, which runs
+  `pam_gnome_keyring` (**measured** on `luna`, 2026-12-25). Seahorse
+  ("Passwords and Keys"), its graphical manager, left the home on
+  2026-12-25 (`nixos` commit e15f339): the keyring works without it, and
+  the rare look inside it is `nix run nixpkgs#seahorse`. If it is needed
+  often, it comes back.
 - Each configuration repository gains a knowledge base node with the
   inventory, a tool that implements the check, and its divergences
   declared.

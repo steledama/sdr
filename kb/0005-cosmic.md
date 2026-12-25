@@ -114,6 +114,30 @@ default that Settings can still override (see Alternatives for the way). `Super 
 COSMIC's "Terminal" system action is no longer changed. The earlier way is
 in Alternatives.
 
+### The application library: graphical applications only
+
+*Kind:* declared, a common Home Manager module (`nixos` commit e15f339,
+`o3/modules/home/launcher.nix`).
+
+The application library and the launcher show only graphical
+applications (decided by the custodian on 2026-12-25). A program for the
+terminal is opened from foot, inside TUIOS, like every other; it has no
+entry of its own, TUIOS included. The module reads every entry of the
+home's packages and writes a hidden copy (`NoDisplay=true`) of each one
+that opens a terminal (`Terminal=true`) or names a program its own
+package does not contain (a `TryExec` with no binary, as GVim in a Vim
+built without a GUI), in `~/.local/share/applications`, which comes
+before the profile. The entries are hidden, not removed, so they still
+open files. On `luna` it took exactly btop, lftp, Vim and GVim; none of
+the system packages falls under the rule (**declared**, from the `nixos`
+session). Vim, GVim, btop, lftp and TUIOS are gone from both the library
+and the launcher (**measured** by the custodian on `luna`, 2026-12-25).
+A new package with a terminal entry is hidden on its own.
+
+A headless query to `pop-launcher` still lists Vim, GVim, btop and lftp
+(**measured**): it is not a check of what the library and the launcher
+show, which is the custodian's look.
+
 ### Everything else: free, per host
 
 *Kind:* none: set by hand from Settings on each host, and recorded
@@ -171,14 +195,31 @@ suspend timings stay a rule of the `nixos` clients.
   wins, and the declaration serves new hosts.
 - **foot as the default terminal behind Super+T** (until 2026-12-16):
   foot chosen under default applications, so that the default `Super + T`
-  opened it with no shortcut to change. No freedesktop standard exists for
-  terminals (the browser's shortcut runs `xdg-open http://` and follows
-  the system's handler), so COSMIC writes the chosen command into its
-  "Terminal" system action (`Terminal: "foot"` in the shortcuts'
-  `system_actions` file), a file that looks generated rather than
-  hand-written (**derived** from its form). Dropped because a custom
+  opened it with no shortcut to change. Dropped because a custom
   shortcut on Super+Enter is more practical than changing that system
-  action (**declared**, the custodian's choice).
+  action (**declared**, the custodian's choice). This record said that
+  COSMIC writes the chosen terminal into the "Terminal" system action of
+  the shortcuts' `system_actions` file (**derived** from its form). It
+  does not: the installed file holds `Terminal: "cosmic-term"`, no user
+  copy exists, and the Default applications page saves the choice in
+  `x-scheme-handler/terminal` of `mimeapps.list` (**measured** on `luna`,
+  2026-12-25). `cosmic-term` is not installed, so Super+T opens nothing,
+  and the custodian leaves it so.
+- **foot declared as the default terminal** (2026-12-25, one day):
+  `x-scheme-handler/terminal=foot.desktop` in Home Manager's
+  `mimeapps.list`, so that the choice in Settings, which Home Manager
+  keeps read-only, would hold, and in the hope that entries with
+  `Terminal=true` would start in foot. A test entry with `Terminal=true`
+  opened nothing from the launcher or the library (**measured** on
+  `luna`, the custodian's clicks). Dropped: nothing else is known to use
+  it, Settings showed Foot anyway as the only terminal installed, and
+  with the library rule no entry needs a terminal.
+- **Hiding or wrapping entries one program at a time** (until
+  2026-12-25): a `NoDisplay` entry per program (btop, Vim, GVim) and an
+  entry of our own that runs `foot lftp` with `Terminal=false`, the only
+  terminal app that started from the library. Dropped for the generic
+  rule above: one module instead of one entry per program, and a new
+  package needs nothing.
 
 ## Consequences
 

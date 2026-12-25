@@ -196,6 +196,10 @@ editor.
 
 ## Consequences
 
+- **Vim has no entry in the application library.** Vim and GVim are
+  hidden by the rule of [0005](0005-cosmic.md), graphical applications
+  only: Vim opens in a TUIOS pane, and GVim does not exist in a build
+  without a GUI.
 - **The home `nixos` applies the trial on `luna`** (home `nixos`
   `d300249`, home switched, **measured** by the home `nixos` session on
   2026-12-24):
@@ -320,11 +324,11 @@ editor.
 
 Connections:
 
+- [0005 — COSMIC desktop](0005-cosmic.md)
+- [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
+- [Vim common configuration](../o3/vim-common.vim)
+- [TUIOS common configuration](../o3/tuios-common.toml)
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
 - [0006 — Terminal: foot with herdr](0006-terminal.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
-- [0005 — COSMIC desktop](0005-cosmic.md)
-- [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [Customizations](../o3/customizations.md)
-- [Vim common configuration](../o3/vim-common.vim)
-- [TUIOS common configuration](../o3/tuios-common.toml)
