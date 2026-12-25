@@ -50,6 +50,17 @@ live on here.
 | `Ctrl + ↑ / ↓` between sessions                               | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 | `Ctrl + Shift + ↑ / ↓` between hosts                          | D    | [0008](../kb/0008-keyboard-shortcuts.md)        |
 
+## Shell — 3, declared
+
+bash ([0017](../kb/0017-shell.md)); fzf, zoxide and direnv keep their own
+integrations, not listed.
+
+| Customization                                                | Kind | Where                       | Record                                   |
+| ------------------------------------------------------------ | ---- | --------------------------- | ---------------------------------------- |
+| Prompt: `PS1` with `[nix-shell] user@host dir`, Catppuccin colours, `PROMPT_DIRTRIM=2`, and git's `git-prompt.sh` (dirty, stash, untracked, upstream, colour hints) | D | Home Manager | [0017](../kb/0017-shell.md) |
+| No aliases: NixOS's defaults (`l`, `ll`, `ls`) emptied       | D    | NixOS configuration         | [0017](../kb/0017-shell.md)              |
+| Flow control off (`stty -ixon`): `Ctrl + S` and `Ctrl + Q` reach the programs | D | Home Manager | [0017](../kb/0017-shell.md) |
+
 ## Keyboard — 1, declared
 
 | Customization                                                | Kind | Where                       | Record                                   |
@@ -90,4 +101,4 @@ view and its declared telemetry policy left with Firefox
 
 ## Totals
 
-4 manual, 14 declared.
+4 manual, 17 declared.

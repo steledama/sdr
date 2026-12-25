@@ -62,10 +62,10 @@ and **Ctrl** on TUIOS's workspaces and sessions, with **Ctrl+Shift** on the
 vertical arrows for its hosts. The layers stay apart because each family
 is free in the other programs: COSMIC uses Super, and neither foot nor
 COSMIC binds Alt or Ctrl with the arrows. Alt with the arrows is TUIOS's
-own default, and in the pane it takes fish's Alt+Left and Alt+Right
-(directory history, or a word) (**declared**, fish's default bindings):
-a default's cost, accepted, and one that ends if bash replaces fish
-([0017](0017-shell.md)), since readline does not bind them. Vim, the editor
+own default, and in the pane it takes nothing from the shell: bash's
+readline does not bind Alt+Left and Alt+Right ([0017](0017-shell.md)).
+Until 2026-12-25 the shell was fish, where they walked the directory
+history, a default's cost then accepted. Vim, the editor
 ([0016](0016-terminal-editor.md)), uses none of these families; an editor
 without modes would, which is one reason it was dropped.
 

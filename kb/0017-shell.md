@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # 0017 — Shell: bash
@@ -47,8 +47,9 @@ least configuration; the prompt kept as it reads today.
 ## Decision
 
 **bash, with a very basic configuration and the prompt kept.** Proposed
-by the custodian on 2026-12-25, to pass a trial on `luna` first, as Vim
-did ([0016](0016-terminal-editor.md)).
+by the custodian on 2026-12-25 and confirmed the same day, after the
+first look at the trial on `luna`, as Vim was
+([0016](0016-terminal-editor.md)): no way back.
 
 - **The prompt stays, without a program for it.** It reads
   `[nix-shell] user@host directory <git status>> `, in the same
@@ -63,13 +64,27 @@ did ([0016](0016-terminal-editor.md)).
   in fish.
 - **What fish adds goes:** the bridge from bash, `foreign-env`, the fish
   prompt and its colours.
-- **No aliases.** The trial starts from zero: none of fish's
-  abbreviations becomes an alias, because the custodian does not miss
-  them (**declared**, 2026-12-25). One comes back only if the trial
-  shows it is missed.
-- **The trial:** the home `nixos` prepares bash on `luna` with fish still
-  installed, as a net. Once it passes, this record is accepted, and fish
-  and the bridge leave the home and the work configurations.
+- **No aliases.** None of fish's abbreviations becomes an alias, and
+  NixOS's default aliases (`l`, `ll`, `ls --color=tty`, from
+  `environment.shellAliases`) are emptied too: the custodian does not
+  miss them (**declared**, 2026-12-25). One comes back only if it is
+  missed; `ls` without colour is the one to watch.
+- **Flow control off** (`stty -ixon`), which fish did on its own, so that
+  `Ctrl + S` and `Ctrl + Q` reach the programs instead of freezing the
+  terminal.
+- **The trial and its outcome:** the home `nixos` prepared bash on `luna`
+  (`nixos` commit 3e263c9), with fish still installed. In a new
+  interactive bash the prompt reads `stele@luna ~/sdr (main =)> ` in a
+  repository and `stele@luna /tmp> ` outside, in the Catppuccin colours;
+  fzf answers on `Ctrl + R` and `Ctrl + T`, zoxide and direnv hook the
+  prompt, `EDITOR`/`VISUAL` are `vim` and `COLORTERM` is `truecolor`;
+  after the rebuild `/etc/bashrc` no longer launches fish (**measured**
+  on `luna`, 2026-12-25). Confirmed, fish, `foreign-env`, the bridge and
+  NixOS's aliases left the home `nixos` (commit 27eafc8, with
+  `environment.shellAliases = mkForce {}`): after the rebuild of `luna`
+  a new interactive bash has no alias and no `fish` is on the path
+  (**measured**, 2026-12-25). deck and game follow at their rebuild; the
+  work `nixos` takes the same change.
 
 ## Alternatives
 
@@ -98,12 +113,12 @@ did ([0016](0016-terminal-editor.md)).
   need a change of shell.
 - Typing loses fish's autosuggestions and highlighting; history search
   stays with fzf on `Ctrl + R`.
-- The keys of [0008](0008-keyboard-shortcuts.md) that name fish's
-  `Alt + Left` and `Alt + Right` change once the trial passes: readline
-  does not bind them, so TUIOS's Alt with the arrows costs nothing in the
-  pane.
-- Once declared, the prompt enters the
-  [customizations sheet](../o3/customizations.md) as a declared line.
+- TUIOS's Alt with the arrows no longer takes anything from the shell:
+  readline does not bind `Alt + Left` and `Alt + Right`, which in fish
+  walked the directory history ([0008](0008-keyboard-shortcuts.md)).
+- The prompt, the emptied aliases and flow control off are declared
+  lines of the
+  [customizations sheet](../o3/customizations.md).
 
 ## Revisit when
 
