@@ -257,7 +257,12 @@ editor.
   are in [the customizations](../o3/customizations.md), declared. Vim
   adds no shortcut: the legend does not change.
 - **The home `nixos` keeps Vim and drops micro and Fresh**, with their
-  configurations; `EDITOR`/`VISUAL` go from micro to vim.
+  configurations; `EDITOR`/`VISUAL` go from micro to vim (home `nixos`
+  `f9f956e`, home switched and `luna` rebuilt, **measured** by the home
+  `nixos` session on 2026-12-25). Helix is out of `luna`'s system too;
+  deck and game follow at their next alignment. A TUIOS daemon started
+  before the change keeps the old `EDITOR` until it restarts: fish
+  shells correct it, a program started outside fish inherits it.
 - The work configuration follows, or declares where it diverges.
 
 ## Revisit when
