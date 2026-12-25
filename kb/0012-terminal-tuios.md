@@ -139,10 +139,11 @@ channel between agents, is what decided.
 - **Session colours come from a hook of the home `nixos`.** Each session
   carries the colour the group's coordinator assigns (method, «Accent of
   the group»): the home `nixos` declares an `after-new-window` hook in
-  `~/.config/tuios/config.d/casa.toml`, not in
+  `~/.config/tuios/config.d/hooks.toml`, not in
   [`tuios-common.toml`](../o3/tuios-common.toml), because the colour is
   the coordinator's and not a setting of the desk, and the work group does
-  not share it (**declared**, `nixos` `6be01b5`). On every new window the
+  not share it (**declared**, `nixos` `6be01b5`, moved from `casa.toml`
+  in `7464a16`). On every new window the
   hook runs `tuios set-session-accent` with the accent of the repository
   that has the session's name (`accents` in `o3/presentations.nix` of
   `nixos`), and gives every other session the grey `outsideAccent`, the
@@ -196,13 +197,15 @@ channel between agents, is what decided.
     titled it
     (**measured**, 2026-12-25).
 
-  A key set in two configuration files is not merged, and `common.toml`
-  ranks above `casa.toml` (**measured**, `tuios config files`). The home
-  `nixos` therefore reads this file's `after-new-window` list and appends
-  its colour hook, in a file that ranks above the common one; until it
-  does, an update of the `sdr` input would replace the colour hook at the
-  next daemon restart (**derived**). The daemon reads its hooks when it
-  starts, so the names reach the real sessions only after a restart.
+  A key set in two configuration files is not merged: the file that
+  ranks higher wins. So the home `nixos` puts its colour hook in
+  `config.d/hooks.toml`, which ranks above `common.toml`, and repeats
+  there this file's `after-new-window` list with the colour hook at the
+  end (**declared**, `nixos` `7464a16`; **measured** on luna,
+  `tuios config files` and `tuios config origin hooks`). The daemon reads
+  its hooks when it starts, so a host gets the names only after its
+  `nixos` takes the update and its daemon restarts; until then the panes
+  of luna carry the names given by hand.
 - The method's node on group communication names TUIOS as its one current
   tool, pointing to this record; herdr has left the canon (method
   v0.14.0).

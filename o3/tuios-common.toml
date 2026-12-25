@@ -44,9 +44,9 @@ next_host = ["ctrl+shift+down"]
 name_hint = "off"
 
 # A key set in two config files is not merged: the higher one wins, and
-# this file ranks above config.d/casa.toml. A host that adds its own
-# after-new-window hook reads this list and appends to it, in a file that
-# ranks above this one.
+# a host that adds its own after-new-window hook repeats this list with
+# its hook appended, in a file that ranks above this one (the home nixos:
+# config.d/hooks.toml).
 [hooks]
 after-new-window = ['''
 w="${TUIOS_WINDOW_ID:-}"
