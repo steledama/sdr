@@ -45,7 +45,7 @@ Kind: unmarked = default, **(D)** = declared (NixOS, and TUIOS's common file
 | Host above / below                                           | `Ctrl + Shift + ↑ / ↓` (D) |
 | Workspace _n_ (stays in window mode)                         | `Alt + 1..9` |
 | Window mode (keys drive TUIOS) / back to terminal mode       | `Alt + Esc` or prefix `Esc` / `Enter` or `i` |
-| Prefix, then: split `\|` or `-`, new pane `c`, close pane `x`, detach `d`, help `?` | `Ctrl + B`, or `Caps Lock` alone (D) |
+| Prefix, then: split `\` or `-`, new pane `c`, close pane `x`, detach `d`, help `?` | `Ctrl + B`, or `Caps Lock` alone (D) |
 | Prefix, then: workspace list `W`, rename workspace `w r`; prefix again closes the menu | `Ctrl + B`, or `Caps Lock` alone (D) |
 
 ## Chromium
