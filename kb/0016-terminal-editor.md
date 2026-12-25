@@ -115,11 +115,12 @@ The configuration is the common file
 the flakes take it as an input and put it at the start of `~/.vimrc`,
 host-local lines after it. Two parts:
 
-- **No `defaults.vim`.** With a `~/.vimrc` Vim skips it, and that is
-  kept: its `mouse=a` would take mouse selection away from TUIOS. What
-  it would turn on that is wanted comes back by hand, `syntax on` and
-  `filetype plugin indent on`; without them syntax and filetype stay off
-  (**measured** by the home `nixos` session, home `nixos` `252f132`).
+- **Vim's defaults, `defaults.vim` loaded.** With a `~/.vimrc` Vim skips
+  it, so the file loads it by hand (`unlet! skip_defaults_vim`, `source
+  $VIMRUNTIME/defaults.vim`): Vim behaves as it does with no `vimrc`,
+  syntax and filetype on, and the mouse is Vim's (`mouse=a`) while Vim
+  runs. Decided by the custodian on 2026-12-25 after a trial (see
+  Consequences); the mouse left to TUIOS is in Alternatives.
 - **OSC 52, forced**, before anything else that touches the clipboard:
 
 ```vim
@@ -178,6 +179,15 @@ editor.
   - it does not highlight `.nix` files, among about thirty languages,
     while here most files opened are NixOS configurations; micro does;
   - nixpkgs carries 2.0.0, one release behind.
+- **The mouse left to TUIOS** (skipping `defaults.vim`, with `syntax
+  on` and `filetype plugin indent on` by hand, home `nixos` `252f132`):
+  the configuration from 2026-12-24 to 2026-12-25, chosen so that the
+  mouse behaves the same in every pane. Dropped on 2026-12-25 after the
+  trial in Consequences: inside Vim the wheel did nothing, and a
+  selection over several lines was TUIOS's, screen cells, with the lines
+  broken by the wrap or cut at the pane's width. Leaving the mouse to
+  Vim costs nothing outside Vim, because TUIOS gets it back when Vim
+  quits, and it is Vim's default, so one line less to keep by hand.
 - **Kakoune:** modal, regular releases this year, but one maintainer and
   no clipboard integration: OSC 52 needs hand-written hooks.
 - **nano:** regular releases, but one maintainer and no OSC 52 beyond a
@@ -262,8 +272,22 @@ editor.
   Ctrl+Q and Ctrl+P, Vim none (`:q`, and Esc reaches the pane). SSH from
   norvegia is untried. With Vim, Ctrl+P costs only its completion in
   insert mode, which Ctrl+N still offers.
-- **The sheets.** Vim's `vimrc` lines, skipping `defaults.vim` and the
-  clipboard, and `EDITOR`/`VISUAL` are in
+- **The mouse goes to Vim** (**measured** by the custodian on
+  2026-12-25, `:set mouse=a` in a Vim in a TUIOS pane on `luna`): the
+  wheel scrolls the file; a drag over several lines makes a Visual
+  selection that follows the text, and `y` sends it to deck's clipboard;
+  in a pane as wide as the screen a click near the right edge lands
+  where it is made; after `:q` TUIOS's own mouse selection works again
+  in the shell. A drag with Shift held makes TUIOS select anyway, but
+  across the whole screen, other panes and the sidebar included: not a
+  gesture to use. The common file then gives, in a pty with
+  `TERM=xterm-256color` (**measured** by the agent, Vim 9.2.1252):
+  `mouse=a`, `ttymouse=sgr`, which reports clicks beyond column 223,
+  `clipmethod=osc52`, `clipboard=unnamedplus`, syntax on, filetype
+  `nix` on a `.nix` file. `defaults.vim` sets `mouse=a` only when the
+  terminal's name contains `xterm`, `mouse=nvi` otherwise (**declared**,
+  `defaults.vim`).
+- **The sheets.** Vim's clipboard lines and `EDITOR`/`VISUAL` are in
   [the customizations](../o3/customizations.md), declared. Vim
   adds no shortcut: the legend does not change.
 - **The home `nixos` keeps Vim and drops micro and Fresh**, with their
@@ -275,7 +299,8 @@ editor.
   shells correct it, a program started outside fish inherits it.
 - **The common file.** Home `nixos` `252f132` adds syntax and filetype
   to the `~/.vimrc` it writes; on 2026-12-25 the custodian made the
-  `vimrc` canonical here, in [`vim-common.vim`](../o3/vim-common.vim),
+  `vimrc` canonical here, then moved it to `defaults.vim` and the mouse
+  to Vim, in [`vim-common.vim`](../o3/vim-common.vim),
   as TUIOS's is in [`tuios-common.toml`](../o3/tuios-common.toml). The
   home and work flakes take it from the `sdr` input.
 - The work configuration follows, or declares where it diverges.
@@ -288,6 +313,8 @@ editor.
   the modal editor ready behind it.
 - The editor is opened often again: then a modal grammar learned by
   habit weighs less, and so does micro's ease.
+- TUIOS stops passing mouse events to the pane, or a Vim selection by
+  mouse stops reaching the client.
 - TUIOS stops forwarding OSC 52, or a standard way to read the clipboard
   arrives.
 

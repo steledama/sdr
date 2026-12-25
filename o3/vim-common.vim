@@ -2,14 +2,16 @@
 "
 " Decided in kb/0016-terminal-editor.md. The flakes of the home nixos and
 " the work nixos take this file as an input (flake = false) and put it at
-" the start of ~/.vimrc; host-local lines may follow it. Every line here is
-" listed in o3/customizations.md; change both in the same commit.
+" the start of ~/.vimrc; host-local lines may follow it. Every line that
+" departs from Vim's defaults is listed in o3/customizations.md; change both
+" in the same commit.
 
-" With a ~/.vimrc, Vim does not load defaults.vim, on purpose: its mouse=a
-" would take mouse selection away from the terminal (TUIOS). Syntax and
-" filetype, which defaults.vim would turn on, are turned on here.
-syntax on
-filetype plugin indent on
+" With a ~/.vimrc, Vim skips defaults.vim: load it, so Vim behaves as it does
+" with no vimrc. Among the rest it turns on syntax, filetype and mouse=a: the
+" mouse is Vim's while Vim runs (wheel, selection that follows the text) and
+" goes back to the terminal (TUIOS) when Vim quits.
+unlet! skip_defaults_vim
+source $VIMRUNTIME/defaults.vim
 
 " Copy over OSC 52, forced. Inside a TUIOS pane Vim would prefer the Wayland
 " proxy and leave the text on the host. The osc52 package turns on only if
