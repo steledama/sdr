@@ -15,7 +15,7 @@ This repository's own part of the canonical
 ## Audit and perimeters
 
 ```bash
-python3 method/../o3/kb_profile.py --root .
+python3 method/../o3/kb_profile.py --root . --states proposed accepted superseded
 python3 method/../o3/kb_tools.py --root . audit --format markdown
 python3 method/../o3/skill_tools.py audit
 python3 method/../o3/skill_tools.py rank

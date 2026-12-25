@@ -15,7 +15,8 @@ home configuration repository, hardware inventory; see
 [0009](0009-home-server-k17.md)). The home coordinator `nixos` forwarded
 the requirements for a new home switch: 8 ports, 2.5G for luna (the K17
 of 0009) and `game`, unmanaged. Before choosing, the plan waited for an
-experiment that would tell the card from the switch: count the link drops with the
+experiment that would tell the card from the switch: count the link drops with
+the
 current switch, then with a D-Link DGS-1005D in front of `game`.
 
 Two facts settled it before the experiment ran:

@@ -102,7 +102,8 @@ most minimal choice from several sides.
   the keys TUIOS takes from the pane, its defaults or ours, reaches into
   it (`:q` quits, Esc reaches the pane). The keys of
   [0008](0008-keyboard-shortcuts.md) stay as they are.
-- **Light and everywhere.** 7 MB at rest (**measured**, in Measurements), present
+- **Light and everywhere.** 7 MB at rest (**measured**, in Measurements),
+  present
   on most remote machines that are not NixOS, thirty years of a stable
   interface, a release line that moves every day.
 - **Copy and paste passed** on `luna` from deck over the TUIOS link,
@@ -200,23 +201,17 @@ editor.
   hidden by the rule of [0005](0005-cosmic.md), graphical applications
   only: Vim opens in a TUIOS pane, and GVim does not exist in a build
   without a GUI.
-- **The home `nixos` applies the trial on `luna`** (home `nixos`
-  `d300249`, home switched, **measured** by the home `nixos` session on
-  2026-12-24):
-  - Helix leaves the home; it leaves the system packages in the
-    repository, and the system at the next rebuild of `luna`;
-  - `EDITOR`/`VISUAL` point to micro, confirmed by the custodian;
-  - micro 2.0.15 with `"clipboard": "terminal"`;
-  - Vim 9.2.1252, the standard build, which has `+clipboard_provider`.
-    Its documentation's `set clipmethod+=osc52` gives
-    `wayland,x11,osc52`, the Wayland trap again: OSC 52 is set alone,
-    `clipmethod=osc52`, checked headless;
-  - Fresh 0.5.11 with no configuration. It is not in the binary cache
-    (`cache.nixos.org` answers 404): `luna` built it from source in about
-    ten minutes, tests included, a cost that comes back at every update
-    and on every host.
-
-  All three are declared until each passes the trial.
+- **The trial, on `luna`, 2026-12-24** (home `nixos` `d300249`,
+  **measured** by the home `nixos` session): Helix left the home, and
+  micro 2.0.15, Vim 9.2.1252 (the standard build, with
+  `+clipboard_provider`) and Fresh 0.5.11 were installed side by side,
+  with `EDITOR`/`VISUAL` on micro for the length of the trial. Two
+  lessons from it hold: Vim's documented `set clipmethod+=osc52` gives
+  `wayland,x11,osc52`, the Wayland trap again, so OSC 52 is set alone;
+  and Fresh is not in the binary cache (`cache.nixos.org` answers 404),
+  so `luna` built it from source in about ten minutes, a cost that would
+  come back at every update and on every host. The steps below are the
+  trial's outcomes; the end state is in the last points.
 - **micro passes** (**measured** by the custodian, 2026-12-24): from
   deck over the TUIOS link to `luna`, micro in a pane of a `luna`
   session. Copy from micro reached deck's clipboard and pasted outside
@@ -299,8 +294,8 @@ editor.
   `f9f956e`, home switched and `luna` rebuilt, **measured** by the home
   `nixos` session on 2026-12-25). Helix is out of `luna`'s system too;
   deck and game follow at their next alignment. A TUIOS daemon started
-  before the change keeps the old `EDITOR` until it restarts: fish
-  shells correct it, a program started outside fish inherits it.
+  before the change keeps the old `EDITOR` in its environment until it
+  restarts.
 - **The common file.** Home `nixos` `252f132` adds syntax and filetype
   to the `~/.vimrc` it writes; on 2026-12-25 the custodian made the
   `vimrc` canonical here, then moved it to `defaults.vim` and the mouse

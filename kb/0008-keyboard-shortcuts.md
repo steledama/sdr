@@ -13,7 +13,8 @@ This is the tip of the pyramid, and the place where human-centered design
 hundreds of times a day, at the behavioral level, without thinking. Every
 record below it shapes the keys:
 
-- the ultrawide monitor invites vertical splits ([0001](0001-ultrawide-34-monitor.md));
+- the ultrawide monitor invites vertical splits
+  ([0001](0001-ultrawide-34-monitor.md));
 - COSMIC tiles windows and stacks workspaces ([0005](0005-cosmic.md));
 - the multiplexer holds panes, workspaces, sessions and hosts in the
   terminal: TUIOS ([0012](0012-terminal-tuios.md)), after herdr;
@@ -44,7 +45,8 @@ Every shortcut here is one of three kinds, from best to worst:
 2. **Declared.** Not a default, but written in the NixOS configuration (see
    [0004](0004-nixos.md)), or in a file of this repository that the
    configuration installs, such as TUIOS's common file
-   ([`tuios-common.toml`](../o3/tuios-common.toml)). It is portable, reproducible and versioned: a new
+   ([`tuios-common.toml`](../o3/tuios-common.toml)). It is portable,
+   reproducible and versioned: a new
    machine gets it with the rest of the system. This is one of the great
    advantages of a declarative environment.
 3. **Manual.** It cannot be declared, because the program keeps it in its
@@ -241,10 +243,11 @@ next to it, or the folder would hide the base shortcuts
 
 Super+Enter opens foot, the terminal ([0012](0012-terminal-tuios.md)),
 since 2026-12-16. It replaces the default
-Super+T, which opened foot only because foot was chosen as the default
-terminal through COSMIC's "Terminal" system action; the custodian found
-the custom shortcut more practical than changing that action, and Super+T
-no longer opens the terminal ([0005](0005-cosmic.md), Alternatives).
+Super+T, which opened foot only while foot was chosen as the default
+terminal; the custodian found the custom shortcut more practical. Today
+COSMIC's "Terminal" system action names `cosmic-term`, which is not
+installed, so Super+T opens nothing (**measured** on `luna`, 2026-12-25;
+[0005](0005-cosmic.md), Alternatives).
 
 Super+Shift+O turns the screen off. It fires after one second, because the
 compositor wakes the screens on the first input, key release included, and
@@ -266,10 +269,12 @@ gain:
 - The custom keys live in three places. TUIOS's are declared in its
   common file, [`tuios-common.toml`](../o3/tuios-common.toml), which the
   flakes of the home nixos and the work nixos take as an input and
-  install read-only in `~/.config/tuios/config.d/`, while `config.toml` stays mutable and
+  install read-only in `~/.config/tuios/config.d/`, while `config.toml` stays
+  mutable and
   wins. Caps Lock as the prefix (keyd) is declared in the NixOS
   configuration. COSMIC's two are declared in Home Manager as defaults
-  that Settings can override ([0005](0005-cosmic.md)). The browser has none: Chromium
+  that Settings can override ([0005](0005-cosmic.md)). The browser has none:
+  Chromium
   keeps its defaults ([0013](0013-chromium.md)).
 - A configuration that follows this record should declare every declared
   key exactly as written here, and list its manual keys as a checklist.

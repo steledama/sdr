@@ -57,7 +57,9 @@ Claims carry their provenance, because a choice is only as good as its
 evidence:
 
 - **measured**: I tested it on my own hardware;
-- **declared**: a vendor, reviewer or upstream project says so;
+- **declared**: someone else says so: a vendor, reviewer or upstream
+  project, the custodian, or another knowledge base, and the record
+  names who;
 - **derived**: computed from the two above.
 
 ## Where things are

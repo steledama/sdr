@@ -68,7 +68,8 @@ The highlighted row in herdr's sidebar is the "you are here" signal. With
 the popular Catppuccin theme it was practically invisible: the active row
 had a contrast of **1.07:1** against the sidebar (**measured**). In Norman's
 terms the system was not showing its state (see
-[0000](0000-human-centered-design.md)). Looking back, I wonder how I worked with it
+[0000](0000-human-centered-design.md)). Looking back, I wonder how I worked
+with it
 for so long.
 
 Following the repository's rule (defaults first, customize only when

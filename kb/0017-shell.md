@@ -23,12 +23,12 @@ memory (**declared**) and from the configuration as it stands
    package with the shell: autosuggestions, syntax highlighting and
    completions with no plugins, and a prompt written as a fish function.
 
-Today bash is still the login shell, for POSIX and SSH, and its
-interactive start launches fish (`modules/system/shell.nix`). fish carries
+Until 2026-12-25 bash was the login shell, for POSIX and SSH, and its
+interactive start launched fish (`modules/system/shell.nix`). fish carried
 `foreign-env` for NixOS's environment, a few abbreviations (`gs`, `gp`,
 `gl`, `nrs`, `hms`, `ngc`), a git prompt with Catppuccin colours, and its
-man-page completions are off because fish 4.8 broke them in Home Manager.
-fzf, zoxide and direnv are set apart, for any shell.
+man-page completions were off because fish 4.8 broke them in Home
+Manager. fzf, zoxide and direnv were set apart, for any shell.
 
 What changed is use (**declared**, the custodian, 2026-12-25):
 
@@ -122,8 +122,7 @@ first look at the trial on `luna`, as Vim was
 
 ## Revisit when
 
-- The trial on `luna` shows a daily cost that the prompt and fzf do not
-  cover.
+- Daily use shows a cost that the prompt and fzf do not cover.
 - Autosuggestions or highlighting become needed again: then zsh or fish
   return to the table, in that order.
 - bash's prompt needs something `git-prompt.sh` cannot give.

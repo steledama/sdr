@@ -105,7 +105,8 @@ work secrets never share a vault (**declared**, by the custodian).
     with;
   - *marker without a name*: an error of the inventory itself.
 - **Exit codes.** 0 when everything conforms, 1 when there is any
-  difference or an error of the inventory, 2 for a usage error or a missing prerequisite. A missing
+  difference or an error of the inventory, 2 for a usage error or a missing
+  prerequisite. A missing
   repository folder is a missing prerequisite: the tool exits with 2, and
   never reports the whole vault as orphan.
 - **The custodian runs it.** Only the custodian runs the check, with the

@@ -49,6 +49,8 @@ Register of the World pole, twin of [`goal.md`](goal.md). Contract in
   in the record and, where useful, in `screenshots/`. Some are from memory,
   and the record says so.
 - **declared** — vendor pages, reviews and upstream documentation, linked
-  from the record that uses them. They are not mirrored here: a link can
-  rot, and the record's *revisit when* covers it.
+  from the record that uses them; the custodian's own word; and the
+  knowledge bases of the configurations (`nixos` at home, the work one),
+  named in the record. Sources are not mirrored here: a link can rot, and
+  the record's *revisit when* covers it.
 - **derived** — computed in the record from the two above.

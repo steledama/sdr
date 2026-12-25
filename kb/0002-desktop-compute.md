@@ -10,8 +10,9 @@ status: proposed
 
 My daily machine is a small laptop docked under the monitor (see
 [0001](0001-ultrawide-34-monitor.md)). It is a CHUWI MiniBook X with an Intel
-N150, a 10.5" convertible that I also use as a media player in bed and as a
-small always-on server. On Linux it is more than enough for writing,
+N150, a 10.5" convertible that I also use as a media player in bed; it
+was also the small always-on server until `luna` took that role
+([0009](0009-home-server-k17.md)). On Linux it is more than enough for writing,
 browsing, terminals and AI coding agents (**measured**). I bought it thanks
 to a review by Riccardo Palombo, an Italian YouTuber whose hardware reviews
 take power limits, noise and Linux seriously:
@@ -118,7 +119,8 @@ These are ordered by weight, and each candidate in the
   - **On Linux** AMD's driver lives in the kernel and in Mesa; NVIDIA's
     kernel module is open, but its user space stays proprietary
     (**declared**). The tower's resume hang under NixOS, which the
-    custodian remembered, was real and is solved: the cause was the Deep Sleep of its monitor, an LG 34UC89G
+    custodian remembered, was real and is solved: the cause was the Deep Sleep
+    of its monitor, an LG 34UC89G
     with a G-Sync module on DisplayPort, not NVIDIA's driver. With Deep
     Sleep off in the monitor's menu, suspends of almost an hour resume
     cleanly, and the driver runs at nixpkgs' default with no workaround
@@ -136,6 +138,6 @@ These are ordered by weight, and each candidate in the
 
 Connections:
 
+- [0009 — Home server: a GMKtec K17 with Lunar Lake at pole B](0009-home-server-k17.md)
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
 - [Hardware watchlist](../i2/watchlist.md)
-- [0009 — Home server: a GMKtec K17 with Lunar Lake at pole B](0009-home-server-k17.md)

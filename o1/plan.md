@@ -24,8 +24,8 @@ enters only with a real need.
   in its Consequences.
 - K17: [0009](../kb/0009-home-server-k17.md), the points marked to verify.
   The custodian measures idle power at the wall and the noise under load
-  on `luna`; the I226-V is read from the watch in the `nixos` task
-  («Server di casa su un mini PC al posto di neve»).
+  on `luna`; the I226-V's watch closed on 2026-12-25, five days with no
+  hang.
 - TUIOS host disconnect: [0012](../kb/0012-terminal-tuios.md), Current
   limits.
 

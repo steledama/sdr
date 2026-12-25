@@ -97,7 +97,8 @@ Scored against the [watchlist](../i2/watchlist.md), November 2026:
 - **Wildcat Lake** (Core 3 304, Core 5 320): the newest and lowest-power
   Intel platform, but at the K17's price it gives far less. The ACEMAGIC
   K5 with a Core 5 320 costs €599 for 2 P-cores; the Core 3 304 variants
-  ship with 12 GB, as does GMKtec's M3S (**declared**). The Minisforum M2 Air-304 barebone
+  ship with 12 GB, as does GMKtec's M3S (**declared**). The Minisforum M2
+  Air-304 barebone
   (dual Intel I226-V, one SO-DIMM) is the cheap way in, if it is found in
   euros.
 - **Beelink EQi** (Core 3 304): every configuration has 512 GB of
@@ -136,8 +137,10 @@ Scored against the [watchlist](../i2/watchlist.md), November 2026:
   *[to verify]*
 - The I226-V (revision 04, NVM `2014:8877`) shows no NETDEV WATCHDOG and
   `tx_timeout_count` at zero over three boots since 2026-12-16
-  (**measured**, home configuration repository, 2026-12-17). It has to
-  hold for days, under the watch kept there. *[to verify]*
+  (**measured**, home configuration repository, 2026-12-17), and again
+  over five days of uptime, from 2026-12-20 to 2026-12-25, with no
+  NETDEV WATCHDOG in the kernel log (**measured** on `luna`,
+  2026-12-25). It holds: the watch ends, and a hang reopens it.
 - No return: the box is kept unless something exceptional turns up. A
   hang of the I226-V leads first to the switch, then to a second port
   outside `igc`, the USB adapter at the limit, with no purchase in

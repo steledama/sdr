@@ -110,7 +110,8 @@ foot, for the reason given above, opens from `Super + Enter`, a custom
 shortcut that runs `foot` (decided by the custodian on 2026-12-16). It was
 set by hand on every host until 2026-12-25, when the custodian chose to
 declare it: Home Manager installs it in the profile's `share/cosmic`, as a
-default that Settings can still override (see Alternatives for the way). `Super + T` no longer opens the terminal, and
+default that Settings can still override (see Alternatives for the way).
+`Super + T` no longer opens the terminal, and
 COSMIC's "Terminal" system action is no longer changed. The earlier way is
 in Alternatives.
 
@@ -168,7 +169,8 @@ nowhere.
 
 On 2026-12-16 the custodian chose direct control of the desktop, without
 harnessing it. Beyond vertical workspaces with the panel's widget, the
-panel on the left as a guideline, and foot on Super+Enter,
+panel on the left as a guideline, the two declared shortcuts (foot on
+Super+Enter, the screen off on Super+Shift+O) and the library's rule,
 COSMIC's settings are free: tiling, theme, density, gaps, clock, panel
 size and applets, keyboard layout, wallpaper, and the state that apps
 write on their own are chosen on each host from Settings. Screen-off and
