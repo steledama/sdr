@@ -13,3 +13,6 @@ derived from the records and kept in sync with them in the same commit
   configuration that is the same at home and at work, only what differs
   from the defaults; the flakes take it as an input and install it
   read-only in `~/.config/tuios/config.d/`.
+- [Vim common configuration](vim-common.vim) — the part of the `vimrc`
+  that is the same at home and at work; the flakes take it as an input
+  and put it at the start of `~/.vimrc`.

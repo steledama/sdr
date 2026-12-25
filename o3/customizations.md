@@ -52,11 +52,15 @@ live on here.
 | ------------------------------------------------------------ | ---- | --------------------------- | ---------------------------------------- |
 | Caps Lock: alone sends `Ctrl + B`, the multiplexers' prefix; held acts as `Ctrl` | D | keyd, on every machine | [0008](../kb/0008-keyboard-shortcuts.md) |
 
-## Vim — 2, declared
+## Vim — 3, all declared
+
+The `vimrc` lines are in the common file [`vim-common.vim`](vim-common.vim),
+which the flakes put at the start of `~/.vimrc`.
 
 | Customization                                                | Kind | Where                       | Record                                   |
 | ------------------------------------------------------------ | ---- | --------------------------- | ---------------------------------------- |
-| Clipboard over OSC 52, forced: `osc52_force_avail`, `osc52_disable_paste`, `packadd! osc52`, `clipmethod=osc52`, `clipboard=unnamedplus` | D | `vimrc`, Home Manager | [0016](../kb/0016-terminal-editor.md) |
+| `defaults.vim` not loaded, so the mouse stays the terminal's; `syntax on` and `filetype plugin indent on` by hand | D | `vim-common.vim` | [0016](../kb/0016-terminal-editor.md) |
+| Clipboard over OSC 52, forced: `osc52_force_avail`, `osc52_disable_paste`, `packadd! osc52`, `clipmethod=osc52`, `clipboard=unnamedplus` | D | `vim-common.vim` | [0016](../kb/0016-terminal-editor.md) |
 | `EDITOR` and `VISUAL` are `vim`                              | D    | Home Manager                | [0016](../kb/0016-terminal-editor.md)    |
 
 ## Chromium — 3 manual, 2 declared
@@ -81,4 +85,4 @@ view and its declared telemetry policy left with Firefox
 
 ## Totals
 
-6 manual, 10 declared.
+6 manual, 11 declared.

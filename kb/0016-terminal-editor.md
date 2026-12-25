@@ -110,8 +110,17 @@ most minimal choice from several sides.
 - **The cost is known:** a modal grammar for an editor opened now and
   then, and one person who merges upstream (see Revisit when).
 
-The configuration, all of it for the clipboard, before anything else in
-the `vimrc`:
+The configuration is the common file
+[`vim-common.vim`](../o3/vim-common.vim), the same at home and at work:
+the flakes take it as an input and put it at the start of `~/.vimrc`,
+host-local lines after it. Two parts:
+
+- **No `defaults.vim`.** With a `~/.vimrc` Vim skips it, and that is
+  kept: its `mouse=a` would take mouse selection away from TUIOS. What
+  it would turn on that is wanted comes back by hand, `syntax on` and
+  `filetype plugin indent on`; without them syntax and filetype stay off
+  (**measured** by the home `nixos` session, home `nixos` `252f132`).
+- **OSC 52, forced**, before anything else that touches the clipboard:
 
 ```vim
 let g:osc52_force_avail = 1
@@ -253,8 +262,9 @@ editor.
   Ctrl+Q and Ctrl+P, Vim none (`:q`, and Esc reaches the pane). SSH from
   norvegia is untried. With Vim, Ctrl+P costs only its completion in
   insert mode, which Ctrl+N still offers.
-- **The sheets.** Vim's clipboard configuration and `EDITOR`/`VISUAL`
-  are in [the customizations](../o3/customizations.md), declared. Vim
+- **The sheets.** Vim's `vimrc` lines, skipping `defaults.vim` and the
+  clipboard, and `EDITOR`/`VISUAL` are in
+  [the customizations](../o3/customizations.md), declared. Vim
   adds no shortcut: the legend does not change.
 - **The home `nixos` keeps Vim and drops micro and Fresh**, with their
   configurations; `EDITOR`/`VISUAL` go from micro to vim (home `nixos`
@@ -263,6 +273,11 @@ editor.
   deck and game follow at their next alignment. A TUIOS daemon started
   before the change keeps the old `EDITOR` until it restarts: fish
   shells correct it, a program started outside fish inherits it.
+- **The common file.** Home `nixos` `252f132` adds syntax and filetype
+  to the `~/.vimrc` it writes; on 2026-12-25 the custodian made the
+  `vimrc` canonical here, in [`vim-common.vim`](../o3/vim-common.vim),
+  as TUIOS's is in [`tuios-common.toml`](../o3/tuios-common.toml). The
+  home and work flakes take it from the `sdr` input.
 - The work configuration follows, or declares where it diverges.
 
 ## Revisit when
@@ -284,4 +299,5 @@ Connections:
 - [0005 — COSMIC desktop](0005-cosmic.md)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [Customizations](../o3/customizations.md)
+- [Vim common configuration](../o3/vim-common.vim)
 - [TUIOS common configuration](../o3/tuios-common.toml)
