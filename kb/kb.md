@@ -21,3 +21,4 @@ name, and its status is the one in its frontmatter.
 - [0014 — Bookmarks: Floccus](0014-bookmarks-floccus.md) (accepted)
 - [0015 — VPN: a preshared key per WireGuard peer](0015-vpn-preshared-key.md) (proposed)
 - [0016 — Terminal text editor: Vim](0016-terminal-editor.md) (accepted)
+- [0017 — Shell: bash](0017-shell.md) (proposed)

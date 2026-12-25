@@ -64,7 +64,8 @@ is free in the other programs: COSMIC uses Super, and neither foot nor
 COSMIC binds Alt or Ctrl with the arrows. Alt with the arrows is TUIOS's
 own default, and in the pane it takes fish's Alt+Left and Alt+Right
 (directory history, or a word) (**declared**, fish's default bindings):
-a default's cost, accepted. Vim, the editor
+a default's cost, accepted, and one that ends if bash replaces fish
+([0017](0017-shell.md)), since readline does not bind them. Vim, the editor
 ([0016](0016-terminal-editor.md)), uses none of these families; an editor
 without modes would, which is one reason it was dropped.
 
@@ -303,3 +304,4 @@ Connections:
 - [Shortcuts legend](../o3/shortcuts-legend.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
 - [0016 — Terminal text editor: Vim](0016-terminal-editor.md)
+- [0017 — Shell: bash](0017-shell.md)
