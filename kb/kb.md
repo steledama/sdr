@@ -22,3 +22,4 @@ name, and its status is the one in its frontmatter.
 - [0015 — VPN: a preshared key per WireGuard peer](0015-vpn-preshared-key.md) (proposed)
 - [0016 — Terminal text editor: Vim](0016-terminal-editor.md) (accepted)
 - [0017 — Shell: bash](0017-shell.md) (accepted)
+- [0018 — Applications](0018-applications.md) (proposed)

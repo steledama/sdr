@@ -25,7 +25,7 @@ nothing.
 | Panel on the left, as a guideline, with the workspace widget           | M    | COSMIC Settings, panel            | [0005](../kb/0005-cosmic.md)             |
 | `Super + Enter` opens foot                                             | D    | Home Manager, `share/cosmic`      | [0008](../kb/0008-keyboard-shortcuts.md) |
 | `Super + Shift + O` turns the screen off                               | D    | Home Manager, `share/cosmic`      | [0008](../kb/0008-keyboard-shortcuts.md) |
-| Application library: graphical apps only; terminal entries and entries without their program are hidden | D | Home Manager, `~/.local/share/applications` | [0005](../kb/0005-cosmic.md) |
+| Application library: graphical apps only; terminal entries and entries without their program are hidden, and foot's Client and Server are removed from the system path | D | Home Manager, `~/.local/share/applications` | [0005](../kb/0005-cosmic.md) |
 
 The two shortcuts are COSMIC defaults in the Home Manager profile, next
 to copies of COSMIC's own default files; Settings can still override them.

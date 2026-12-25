@@ -114,6 +114,20 @@ default that Settings can still override (see Alternatives for the way). `Super 
 COSMIC's "Terminal" system action is no longer changed. The earlier way is
 in Alternatives.
 
+### COSMIC's own applications
+
+*Kind:* default: they come with the desktop.
+
+COSMIC's own applications are the desk's everyday tools: Files, Text
+Editor, Viewer, Media Player, Document Reader, System Monitor and
+Screenshot, with Settings (decided by the custodian on 2026-12-25). They
+are young, minimal, integrated with the desktop and with each other,
+light, and none duplicates another; for the custodian's needs they are
+enough. They are one more reason for COSMIC: choosing the desktop also
+chooses them, with nothing to install or configure. A separate program
+for one of these jobs needs a reason in the
+[applications inventory](0018-applications.md).
+
 ### The application library: graphical applications only
 
 *Kind:* declared, a common Home Manager module (`nixos` commit e15f339,
@@ -133,6 +147,15 @@ the system packages falls under the rule (**declared**, from the `nixos`
 session). Vim, GVim, btop, lftp and TUIOS are gone from both the library
 and the launcher (**measured** by the custodian on `luna`, 2026-12-25).
 A new package with a terminal entry is hidden on its own.
+
+Two system entries are removed by name: foot's Client and Server, since
+foot's server mode was dropped ([0012](0012-terminal-tuios.md)), so the
+library shows Foot alone. They are taken out of the system path
+(`environment.extraSetup`, `nixos` commit 9800fda), not hidden, since
+they open no file type; after the rebuild only `foot.desktop` is left
+(**measured** on `luna`, 2026-12-25). The other system entries stay on purpose:
+Print management (CUPS's web page), the NixOS Manual and the advanced
+network configuration (decided by the custodian on 2026-12-25).
 
 A headless query to `pop-launcher` still lists Vim, GVim, btop and lftp
 (**measured**): it is not a check of what the library and the launcher
@@ -220,6 +243,11 @@ suspend timings stay a rule of the `nixos` clients.
   terminal app that started from the library. Dropped for the generic
   rule above: one module instead of one entry per program, and a new
   package needs nothing.
+- **`xdg-terminal-exec`** (until 2026-12-25): a system package
+  registered to open entries with `Terminal=true` in foot. The launcher
+  does not use it, and with the rule above no entry needs a terminal:
+  removed, with its `/etc/xdg/xdg-terminals.list` (`nixos` commit
+  9800fda).
 
 ## Consequences
 
@@ -247,6 +275,7 @@ suspend timings stay a rule of the `nixos` clients.
 Connections:
 
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
+- [0018 — Applications](0018-applications.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
