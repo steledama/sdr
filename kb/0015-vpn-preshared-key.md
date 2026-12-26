@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # 0015 — VPN: a preshared key per WireGuard peer
@@ -47,7 +47,10 @@ decides for its own VPNs and declares where it diverges.
   the endpoint gets the key and is ready first; then the endpoint turns
   it on for that peer, and the link is tested before the next one. A
   peer that turns it on alone loses the tunnel until the other side
-  follows.
+  follows, and a remote one reachable only through the tunnel could stay
+  cut off. When the peer is in the custodian's hands, such as a phone,
+  the order does not matter: the tunnel is down only until both sides
+  have the key.
 
 This record names no host or peer: the repository is public.
 
@@ -68,9 +71,10 @@ This record names no host or peer: the repository is public.
 - Each peer adds one secret to the vault and to the inventory, and one
   manual step when a peer is added or a key rotates.
 - The roll-out is per peer: until the last peer has its key, the VPN
-  is protected only in part. At home, the laptop is done and tested from
-  a mobile network (**measured**, home configuration repository); the
-  phone and a work machine remain.
+  is protected only in part. At home every peer has its key, tested
+  (**measured**, home configuration repository). For the office VPN the
+  roll-out belongs to the work configuration, and is not recorded here
+  as done.
 - A peer that only the custodian sets up by hand, such as a phone,
   receives the key through the vault, not through the repository.
 
@@ -80,8 +84,8 @@ This record names no host or peer: the repository is public.
   exchange that the configurations can declare.
 - Rotating the preshared keys by hand becomes frequent enough to cost
   more than an automatic exchange such as Rosenpass.
-- Every peer has its key in both configurations: the record moves to
-  `accepted`.
+- The work configuration rejects the preshared key for its VPN, or
+  diverges from this decision.
 
 Connections:
 

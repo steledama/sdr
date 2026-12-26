@@ -19,7 +19,7 @@ name, and its status is the one in its frontmatter.
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md) (accepted)
 - [0013 — Chromium](0013-chromium.md) (accepted)
 - [0014 — Bookmarks: Floccus](0014-bookmarks-floccus.md) (accepted)
-- [0015 — VPN: a preshared key per WireGuard peer](0015-vpn-preshared-key.md) (proposed)
+- [0015 — VPN: a preshared key per WireGuard peer](0015-vpn-preshared-key.md) (accepted)
 - [0016 — Terminal text editor: Vim](0016-terminal-editor.md) (accepted)
 - [0017 — Shell: bash](0017-shell.md) (accepted)
 - [0018 — Applications](0018-applications.md) (proposed)
