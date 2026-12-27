@@ -117,7 +117,8 @@ in Alternatives.
 
 ### COSMIC's own applications
 
-*Kind:* default: they come with the desktop.
+*Kind:* default: they come with the desktop. One addition is declared, the
+Media Player's codecs.
 
 COSMIC's own applications are the desk's everyday tools: Files, Text
 Editor, Viewer, Media Player, Document Reader, System Monitor and
@@ -125,9 +126,18 @@ Screenshot, with Settings (decided by the custodian on 2026-12-25). They
 are young, minimal, integrated with the desktop and with each other,
 light, and none duplicates another; for the custodian's needs they are
 enough. They are one more reason for COSMIC: choosing the desktop also
-chooses them, with nothing to install or configure. A separate program
-for one of these jobs needs a reason in the
+chooses them, with nothing to install and one thing to add, below. A
+separate program for one of these jobs needs a reason in the
 [applications inventory](0018-applications.md).
+
+The addition is `gst-libav` for the Media Player, since a player must read
+the common video formats. As nixpkgs packages it, the player leaves the
+plugin out: films with AC3 audio are silent and XviD videos have no
+picture. With `gst-libav` both decode (**measured** on `luna` by the
+`nixos` session, 2026-12-27), and they play in the player (**declared**,
+the custodian). A Home Manager launcher, common to the three hosts, comes
+before the system's `cosmic-player` in the path and adds only the plugin's
+path (`nixos` commit 5eac905, `o3/modules/home/gui-apps.nix`).
 
 ### The application library: graphical applications only
 
@@ -170,9 +180,9 @@ nowhere.
 On 2026-12-16 the custodian chose direct control of the desktop, without
 harnessing it. Beyond vertical workspaces with the panel's widget, the
 panel on the left as a guideline, the two declared shortcuts (foot on
-Super+Enter, the screen off on Super+Shift+O) and the library's rule,
-COSMIC's settings are free: tiling, theme, density, gaps, clock, panel
-size and applets, keyboard layout, wallpaper, and the state that apps
+Super+Enter, the screen off on Super+Shift+O), the library's rule and the
+Media Player's codecs, COSMIC's settings are free: tiling, theme, density,
+gaps, clock, panel size and applets, keyboard layout, wallpaper, and the state that apps
 write on their own are chosen on each host from Settings. Screen-off and
 suspend timings stay a rule of the `nixos` clients.
 
@@ -269,6 +279,8 @@ suspend timings stay a rule of the `nixos` clients.
 
 ## Revisit when
 
+- nixpkgs packages COSMIC's Media Player with `gst-libav`: the launcher
+  goes away.
 - COSMIC development stalls, or the project changes direction.
 - A window manager grows a complete, homogeneous environment around it, for
   example Niri with a mature shell, while keeping its workflow.

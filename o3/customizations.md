@@ -18,7 +18,7 @@ Defaults are not listed, even those a record keeps on purpose, such as
 COSMIC's vertical workspaces ([0005](../kb/0005-cosmic.md)): they cost
 nothing.
 
-## COSMIC — 1 manual, 3 declared
+## COSMIC — 1 manual, 4 declared
 
 | Customization                                                          | Kind | Where                             | Record                                   |
 | ---------------------------------------------------------------------- | ---- | --------------------------------- | ---------------------------------------- |
@@ -26,6 +26,7 @@ nothing.
 | `Super + Enter` opens foot                                             | D    | Home Manager, `share/cosmic`      | [0008](../kb/0008-keyboard-shortcuts.md) |
 | `Super + Shift + O` turns the screen off                               | D    | Home Manager, `share/cosmic`      | [0008](../kb/0008-keyboard-shortcuts.md) |
 | Application library: graphical apps only; terminal entries and entries without their program are hidden, and foot's Client and Server are removed from the system path | D | Home Manager, `~/.local/share/applications` | [0005](../kb/0005-cosmic.md) |
+| Media Player reads AC3 audio and XviD video: a launcher adds `gst-libav` | D | Home Manager, `cosmic-player` | [0005](../kb/0005-cosmic.md) |
 
 The two shortcuts are COSMIC defaults in the Home Manager profile, next
 to copies of COSMIC's own default files; Settings can still override them.
@@ -102,4 +103,4 @@ view and its declared telemetry policy left with Firefox
 
 ## Totals
 
-4 manual, 18 declared.
+4 manual, 19 declared.
