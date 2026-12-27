@@ -64,11 +64,17 @@ first look at the trial on `luna`, as Vim was
   in fish.
 - **What fish adds goes:** the bridge from bash, `foreign-env`, the fish
   prompt and its colours.
-- **No aliases.** None of fish's abbreviations becomes an alias, and
-  NixOS's default aliases (`l`, `ll`, `ls --color=tty`, from
-  `environment.shellAliases`) are emptied too: the custodian does not
-  miss them (**declared**, 2026-12-25). One comes back only if it is
-  missed; `ls` without colour is the one to watch.
+- **One alias, `ngc`.** NixOS's default aliases (`l`, `ll`,
+  `ls --color=tty`, from `environment.shellAliases`) are emptied, and
+  fish's abbreviations do not become aliases: the custodian does not miss
+  them (**declared**, 2026-12-25). One comes back only if it is missed;
+  `ls` without colour is the one to watch. `ngc` was missed after two
+  days and is back as it was (**declared**, the custodian, 2026-12-27):
+  `nix-collect-garbage -d && sudo nix-collect-garbage -d && sudo
+  /run/current-system/bin/switch-to-configuration boot`. It deletes every
+  past generation of home and system and rewrites the boot menu. The
+  custodian prefers the radical cleanup, knowing that it gives up the
+  rollback.
 - **Flow control off** (`stty -ixon`), which fish did on its own, so that
   `Ctrl + S` and `Ctrl + Q` reach the programs instead of freezing the
   terminal.
@@ -83,7 +89,8 @@ first look at the trial on `luna`, as Vim was
   NixOS's aliases left the home `nixos` (commit 27eafc8, with
   `environment.shellAliases = mkForce {}`): after the rebuild of `luna`
   a new interactive bash has no alias and no `fish` is on the path
-  (**measured**, 2026-12-25). deck and game follow at their rebuild; the
+  (**measured**, 2026-12-25); `ngc` came back later, with commit
+  c93c2a3. deck and game follow at their rebuild; the
   work `nixos` takes the same change.
 
 ## Alternatives
@@ -99,6 +106,9 @@ first look at the trial on `luna`, as Vim was
   the prompt's customization in one package with the shell (**declared**,
   the custodian); not taken back now, because the gain over bash is the
   plugins this record no longer wants.
+- **ble.sh, for highlighting inside bash:** not installed. It replaces
+  readline, and nixpkgs has only a development version of it
+  (**declared**, the home `nixos`, 2026-12-27).
 - **starship for the prompt:** one program and a TOML file, the same
   prompt in any shell, symbols included. Not taken: it is one more
   package and one more configuration, the weight this record removes,
@@ -112,18 +122,21 @@ first look at the trial on `luna`, as Vim was
   speak one language; the Bitwarden CLI and the NixOS scripts no longer
   need a change of shell.
 - Typing loses fish's autosuggestions and highlighting; history search
-  stays with fzf on `Ctrl + R`.
+  stays with fzf on `Ctrl + R`. The custodian noticed the missing
+  highlighting and stays on bash all the same (**declared**, 2026-12-27).
+- `ngc` leaves no earlier generation to roll back to, of home or system.
 - TUIOS's Alt with the arrows no longer takes anything from the shell:
   readline does not bind `Alt + Left` and `Alt + Right`, which in fish
   walked the directory history ([0008](0008-keyboard-shortcuts.md)).
-- The prompt, the emptied aliases and flow control off are declared
+- The prompt, the emptied aliases, `ngc` and flow control off are declared
   lines of the
   [customizations sheet](../o3/customizations.md).
 
 ## Revisit when
 
 - Daily use shows a cost that the prompt and fzf do not cover.
-- Autosuggestions or highlighting become needed again: then zsh or fish
+- Autosuggestions or highlighting become needed again, more than the
+  absence noticed on 2026-12-27: then zsh or fish
   return to the table, in that order.
 - bash's prompt needs something `git-prompt.sh` cannot give.
 
