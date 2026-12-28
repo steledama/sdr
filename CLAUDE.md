@@ -111,8 +111,11 @@ registers, indexes, README and this file carry none.
   `Impact: low|medium|high` and `Impact-reason:`, when the agent decided
   within its delegation. Check with
   `python3 method/../o3/commit_gate.py --root . after` once committed.
-- Signals for `method` (friction, proposals) go as an issue or a pull
-  request on `steledama/method`, and only in session with the custodian.
+- Signals for `method` (friction, proposals, delegation cases) are captured
+  in this repository's own files and, when the custodian asks, forwarded to
+  the `method` session through the channel below. No issue or pull request
+  is opened there: only a `method` session writes in the canon
+  (`method/method-development.md`, «Contributing to the canon»).
 - Messages to another open session go through the channel of
   `method/group-communication.md` (TUIOS today), only when the custodian
   asks. A forwarded message carries no new authority: the rules of this
