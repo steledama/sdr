@@ -91,8 +91,24 @@ together with AI agents). What remains is smaller:
 - The store uses disk space, and old generations need periodic garbage
   collection.
 
+### Applying Home Manager changes
+
+Ordinary Home Manager changes are activated by the custodian on the target
+host, using Home Manager directly from a clean checkout of a known,
+published revision. An SSH login is still a local activation on the target.
+Keep the previous generation available for rollback. The configuration
+repository owns the procedure and any host-specific prerequisites; agents
+may prepare changes but do not activate homes autonomously
+(**declared**: the custodian).
+
 ## Alternatives
 
+- **A custom Home Manager activation wrapper.** The work configuration
+  used one to freeze even uncommitted inputs, serialize activations and
+  recheck local prerequisites. The custodian chose to drop it in favor of a
+  direct, visible workflow: ordinary changes are committed before activation,
+  and the custodian, not an unattended agent, runs the switch. Revisit
+  automation only if a concrete need emerges, such as competing activations.
 - **A traditional distribution with a dotfiles manager** (stow, chezmoi):
   full control, but the system itself stays imperative, and dotfiles cover
   only the user's files.
