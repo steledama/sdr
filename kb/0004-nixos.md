@@ -93,13 +93,14 @@ together with AI agents). What remains is smaller:
 
 ### Applying Home Manager changes
 
-Ordinary Home Manager changes are activated by the custodian on the target
-host, using Home Manager directly from a clean checkout of a known,
-published revision. An SSH login is still a local activation on the target.
-Keep the previous generation available for rollback. The configuration
-repository owns the procedure and any host-specific prerequisites; agents
-may prepare changes but do not activate homes autonomously
-(**declared**: the custodian).
+Ordinary Home Manager changes are activated on the target host, using Home
+Manager directly from a clean checkout of a known, published revision. An
+SSH login is still a local activation on the target. The custodian or an
+agent runs the switch, with the same direct command: agents have the
+custodian's express consent to activate homes, at home and at work. Keep the
+previous generation available for rollback. The configuration repository
+owns the procedure, any host-specific prerequisites and the scope of the
+agents' delegation (**declared**: the custodian, 2026-12-28).
 
 ## Alternatives
 
@@ -107,8 +108,9 @@ may prepare changes but do not activate homes autonomously
   used one to freeze even uncommitted inputs, serialize activations and
   recheck local prerequisites. The custodian chose to drop it in favor of a
   direct, visible workflow: ordinary changes are committed before activation,
-  and the custodian, not an unattended agent, runs the switch. Revisit
-  automation only if a concrete need emerges, such as competing activations.
+  and whoever runs the switch, the custodian or an agent, uses Home Manager's
+  own command. Revisit a wrapper only if a concrete need emerges, such as
+  competing activations.
 - **A traditional distribution with a dotfiles manager** (stow, chezmoi):
   full control, but the system itself stays imperative, and dotfiles cover
   only the user's files.
