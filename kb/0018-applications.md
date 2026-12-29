@@ -88,8 +88,8 @@ NixOS Manual and the advanced network configuration.
 The version scripts of the home `nixos` (`system-versions.sh`,
 `home-versions.sh`), which decide updates, follow the programs of this
 inventory that change often and weigh at build time: the kernel,
-Chromium, COSMIC, foot, TUIOS, Vim, Git, Node.js, Docker, Syncthing, the
-agents, and per host NAPS2, llama.cpp and whisper.cpp. A program added
+Chromium, COSMIC, foot, TUIOS, bash, Vim, Git, Node.js, Docker, Syncthing,
+the agents, and per host NAPS2, llama.cpp and whisper.cpp. A program added
 here that is heavy or fast-moving joins them; a program dropped here
 leaves them (fish leaves with [0017](0017-shell.md)).
 

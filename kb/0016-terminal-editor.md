@@ -247,8 +247,15 @@ editor.
   [`tuios-common.toml`](../o3/tuios-common.toml): the home and work flakes
   take it from the `sdr` input. At home Vim is in place, and micro, Fresh
   and Helix are gone (**declared**, home `nixos`, alignment with these
-  records). A TUIOS daemon started before a change of `EDITOR` keeps the
-  old one in its environment until it restarts.
+  records).
+- **The panes take `EDITOR` from the TUIOS daemon.** A daemon started
+  before a change of `EDITOR` keeps the old one until it restarts. A
+  daemon started without the login environment never has it, and a restart
+  helps only if the right service starts it. On `luna`, at the boot of
+  2026-12-27, `tuios-web` opened the daemon before `tuios-daemon`, the
+  service that loads the home's variables: in the panes `EDITOR` is
+  `nano` and `VISUAL` is missing (**measured**, 2026-12-29). The order of
+  the two services is the home `nixos`'s to fix.
 - The work configuration follows, or declares where it diverges.
 
 ## Revisit when
