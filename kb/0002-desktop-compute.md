@@ -95,9 +95,14 @@ These are ordered by weight, and each candidate in the
 - The watchlist must be kept current, because candidates age within months.
 - Pole B has a concrete use: the always-on home server of
   [0009](0009-home-server-k17.md).
-- Pole A replaces the gaming tower only if its GPU is enough for the games
-  my children actually play. I want to replace the tower: it is big, and
-  its NVIDIA card is the weaker choice on Linux. The games are Fortnite,
+- **The gaming tower stays, for now.** I would replace it with a Strix
+  Halo box at once: for me a classic gaming tower is outdated, it is big,
+  and its NVIDIA card is the weaker choice on Linux. The first reason not
+  to is money. The tower meets my children's needs, and they love it, lights
+  included; my own need for local AI is not pressing enough to justify
+  about €3,000 (**declared**, the custodian, 2026-12-29).
+- Pole A replaces the tower only if its GPU is enough for the games
+  my children actually play. The games are Fortnite,
   Rainbow Six Siege and GTA V, played competitively on a 144 Hz 21:9
   screen at 2560×1080, so the question is whether pole A holds 144 fps at
   competitive settings, not how good it looks.
@@ -134,7 +139,9 @@ These are ordered by weight, and each candidate in the
   memory and stays cool. The two poles would then move closer.
 - Strix Halo successors, or a competitor, bring pole A clearly below the
   price of a gaming tower.
-- My needs change, for example local models becoming part of daily work.
+- My needs change, for example local models becoming part of daily work,
+  or the tower no longer satisfies my children: the purchase of a pole-A
+  box is back on the table, with the check above.
 
 Connections:
 

@@ -150,8 +150,8 @@ blue, muted, everywhere.
 
 Connections:
 
-- [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
+- [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
 - [0005 — COSMIC desktop](0005-cosmic.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)

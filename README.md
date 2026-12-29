@@ -53,6 +53,10 @@ with their status. Each record has a status at the top (`proposed`,
 follows a fixed shape: context, decision, alternatives, consequences, and
 *revisit when*, then the records it connects to.
 
+A record is `accepted` when its choice is in use and no open check could
+still overturn it; until then it is `proposed`. A measure still owed that
+would only refine the record does not hold it back.
+
 Claims carry their provenance, because a choice is only as good as its
 evidence:
 
@@ -90,8 +94,7 @@ and a membrane towards the world it is about. The method is published in
 as the entry point. This repository reads it at `main`: on my development
 machine a `method/` symlink exposes the canon's nodes
 ([`method/cognitive-artifact-design.md`](method/cognitive-artifact-design.md)),
-so it follows the canon as it changes instead of a tagged version. The
-canon is in Italian for now; this repository stays in English.
+so it follows the canon as it changes instead of a tagged version.
 
 The folders are the method's stages, seen in this domain: the records are
 the knowledge base (`kb/`), the sheets are the prescriptions that act on

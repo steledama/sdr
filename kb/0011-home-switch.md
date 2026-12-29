@@ -67,8 +67,7 @@ reason (**declared**, by the custodian, 2026-12-04). Nothing is bought.
 - The role of `game` changes so that it runs mostly in NixOS: that
   would let its counters be read and bring the card question back. Its
   role today is in `nixos`, `world.md` («Host e ruoli»): the games stay
-  in Windows, and its Linux serves browsing, basic office and local AI;
-  whether the host keeps its name is open there, in `o2/nome-di-game.md`.
+  in Windows, and its Linux serves browsing, basic office and local AI.
 - The D-Link no longer contains the fault, or the TL-SG108 is seen
   dropping links on other hosts.
 

@@ -201,107 +201,54 @@ editor.
   hidden by the rule of [0005](0005-cosmic.md), graphical applications
   only: Vim opens in a TUIOS pane, and GVim does not exist in a build
   without a GUI.
-- **The trial, on `luna`, 2026-12-24** (home `nixos` `d300249`,
-  **measured** by the home `nixos` session): Helix left the home, and
-  micro 2.0.15, Vim 9.2.1252 (the standard build, with
-  `+clipboard_provider`) and Fresh 0.5.11 were installed side by side,
-  with `EDITOR`/`VISUAL` on micro for the length of the trial. Two
-  lessons from it hold: Vim's documented `set clipmethod+=osc52` gives
-  `wayland,x11,osc52`, the Wayland trap again, so OSC 52 is set alone;
-  and Fresh is not in the binary cache (`cache.nixos.org` answers 404),
-  so `luna` built it from source in about ten minutes, a cost that would
-  come back at every update and on every host. The steps below are the
-  trial's outcomes; the end state is in the last points.
-- **micro passes** (**measured** by the custodian, 2026-12-24): from
-  deck over the TUIOS link to `luna`, micro in a pane of a `luna`
-  session. Copy from micro reached deck's clipboard and pasted outside
-  TUIOS; deck's clipboard pasted into micro with Ctrl+Shift+V, and
-  micro showed «Pasted clipboard». The path is the TUIOS link, the
-  one 0012 leaves untested for Pi, not SSH from norvegia.
-- **Ctrl+Q collided, and TUIOS gave it up.** micro and Fresh quit with
-  Ctrl+Q by default (**declared**, their default keymaps), and TUIOS took
-  it first to detach the client, a gesture of
-  [0008](0008-keyboard-shortcuts.md) declared in
-  [`tuios-common.toml`](../o3/tuios-common.toml) (**measured** with
-  micro: the client detached and micro stayed open). The custodian
-  dropped TUIOS's Ctrl+Q whatever editor wins, back to TUIOS's default,
-  the prefix then `d`; the reasons are in 0008.
-- **Vim passes, after a fix** (**measured** by the custodian, 2026-12-24,
-  the same path as micro). At first `y` did not reach deck: the `osc52`
-  package turns on only if the terminal's DA1 answer names OSC 52, and
-  behind TUIOS it does not, so Vim fell back to its own register without
-  a word (the documentation warns of it for tmux); no OSC 52 sequence
-  left Vim (**measured** in a pty by the home `nixos` session). Home
-  `nixos` `52de9c5` sets `g:osc52_force_avail = 1` and
-  `g:osc52_disable_paste = 1` before `packadd! osc52`: the second keeps
-  `p` from waiting for an OSC 52 answer, so `p` stays internal and deck
-  pastes with Ctrl+Shift+V. Then the copy reached deck. With a `~/.vimrc`
-  Vim does not load `defaults.vim`, so the mouse stays off and a mouse
-  selection is TUIOS's: screen cells, with lines broken by the wrap or
-  cut at the pane's width. In micro the mouse is micro's.
-- **Fresh passes with no configuration** (**measured** by the custodian,
-  2026-12-24, the same path). Copy with Shift+arrows or the mouse and
-  Ctrl+C reached deck's browser, with the defaults (`use_osc52` and
-  `use_system_clipboard` both on); turning the system clipboard off was
-  not needed. Ctrl+Shift+V pasted into it. Fresh has no modes by
-  default (its vi mode is an experimental plugin, off). Its interface
-  and command names follow the system language: the palette knows
-  «Esci», not `quit`, so a command read in an English guide is not
-  found. Inside TUIOS it loses both its exit, Ctrl+Q (above), and its
-  palette, Ctrl+P, which is TUIOS's own command palette by default: the
-  custodian met TUIOS's palette instead, and left Fresh only from the
-  mouse, File then «Esci».
+- **What the trial taught** (`luna`, 2026-12-24, reached from deck over
+  the TUIOS link; micro 2.0.15, Vim 9.2.1252 and Fresh 0.5.11 side by
+  side; **measured** by the custodian and the home `nixos` session). The
+  copy reached deck's clipboard in all three, and Ctrl+Shift+V pasted in
+  all three. SSH from norvegia is untried.
+  - **micro** copied at once, with its one setting.
+  - **Fresh** copied with nothing to set. It is not in the binary cache,
+    so `luna` built it from source in about ten minutes, a cost that would
+    come back at every update and on every host.
+  - **Vim** needed a fix. The `osc52` package turns on only if the
+    terminal's DA1 answer names OSC 52; behind TUIOS it does not, and Vim
+    fell back to its own register without a word. Hence
+    `g:osc52_force_avail`. `g:osc52_disable_paste` keeps `p` from waiting
+    for an answer: `p` stays internal, and Ctrl+Shift+V pastes. The
+    documented `set clipmethod+=osc52` gives `wayland,x11,osc52`, the
+    Wayland trap again, so OSC 52 is set alone.
 - **What TUIOS keeps from the pane** (**measured**, `tuios keybinds
-  doctor` on `luna` by the home `nixos` session), as far as the editors
-  are concerned:
-  - Ctrl+Q, detach, ours (dropped above); Ctrl+P, the command palette,
-    Ctrl+B, the prefix, and Alt+Space, the launcher, all TUIOS's
-    defaults. The doctor names Ctrl+P's known clashes: completion in Vim
-    and Neovim, history back in fish;
-  - Shift+Up and Shift+Down scroll TUIOS's scrollback (a default): in
-    micro and Fresh a selection over several lines with them does not
-    reach the editor, while Shift+Left and Shift+Right do. To be checked
-    in use;
-  - Ctrl+Shift+V, Super+V and the middle button are TUIOS's paste from
-    the host clipboard: TUIOS pastes, not foot nor the editor, which is
-    why pasting works the same in all three.
+  doctor` on `luna`), as far as editors are concerned:
+  - Ctrl+P, the command palette, Ctrl+B, the prefix, and Alt+Space, the
+    launcher, all defaults. With Vim, Ctrl+P costs only its completion in
+    insert mode, which Ctrl+N still offers;
+  - Shift+Up and Shift+Down, which scroll TUIOS's scrollback, a default:
+    in micro and Fresh they do not select over several lines;
+  - Ctrl+Shift+V, Super+V and the middle button, TUIOS's paste from the
+    host clipboard: TUIOS pastes, not foot nor the editor, which is why
+    pasting works the same everywhere.
 
-  Summing up: the copy works in all three, micro at once, Vim after the
-  fix, Fresh with nothing to set; keys lost to TUIOS: micro Ctrl+Q, Fresh
-  Ctrl+Q and Ctrl+P, Vim none (`:q`, and Esc reaches the pane). SSH from
-  norvegia is untried. With Vim, Ctrl+P costs only its completion in
-  insert mode, which Ctrl+N still offers.
+  Ctrl+Q, then ours to detach, was the collision that ended that key: it
+  detached the client with micro still open. The reasons are in
+  [0008](0008-keyboard-shortcuts.md).
 - **The mouse goes to Vim** (**measured** by the custodian on
-  2026-12-25, `:set mouse=a` in a Vim in a TUIOS pane on `luna`): the
-  wheel scrolls the file; a drag over several lines makes a Visual
-  selection that follows the text, and `y` sends it to deck's clipboard;
-  in a pane as wide as the screen a click near the right edge lands
-  where it is made; after `:q` TUIOS's own mouse selection works again
-  in the shell. A drag with Shift held makes TUIOS select anyway, but
-  across the whole screen, other panes and the sidebar included: not a
-  gesture to use. The common file then gives, in a pty with
-  `TERM=xterm-256color` (**measured** by the agent, Vim 9.2.1252):
-  `mouse=a`, `ttymouse=sgr`, which reports clicks beyond column 223,
-  `clipmethod=osc52`, `clipboard=unnamedplus`, syntax on, filetype
-  `nix` on a `.nix` file. `defaults.vim` sets `mouse=a` only when the
-  terminal's name contains `xterm`, `mouse=nvi` otherwise (**declared**,
-  `defaults.vim`).
+  2026-12-25, in a TUIOS pane on `luna`): the wheel scrolls the file; a
+  drag over several lines makes a Visual selection that follows the text,
+  and `y` sends it to deck's clipboard; after `:q` TUIOS's own mouse
+  selection works again in the shell. A drag with Shift held makes TUIOS
+  select anyway, but across the whole screen, other panes and the sidebar
+  included: not a gesture to use. `defaults.vim` sets `mouse=a` only when
+  the terminal's name contains `xterm`, `mouse=nvi` otherwise
+  (**declared**, `defaults.vim`).
 - **The sheets.** Vim's clipboard lines and `EDITOR`/`VISUAL` are in
   [the customizations](../o3/customizations.md), declared. Vim
-  adds no shortcut: the legend does not change.
-- **The home `nixos` keeps Vim and drops micro and Fresh**, with their
-  configurations; `EDITOR`/`VISUAL` go from micro to vim (home `nixos`
-  `f9f956e`, home switched and `luna` rebuilt, **measured** by the home
-  `nixos` session on 2026-12-25). Helix is out of `luna`'s system too;
-  deck and game follow at their next alignment. A TUIOS daemon started
-  before the change keeps the old `EDITOR` in its environment until it
-  restarts.
-- **The common file.** Home `nixos` `252f132` adds syntax and filetype
-  to the `~/.vimrc` it writes; on 2026-12-25 the custodian made the
-  `vimrc` canonical here, then moved it to `defaults.vim` and the mouse
-  to Vim, in [`vim-common.vim`](../o3/vim-common.vim),
-  as TUIOS's is in [`tuios-common.toml`](../o3/tuios-common.toml). The
-  home and work flakes take it from the `sdr` input.
+  adds no shortcut of its own to the legend.
+- **The common file** is canonical here, as TUIOS's is in
+  [`tuios-common.toml`](../o3/tuios-common.toml): the home and work flakes
+  take it from the `sdr` input. At home Vim is in place, and micro, Fresh
+  and Helix are gone (**declared**, home `nixos`, alignment with these
+  records). A TUIOS daemon started before a change of `EDITOR` keeps the
+  old one in its environment until it restarts.
 - The work configuration follows, or declares where it diverges.
 
 ## Revisit when

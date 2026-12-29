@@ -18,7 +18,7 @@ This repository's own part of the canonical
 python3 method/../o3/kb_profile.py --root . --states proposed accepted superseded
 python3 method/../o3/kb_tools.py --root . audit --format markdown
 python3 method/../o3/skill_tools.py audit
-python3 method/../o3/skill_tools.py rank
+python3 method/../o3/skill_tools.py rank --root method/..
 ```
 
 The nodes are the numbered records; `status` stands in for maturity

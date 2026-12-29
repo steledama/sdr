@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # 0005 — COSMIC desktop
@@ -58,8 +58,9 @@ carries the workspace widget. On a wide screen, height is the scarce
 dimension and width is abundant. A horizontal panel takes rows from every
 window. A vertical one takes columns from a dimension the screen has in
 excess. On a 21:9 monitor at 2560×1080, a strip of the same thickness
-costs about 2.4 times less of the screen on the long side than on the
-short one (**derived**, 2560/1080). Nothing is lost in function: clock,
+costs about 2.4 times less of the screen along the short side, on the
+left, than along the long one, at the top or bottom (**derived**,
+2560/1080). Nothing is lost in function: clock,
 tray, launcher and workspaces are all still there.
 
 It also matches the keys. The workspaces form a vertical stack, and the up
@@ -289,8 +290,8 @@ suspend timings stay a rule of the `nixos` clients.
 Connections:
 
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
-- [0018 — Applications](0018-applications.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
+- [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
+- [0018 — Applications](0018-applications.md)
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
-- [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)

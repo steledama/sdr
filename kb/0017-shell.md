@@ -90,8 +90,8 @@ first look at the trial on `luna`, as Vim was
   `environment.shellAliases = mkForce {}`): after the rebuild of `luna`
   a new interactive bash has no alias and no `fish` is on the path
   (**measured**, 2026-12-25); `ngc` came back later, with commit
-  c93c2a3. deck and game follow at their rebuild; the
-  work `nixos` takes the same change.
+  c93c2a3. The three home hosts are on bash (**declared**, home `nixos`,
+  alignment with these records); the work `nixos` takes the same change.
 
 ## Alternatives
 
@@ -125,9 +125,11 @@ first look at the trial on `luna`, as Vim was
   stays with fzf on `Ctrl + R`. The custodian noticed the missing
   highlighting and stays on bash all the same (**declared**, 2026-12-27).
 - `ngc` leaves no earlier generation to roll back to, of home or system.
-- TUIOS's Alt with the arrows no longer takes anything from the shell:
-  readline does not bind `Alt + Left` and `Alt + Right`, which in fish
-  walked the directory history ([0008](0008-keyboard-shortcuts.md)).
+- TUIOS's Alt with the arrows costs less than it did: in fish `Alt + Left`
+  and `Alt + Right` walked the directory history, while readline binds
+  them to the jump by word, which `Ctrl + Left` and `Ctrl + Right` do too
+  (**measured** on `luna`, bash 5.3, 2026-12-29;
+  [0008](0008-keyboard-shortcuts.md)).
 - The prompt, the emptied aliases, `ngc` and flow control off are declared
   lines of the
   [customizations sheet](../o3/customizations.md).

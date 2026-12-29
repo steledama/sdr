@@ -124,8 +124,9 @@ Scored against the [watchlist](../i2/watchlist.md), November 2026:
 - One always-on box replaces two machines, and `deck` becomes only a
   laptop. The execution is in the home configuration repository.
 - The memory is soldered: 16 GB is forever. It is the minimum I set, and
-  enough for server jobs and the web (**derived**, from `deck`'s daily
-  use with 16 GB). The 32 GB version comes only with 1 TB or more, is
+  enough for server jobs and the web (**derived**, from the daily use of
+  `deck`, which has 12 GiB: **declared**, home configuration repository,
+  hardware inventory). The 32 GB version comes only with 1 TB or more, is
   listed at €829.99, €280 more than 16 GB with 512 GB, and is sold out
   (**declared**, GMKtec store, November 2026).
 - The efficiency premium is not paid back in electricity: 3 W less at
@@ -135,6 +136,16 @@ Scored against the [watchlist](../i2/watchlist.md), November 2026:
   silent (**measured**, by ear at the desk, 2026-12-17). Still to
   measure under Linux: idle power at the wall, and noise under load.
   *[to verify]*
+- **The SSD that came with it has a fault, held by two kernel options.**
+  It logged correctable PCIe errors and hung in operation, with a healthy
+  SMART. Since 2026-12-18 `luna` runs without the low-power states of the
+  disk and of the PCIe links (`nvme_core.default_ps_max_latency_us=0`,
+  `pcie_aspm=off`), and has had no error and no hang since (**declared**,
+  home configuration repository, commit 1ce69a0 and hardware inventory;
+  the options in use **measured** on `luna`, 2026-12-29). They may raise
+  the idle power, so its measure states them. With another disk they are
+  tried off; if the errors return, the disk is reseated, then replaced in
+  the free slot.
 - The I226-V (revision 04, NVM `2014:8877`) shows no NETDEV WATCHDOG and
   `tx_timeout_count` at zero over three boots since 2026-12-16
   (**measured**, home configuration repository, 2026-12-17), and again
@@ -153,6 +164,7 @@ Scored against the [watchlist](../i2/watchlist.md), November 2026:
 
 - The measured idle on Linux is well above 7 W, or the fan is audible
   at idle.
+- The SSD logs PCIe errors or hangs again, with the two options on.
 - The I226-V hangs in transmission (NETDEV WATCHDOG, `tx_timeout`):
   try the switch first, then a second port outside `igc`, the USB
   adapter at the limit.

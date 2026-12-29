@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # 0008 — Keyboard shortcuts
@@ -64,8 +64,10 @@ and **Ctrl** on TUIOS's workspaces and sessions, with **Ctrl+Shift** on the
 vertical arrows for its hosts. The layers stay apart because each family
 is free in the other programs: COSMIC uses Super, and neither foot nor
 COSMIC binds Alt or Ctrl with the arrows. Alt with the arrows is TUIOS's
-own default, and in the pane it takes nothing from the shell: bash's
-readline does not bind Alt+Left and Alt+Right ([0017](0017-shell.md)).
+own default, and in the pane it takes nothing the shell cannot do
+otherwise: bash's readline binds Alt+Left and Alt+Right to the jump by
+word, and Ctrl+Left and Ctrl+Right do the same (**measured** on `luna`,
+bash 5.3, 2026-12-29; [0017](0017-shell.md)).
 Until 2026-12-25 the shell was fish, where they walked the directory
 history, a default's cost then accepted. Vim, the editor
 ([0016](0016-terminal-editor.md)), uses none of these families; an editor
@@ -195,6 +197,10 @@ leaves TUIOS in window mode, so typing in the pane starts with Enter or
 `i`. Plain Esc acts on TUIOS only in window mode: in terminal mode it
 belongs to the program, which the editor needs.
 
+Ctrl+Shift+V pastes the host's clipboard into the pane, whatever program
+runs in it: TUIOS does it, not foot nor the program
+([0016](0016-terminal-editor.md)).
+
 *Rejected:* Ctrl+T and Ctrl+W in herdr. herdr catches its direct keys
 before the pane, so Ctrl+T would take file search away from the shell, and
 Ctrl+W would take word deletion away from the shell and AI agents, and the
@@ -301,12 +307,12 @@ Connections:
 
 - [0005 — COSMIC desktop](0005-cosmic.md)
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
+- [0013 — Chromium](0013-chromium.md)
+- [0016 — Terminal text editor: Vim](0016-terminal-editor.md)
 - [TUIOS common configuration](../o3/tuios-common.toml)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
-- [0013 — Chromium](0013-chromium.md)
 - [0007 — Firefox](0007-firefox.md)
 - [Shortcuts legend](../o3/shortcuts-legend.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
-- [0016 — Terminal text editor: Vim](0016-terminal-editor.md)
 - [0017 — Shell: bash](0017-shell.md)

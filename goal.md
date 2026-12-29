@@ -45,11 +45,11 @@ A public repository in English with low reading friction: a reader on
 GitHub follows a record without knowing the method, and an agent finds
 the same records as the nodes of the knowledge base. The cycle runs with
 the method's canonical skills, without forking them, in session with the
-custodian: `sdr` is their first pilot.
+custodian: `sdr` was their first pilot, closed on 2026-12-03.
 
-- **Signals**: the pilot's report to `method`
-  (`o3/skills-pilot-sdr.md` in the canon); the adoption notes go to
-  `method` (`o2/diffusione-oltre-custode-unico.md`, «Adozione di `sdr`»).
+- **Signals**: the [alignment with the method](i3/method-alignment.md); the
+  adoption notes are in `method` (`o2/beyond-single-custodian.md`, «`sdr`
+  adoption»).
 
 ## Discipline
 

@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # 0000 — Human-centered design as the criterion
@@ -37,9 +37,9 @@ means these principles:
   your head. That is also why animations must be short and travel the
   shortest path ([0005](0005-cosmic.md)).
 - **Consistency and conceptual model.** The same gesture means the same thing
-  everywhere: Ctrl+Tab moves between tabs in the terminal and in the
-  browser. One conceptual model across
-  layers makes the user's model match the system's
+  everywhere: Ctrl+Tab moves to the next tab in the browser and to the
+  next workspace, the nearest unit, in the terminal. One conceptual model
+  across layers makes the user's model match the system's
   ([0008](0008-keyboard-shortcuts.md)).
 - **Constraints.** Good design makes the wrong action hard. A detach that
   keeps the session alive turns an accidental key press into nothing

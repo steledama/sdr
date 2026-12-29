@@ -107,6 +107,13 @@ Pixel density of each option (**derived** from size and resolution):
   bars at the sides.
 - Text is coarser than on a high-density panel, so fonts and hinting
   matter more.
+- **Where it stands.** The 34" is on two desks: at work, on `norvegia`,
+  and at home, on `game`, the children's tower (**declared**, by the
+  custodian, 2026-12-29). The desk of `luna`, the home server
+  ([0009](0009-home-server-k17.md)), does not follow this record: it has a
+  27" at 1920×1080 and a 43" at 3840×2160 shared with the PS5
+  (**measured** on `luna`, 2026-12-29, the two outputs; **declared**, home
+  configuration repository, the models and the PS5).
 - The laptop's GPU must drive 2560×1080 smoothly, which every modern
   integrated GPU does with margin (**declared**).
 
@@ -123,3 +130,4 @@ Connections:
 - [0005 — COSMIC desktop](0005-cosmic.md)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
+- [0009 — Home server: a GMKtec K17 with Lunar Lake at pole B](0009-home-server-k17.md)

@@ -43,6 +43,7 @@ Kind: unmarked = default, **(D)** = declared (NixOS, and TUIOS's common file
 | Focus the pane left / right / above / below                   | `Alt + arrows`, or prefix then arrows |
 | Session above / below                                        | `Ctrl + ↑ / ↓` (D) |
 | Host above / below                                           | `Ctrl + Shift + ↑ / ↓` (D) |
+| Paste the clipboard into the pane                            | `Ctrl + Shift + V` |
 | Workspace _n_ (stays in window mode)                         | `Alt + 1..9` |
 | Window mode (keys drive TUIOS) / back to terminal mode       | `Alt + Esc` or prefix `Esc` / `Enter` or `i` |
 | Prefix, then: split `\` or `-`, new pane `c`, close pane `x`, detach `d`, help `?` | `Ctrl + B`, or `Caps Lock` alone (D) |

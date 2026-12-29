@@ -12,8 +12,11 @@ Forwarded by the `nixos` session at the custodian's request on
   the New York Times, on anonymous sources, in elliptic curves
   (**declared**).
 - **Where it stands:** the public result, a preprint from Tsinghua
-  University, still needs about 2^151 operations for a 256-bit key: no
-  practical break (**declared**). NSA and CISA ask to speed up the move to
+  University, needs about 2^151 operations for a 256-bit key, more than
+  the roughly 2^128 of the best known method, Pollard's rho: no practical
+  break, and on that size not even a gain (**declared**,
+  [Crypto Briefing](https://cryptobriefing.com/kaiyi-zhang-ai-elliptic-curve-algorithm/),
+  read on 2026-12-29). NSA and CISA ask to speed up the move to
   post-quantum cryptography, and NIST IR 8547 deprecates ECC and RSA after
   2030 (**declared**).
 - **Against the records:** both risks, a classical weakness and a quantum

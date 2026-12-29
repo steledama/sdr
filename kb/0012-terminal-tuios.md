@@ -136,76 +136,42 @@ channel between agents, is what decided.
   group's rules do the rest: a message carries no authority, nobody types
   into a pane on `needs_input`, and each agent closes only the panes it
   opened.
-- **Session colours come from a hook of the home `nixos`.** Each session
-  carries the colour the group's coordinator assigns (method, «Accent of
-  the group»): the home `nixos` declares an `after-new-window` hook in
-  `~/.config/tuios/config.d/hooks.toml`, not in
-  [`tuios-common.toml`](../o3/tuios-common.toml), because the colour is
-  the coordinator's and not a setting of the desk, and the work group does
-  not share it (**declared**, `nixos` `6be01b5`, moved from `casa.toml`
-  in `7464a16`). On every new window the
-  hook runs `tuios set-session-accent` with the accent of the repository
-  that has the session's name (`accents` in `o3/presentations.nix` of
-  `nixos`), and gives every other session the grey `outsideAccent`, the
-  `--muted` of the group's home, which the canon reserves for what stays
-  outside the method (method, issue #2, opened from this repository). It
-  applies the colour every time, so the map stays the one source. What
-  was found on deck on 2026-12-11, with TUIOS 0.13.3, and why a hook:
-  - no configuration key colours one session: there are only
-    `appearance.session_colors` (automatic colours, on by default) and
-    `appearance.session_border` (**measured**, `tuios list-options`);
-  - the accent lives in the `accent` field of
-    `~/.local/state/tuios/sessions/<session>.json` (**measured**);
-  - it survives a reattach (**declared**); a session killed and made
-    again under the same name starts with no accent, because
-    `kill-session` deletes the saved file (**measured**, on a throwaway
-    session), and the hook gives it back;
-  - the daemon reads its hooks when it starts (**declared**,
-    `tuios --skill config`). After the restart of the daemon on luna on
-    2026-12-20 every session of the group had its accent and `arte` the
-    grey (**measured**, `tuios ls --json`, 2026-12-22), though that alone
-    does not tell the saved file from the hook;
-  - the hook works (**measured** on luna, 2026-12-22): a throwaway
-    session was born grey, and a new window in `sdr` kept its accent.
-
-  The colour is the coordinator's, not a setting of this desk, so the
-  sheets do not list it.
+- **Session colours come from a hook of the home `nixos`.** The colour of
+  a session is the one the group's coordinator assigns (method, «Accent of
+  the group»), not a setting of this desk: the hook lives in the home
+  `nixos`, not in [`tuios-common.toml`](../o3/tuios-common.toml), the work
+  group does not share it, and the sheets do not list it (**declared**,
+  `nixos` `6be01b5`). A hook, because in TUIOS 0.13.3 no configuration key
+  colours one session (**measured**, `tuios list-options`), and a session
+  killed and made again under the same name loses its accent
+  (**measured**). It works: a throwaway session was born grey, the colour
+  of what stays outside the method, and a new window in `sdr` kept its
+  accent (**measured** on luna, 2026-12-22).
 - **Pane names are fixed: `<dir>@<host>`.** Decided with the custodian
   on 2026-12-25, at home and at work: a pane keeps the name of the last
   folder of the directory it starts in and of the host, for example
   `sdr@luna`, whatever runs in it. The repository comes first because a
   narrow sidebar cuts the end of the name. An `after-new-window` hook in
-  [`tuios-common.toml`](../o3/tuios-common.toml) reads the pane's session
-  and directory from `tuios list-windows --all --json` and sets its name
-  with `tuios set-window --name`. `agents.name_hint = "off"` drops the
-  line of the start hint that asks an agent to name its pane, and the
-  hint then tells it not to rename it. What was found on luna on
-  2026-12-25, with TUIOS 0.13.3, on a throwaway daemon with its own
-  configuration and state (`--server`, separate XDG folders):
-  - the hook gets `TUIOS_WINDOW_ID`, `TUIOS_SESSION_ID` and `TUIOS_HOST`
-    (`luna`), but runs in the daemon's directory, not the pane's, so the
-    directory comes from `list-windows` (**measured**);
-  - `get-window` and `set-window` take the session by name, not by id
-    (**measured**), so the hook takes the name from `list-windows`
-    instead of trusting `TUIOS_SESSION_ID`, which the colour hook found
-    can be an id;
-  - the hook named four new panes `salute@luna`, `kb@luna` (in
-    `~/sdr/kb`), `~@luna` (in the home folder) and `tmp@luna`, as their
-    `custom_name` (**measured**);
-  - a custom name holds while the program in the pane changes the title:
-    this pane kept the name set by hand, `[luna] ~/sdr`, while Claude Code
-    titled it
-    (**measured**, 2026-12-25).
+  [`tuios-common.toml`](../o3/tuios-common.toml) sets the name, and
+  `agents.name_hint = "off"` stops the start hint from asking an agent to
+  name its pane. In use on `luna` (**measured**, 2026-12-29: every pane
+  carries its name). What the hook had to learn, with TUIOS 0.13.3
+  (**measured** on luna, 2026-12-25):
+  - it runs in the daemon's directory, not the pane's, so the directory
+    comes from `tuios list-windows --all --json`;
+  - `get-window` and `set-window` take the session by name, while
+    `TUIOS_SESSION_ID` can be an id, so the name comes from `list-windows`
+    too;
+  - a name set this way holds while the program in the pane changes the
+    title.
 
   A key set in two configuration files is not merged: the file that
   ranks higher wins. So the home `nixos` puts its colour hook in
   `config.d/hooks.toml`, which ranks above `common.toml`, and repeats
   there this file's `after-new-window` list with the colour hook at the
-  end (**declared**, `nixos` `7464a16`; **measured** on luna,
-  `tuios config files` and `tuios config origin hooks`). The daemon reads
-  its hooks when it starts, so a host gets the names only after its
-  `nixos` takes the update and its daemon restarts; until then the panes
-  of luna carry the names given by hand.
+  end (**declared**, `nixos` `7464a16`; **measured** on luna, `tuios
+  config origin hooks`). The daemon reads its hooks when it starts, so a
+  change reaches a host only after its daemon restarts.
 - The method's node on group communication names TUIOS as its one current
   tool, pointing to this record; herdr has left the canon (method
   v0.14.0).
@@ -216,34 +182,25 @@ channel between agents, is what decided.
 Listed beside the strengths, so that none is swept under the rug. With
 them, TUIOS 0.13.3 stays well ahead of herdr.
 
-- **A federated host cannot be detached and attached again** from the
-  interface or with a command (**measured** by the home nixos session).
-  The only way that keeps the configuration is to comment out `addr` in
-  the host's `[hosts.NAME]` table («without it nothing is dialled»,
-  **declared**) and run `tuios config apply` from a terminal outside
-  TUIOS: the daemon sees the change but applies it only after that
-  command or a daemon restart, and the command is refused from a pane.
-  Attaching again is the same in reverse. A little less crude: keep the
-  table in a file included with `include = ["?file.toml"]`, and rename the
-  file. The gesture wanted is in the TUI, such as detach and attach on the
-  host's row in the sidebar, or a command; asked upstream in
-  [tuios#2804](https://github.com/Gaurav-Gosain/tuios/issues/2804).
-  **Solved upstream, not yet released.** The maintainer closed the issue
-  on 2026-12-11 with
-  [tuios#3093](https://github.com/Gaurav-Gosain/tuios/pull/3093), merged,
-  which also closes
-  [tuios#2852](https://github.com/Gaurav-Gosain/tuios/issues/2852),
-  muting a host in the Inbox while it stays connected (**declared**,
-  read on 2026-12-12). It adds `tuios hosts disconnect|connect|mute|unmute
-  NAME`, the same four gestures on a right click on the machine in the
-  rail and in the command palette; a disconnected host shows as
-  `disconnected` and nothing dials it. The daemon keeps the state in
-  `hosts-state.json` in its state folder, across restarts, not in the
-  configuration, so it works with the read-only configuration that Nix
-  installs. The latest release is still 0.13.3 (2026-11-16), the one on
-  the three hosts: the workaround above holds until a release with the
-  PR enters the `nixos` pin; then the gesture is measured on deck and
-  this limit leaves the list.
+- **Release 0.13.3 cannot detach a federated host and attach it again.**
+  Asked upstream in
+  [tuios#2804](https://github.com/Gaurav-Gosain/tuios/issues/2804) and
+  solved by [tuios#3093](https://github.com/Gaurav-Gosain/tuios/pull/3093),
+  merged on 2026-12-11: `tuios hosts disconnect|connect|mute|unmute NAME`,
+  and the same on a right click on the machine in the rail (**declared**).
+  0.13.3 is still the latest release (2026-11-16; read on 2026-12-29), so
+  the home `nixos` builds TUIOS from a commit of main that has them
+  (`nixos` `c91fdab`, 2026-12-13); that build still calls itself 0.13.3.
+  - On `luna` the command is there and `tuios hosts` shows `game-win` as
+    `disconnected` (**measured**, 2026-12-29). The state lives in the
+    daemon's state folder, not in the configuration, so it works with the
+    read-only files Nix installs, and it survives a restart
+    (**declared**, `tuios hosts disconnect --help`).
+  - Still to try: from deck, disconnect and connect svezia, and restart
+    the daemon in between. *[to verify]*
+  - Where the plain release runs, the way around is to comment out `addr`
+    in the host's `[hosts.NAME]` table and run `tuios config apply` from a
+    terminal outside TUIOS (**measured** by the home nixos session).
 
 ## Revisit when
 

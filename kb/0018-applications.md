@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # 0018 — Applications
@@ -17,7 +17,8 @@ become a weight ([0017](0017-shell.md)).
 
 The inventory below is what remains, read from the home `nixos`
 (`o3/home/default.nix`, `o3/modules/home/`, `o3/hosts/`) and from the
-application library on `luna` (**measured**, 2026-12-25).
+application library on `luna` (**measured**, 2026-12-25; completed on
+2026-12-29 with the programs the first reading had missed).
 
 ## Decision
 
@@ -60,6 +61,10 @@ NixOS Manual and the advanced network configuration.
 | btop           | every host     | a resource monitor that works over SSH, where COSMIC's is not      |
 | md2pdf         | every host     | Markdown to PDF, for the shortcuts legend's release among others   |
 | NAPS2          | `luna`         | the scanner, with OCR                                               |
+| aMule          | `luna`         | peer-to-peer downloads into `~/sync`, a service with a web interface |
+| tuios-web      | `luna`         | TUIOS in the phone's browser, from the home LAN and VPN ([0012](0012-terminal-tuios.md)) |
+| gwscli         | `luna`         | Gmail, Calendar and Drive for the agents' sessions                  |
+| OpenRGB        | `game`         | the lights of the children's tower                                  |
 | Docker         | `game`         | containers                                                          |
 | llama.cpp, whisper.cpp | `game` | local models and transcription on the GPU                        |
 
@@ -69,9 +74,14 @@ NixOS Manual and the advanced network configuration.
   and make, with the language servers and formatters of the editor and
   the agents.
 - **Terminal utilities:** fzf, zoxide, direnv, jq, ripgrep, tree, bc,
-  zip, imagemagick, ffmpeg, poppler-utils, qpdf, wl-clipboard, wlopm.
+  zip, imagemagick, ffmpeg, poppler-utils, qpdf, openssl, fastfetch, wev,
+  wl-clipboard, wlopm.
 - **System and network diagnostics:** the base list of `o3/hosts/default.nix`,
-  from `lsof` and `pciutils` to `nmap` and `termshark`.
+  from `lsof` and `pciutils` to `nmap` and `termshark`, and `nvtop` on
+  `game`.
+- **The configuration's own scripts and services**, such as `remoto`, the
+  OCR on the CPU or scan-to-FTP: they belong to the home `nixos`, which
+  documents them, and are not listed one by one.
 
 ### Versions to watch
 
