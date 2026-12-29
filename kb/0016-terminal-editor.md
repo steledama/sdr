@@ -205,7 +205,9 @@ editor.
   the TUIOS link; micro 2.0.15, Vim 9.2.1252 and Fresh 0.5.11 side by
   side; **measured** by the custodian and the home `nixos` session). The
   copy reached deck's clipboard in all three, and Ctrl+Shift+V pasted in
-  all three. SSH from norvegia is untried.
+  all three. With `luna` reached from `norvegia` over SSH, in TUIOS, the
+  copy works too (**declared**, the custodian, 2026-12-29, one
+  confirmation for Vim and Pi together).
   - **micro** copied at once, with its one setting.
   - **Fresh** copied with nothing to set. It is not in the binary cache,
     so `luna` built it from source in about ten minutes, a cost that would

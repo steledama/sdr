@@ -23,6 +23,14 @@ observations separately by host.
   Chromium restored paste. The full sequence worked once; the smallest
   effective step is unknown.
 
+## The custodian's account
+
+**Declared**, 2026-12-29, for no particular host or episode: it happens now
+and then, in Chromium and earlier in Firefox. When the browser does not
+paste, an editor does, and copying and pasting from the browser seems to
+unblock it. The custodian fears that home and work share the problem, but
+has pointed to no episode on a home host.
+
 ## What the observations establish
 
 The text was available outside the browser in both episodes, so neither
