@@ -115,6 +115,12 @@ at work.
 - **Bitwarden freezes.** Its extension hangs in Chromium from time to time,
   which it never did in Firefox (**measured**). I accept it as part of the
   price.
+- **Intermittent local paste on COSMIC.** The work NixOS session reports
+  paste failures on `norvegia` in Firefox and Chromium, while
+  the clipboard text remained readable outside the browser (**declared**).
+  The [open report](../i1/cosmic-browser-paste.md) keeps the observations
+  and what to check on recurrence. No common cause or link to CRD has been
+  established, and the report does not change the browser choice.
 - **Widevine costs configuration.** On NixOS it needs a package override
   and an unfree exception, where Firefox downloaded it at runtime.
 - **The default browser** changes in the NixOS configuration, which named
@@ -135,3 +141,4 @@ Connections:
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
 - [0010 — Secrets: Bitwarden](0010-secrets-bitwarden.md)
 - [0014 — Bookmarks: Floccus](0014-bookmarks-floccus.md)
+- [Intermittent browser paste on COSMIC](../i1/cosmic-browser-paste.md)

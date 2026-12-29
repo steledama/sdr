@@ -8,3 +8,5 @@ from the market, findings to look at.
   by 0015.
 - [Rex](rex.md) — terminal and agentic multiplexer in one app, watched
   against 0012; no Linux client yet.
+- [Intermittent browser paste on COSMIC](cosmic-browser-paste.md) — two
+  local text-paste failures on `norvegia`; no home observations yet.
