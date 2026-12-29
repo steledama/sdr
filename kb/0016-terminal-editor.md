@@ -253,9 +253,11 @@ editor.
   daemon started without the login environment never has it, and a restart
   helps only if the right service starts it. On `luna`, at the boot of
   2026-12-27, `tuios-web` opened the daemon before `tuios-daemon`, the
-  service that loads the home's variables: in the panes `EDITOR` is
-  `nano` and `VISUAL` is missing (**measured**, 2026-12-29). The order of
-  the two services is the home `nixos`'s to fix.
+  service that loads the home's variables: in the panes `EDITOR` was
+  `nano` and `VISUAL` was missing. Since 2026-12-29 `tuios-web` waits for
+  the daemon (`nixos` commit 7c19644), and after the switch every pane
+  has `vim` in both (**measured**, 2026-12-29). A cold boot is still to be
+  checked.
 - The work configuration follows, or declares where it diverges.
 
 ## Revisit when
