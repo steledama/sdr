@@ -40,8 +40,8 @@ Every shortcut here is one of three kinds, from best to worst:
 1. **Default.** The program ships it. There is nothing to do, it works on
    any machine, and every documentation page already describes it. Defaults
    are the best kind, and they drive the other choices: a custom shortcut
-   copies a default's gesture where it can, and never takes a combination a
-   default already uses.
+   copies a default's gesture where it can, and does not take a combination
+   a default already uses. The one exception is Ctrl+Up and Ctrl+Down, below.
 2. **Declared.** Not a default, but written in the NixOS configuration (see
    [0004](0004-nixos.md)), or in a file of this repository that the
    configuration installs, such as TUIOS's common file
@@ -149,7 +149,14 @@ workspace above or below. Super+Ctrl+Up and Super+Ctrl+Down go there
 directly. In TUIOS the same gesture, Ctrl+Up and Ctrl+Down, walks the
 sessions, the stack its sidebar shows on the left; in herdr it walked the
 workspaces. Ctrl+Shift+Up and Ctrl+Shift+Down, new with TUIOS, walk the
-hosts, the machines a TUIOS link reaches. The gesture
+hosts, the machines a TUIOS link reaches.
+
+Two defaults of TUIOS meet these keys (**measured** on `luna`, `tuios
+keybinds explain`, 2026-12-30). In window mode Ctrl+Up and Ctrl+Down also
+swap the pane up and down: the swap stays on `K` and `J`. And the sessions
+already have default keys, Alt+Shift+P and Alt+Shift+N. The custom pair is
+kept (the custodian, 2026-12-30) because it follows the stack the sidebar
+shows, while the letters say nothing about direction. The gesture
 can be read on the screen: COSMIC's panel stands vertically on the left
 edge with the workspace widget, so the stack the arrows walk
 is visible in the same direction.

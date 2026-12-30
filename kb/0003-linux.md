@@ -33,7 +33,9 @@ Where would you choose to eat?
 
 ## Decision
 
-**Linux, on every machine I own.**
+**Linux, on every machine I own.** One exception: the children's gaming
+tower also has Windows, for the games whose anti-cheat does not run on
+Linux (see [0002](0002-desktop-compute.md)).
 
 Beyond the metaphor, the open kitchen means four things:
 

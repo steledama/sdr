@@ -105,6 +105,13 @@ channel between agents, is what decided.
   `~/.config/tuios/config.d/`; `config.toml` stays mutable,
   for trials and host-local settings, and wins. Its keys carry the
   gestures of [0008](0008-keyboard-shortcuts.md).
+- **TUIOS's look**, in the same common file. The sidebar is on the left,
+  the side of COSMIC's panel, so navigation is on one side at both levels
+  ([0005](0005-cosmic.md)); it shows the sessions, the git state of the
+  active pane's repository and the agents. The active row is a pill,
+  because the default thin bar is too easy to miss. The reasons for three
+  settings were never written down: no marquee, the window buttons on the
+  right, and notifications that last 6 seconds.
 - **Pi text clipboard over a remote TUIOS link.** In Pi 1.10.0 reached
   through TUIOS over SSH from norvegia, the pane sees a Wayland proxy but
   not the SSH variables Pi uses to recognize a remote session, so `/copy`
@@ -222,3 +229,4 @@ Connections:
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [TUIOS common configuration](../o3/tuios-common.toml)
 - [0016 — Terminal text editor: Vim](0016-terminal-editor.md)
+- [0005 — COSMIC desktop](0005-cosmic.md)

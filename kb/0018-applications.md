@@ -75,7 +75,11 @@ NixOS Manual and the advanced network configuration.
   the agents.
 - **Terminal utilities:** fzf, zoxide, direnv, jq, ripgrep, tree, bc,
   zip, imagemagick, ffmpeg, poppler-utils, qpdf, openssl, fastfetch, wev,
-  wl-clipboard, wlopm.
+  wl-clipboard, wlopm, and nano, the rescue editor from the NixOS base
+  ([0016](0016-terminal-editor.md)).
+- **Services behind other choices:** keyd, which makes Caps Lock the
+  prefix ([0008](0008-keyboard-shortcuts.md)), and socat, which carries the
+  agents' events to TUIOS's daemon ([0012](0012-terminal-tuios.md)).
 - **System and network diagnostics:** the base list of `o3/hosts/default.nix`,
   from `lsof` and `pciutils` to `nmap` and `termshark`, and `nvtop` on
   `game`.
@@ -128,11 +132,12 @@ Dropped from the desk, so that they are not reinstalled by habit:
 
 Connections:
 
-- [0017 — Shell: bash](0017-shell.md)
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
+- [0017 — Shell: bash](0017-shell.md)
+- [0016 — Terminal text editor: Vim](0016-terminal-editor.md)
 - [0005 — COSMIC desktop](0005-cosmic.md)
 - [0010 — Secrets: Bitwarden](0010-secrets-bitwarden.md)
-- [0016 — Terminal text editor: Vim](0016-terminal-editor.md)
 - [0013 — Chromium](0013-chromium.md)
+- [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [0014 — Bookmarks: Floccus](0014-bookmarks-floccus.md)
 - [0009 — Home server: a GMKtec K17 with Lunar Lake at pole B](0009-home-server-k17.md)

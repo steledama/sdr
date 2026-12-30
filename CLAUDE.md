@@ -101,11 +101,10 @@ registers, indexes, README and this file carry none.
   task needs more context than its record gives.
 - The canon's skills `cycle`, `eval`, `exec`, `commit`, `kb` and `method`
   are installed as wrappers in `.claude/skills/`, which name the canonical
-  protocol and the profile in `o3/skills/<skill>.md` (pilot, method
-  `o3/skills-pilot-sdr.md`). Profiles exist only for `eval` (channels of
-  `perceive`), `exec` (acts and their limits), `kb` (audit commands) and
-  `method` (`mode: main`); `cycle` and `commit` follow the protocol alone
-  with this file.
+  protocol and the profile in `o3/skills/<skill>.md`. Profiles exist
+  only for `eval` (channels of `perceive`), `exec` (acts and their limits),
+  `kb` (audit commands) and `method` (`mode: main`); `cycle` and `commit`
+  follow the protocol alone with this file.
 - Every commit carries the canon's trailers: `Autonomy: agreed` when the
   custodian decided or ratified the change; `Autonomy: agent`, with
   `Impact: low|medium|high` and `Impact-reason:`, when the agent decided

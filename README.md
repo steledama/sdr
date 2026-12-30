@@ -98,7 +98,8 @@ so it follows the canon as it changes instead of a tagged version.
 
 The folders are the method's stages, seen in this domain: the records are
 the knowledge base (`kb/`), the sheets are the prescriptions that act on
-the machines (`o3/`), the watchlist is an interpretation of the market
+the machines (`o3/`), the reports and news not yet settled are the
+perceptions (`i1/`), the watchlist is an interpretation of the market
 (`i2/`), the plan is the open work (`o1/`), and `i3/` holds the open
 verdicts, among them the alignment with the method. The two poles of the
 cycle are the registers [`goal.md`](goal.md), what this repository is for,
