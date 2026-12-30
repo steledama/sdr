@@ -6,8 +6,8 @@ cycle: runtime
 
 Open report. The work NixOS session reported two episodes on `norvegia`
 (**declared**; work NixOS, `kb/troubleshooting.md`, «Appunti su COSMIC»,
-commit `86c492a`). No home observations have been reported. Record new
-observations separately by host.
+commit `86c492a`). The custodian has since declared one on `deck`, a home
+host, without details. Record new observations separately by host.
 
 ## Observations on `norvegia`
 
@@ -23,18 +23,26 @@ observations separately by host.
   Chromium restored paste. The full sequence worked once; the smallest
   effective step is unknown.
 
+## Observations on `deck`
+
+**Declared** by the custodian, reported by the home NixOS session (home
+NixOS, `kb/troubleshooting.md`, «Incolla nel browser su COSMIC», commit
+`41a2a99`): browser paste has failed there too. Date, browser and version,
+source application and how it recovered are not known. The custodian decided
+to wait for it to happen again and investigate then. It does not establish a
+common cause with `norvegia`.
+
 ## The custodian's account
 
 **Declared**, 2026-12-29, for no particular host or episode: it happens now
 and then, in Chromium and earlier in Firefox. When the browser does not
 paste, an editor does, and copying and pasting from the browser seems to
-unblock it. The custodian fears that home and work share the problem, but
-has pointed to no episode on a home host.
+unblock it. The custodian fears that home and work share the problem.
 
 ## What the observations establish
 
-The text was available outside the browser in both episodes, so neither
-establishes a system-wide clipboard failure. A problem with Wayland selection
+The text was available outside the browser in both `norvegia` episodes, so
+neither establishes a system-wide clipboard failure. A problem with Wayland selection
 handling between the browser and compositor is a hypothesis; similar symptoms
 in two browsers do not establish a common cause. The Firefox address-bar
 failure is distinct from a web page's Async Clipboard permission, which is
