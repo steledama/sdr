@@ -1,7 +1,7 @@
 ---
 cycle: dev
 objective: S
-method_commit: 799fd17da2f4b361b92ddfc3db9b3392fcba9108
+method_commit: 5e4b982f510ba9e1fd793904c05ff9ea3cf5d82b
 reviewed_at: 2026-12-30
 status: aligned
 ---
@@ -40,7 +40,7 @@ through the `method/` symlink, without a tag.
 
 ## Verdict
 
-Aligned with the canon at the marker (`main` at `799fd17`), with the
+Aligned with the canon at the marker (`main` at `5e4b982`), with the
 adaptations above. The view's accent is assigned by `nixos`, the
 coordinator on luna; `ACCENT` in `o3/view/project.py` is its fallback copy.
 
