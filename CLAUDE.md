@@ -95,7 +95,7 @@ registers, indexes, README and this file carry none.
   - `kb/kb.md` is the catalog, with each record's status: a new record or
     a status change goes there too. The README points to it and does not
     list the records.
-- Open work lives in `o1/plan.md`, with the canon's table translated
+- Open work lives in `o1/plan.md`, with the canon's table
   (`Cycle · Obj. · Task · Dep.`); each row serves an objective of
   `goal.md`. A done task leaves the plan. `o2/` is created only when a
   task needs more context than its record gives.
@@ -110,6 +110,9 @@ registers, indexes, README and this file carry none.
   `Impact: low|medium|high` and `Impact-reason:`, when the agent decided
   within its delegation. Check with
   `python3 method/../o3/commit_gate.py --root . after` once committed.
+- The harness's own memory is not used for this project: what must last
+  goes in the repository, by its function (`method/claude.md`, «Harness
+  memory»).
 - Signals for `method` (friction, proposals, delegation cases) are captured
   in this repository's own files and, when the custodian asks, forwarded to
   the `method` session through the channel below. No issue or pull request

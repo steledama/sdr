@@ -1,8 +1,8 @@
 ---
 cycle: dev
 objective: S
-method_commit: cb8a1cce6c5cbe94d29e98000a577c6f48bcc0c5
-reviewed_at: 2026-12-24
+method_commit: 799fd17da2f4b361b92ddfc3db9b3392fcba9108
+reviewed_at: 2026-12-30
 status: aligned
 ---
 
@@ -21,8 +21,8 @@ through the `method/` symlink, without a tag.
   decision record. The number is derived from the file name, so it needs
   no facet; a node without a number would be a concept or a reference.
 - **Lifecycle as maturity.** `status: proposed | accepted | superseded`
-  stands in for `stato`, declared in `o3/kb_tools.toml` with the
-  `Connections` footer label (`kb/node.md`, method `dff7f2f`). A record
+  stands in for the canon's `status: draft | mature`, declared in
+  `o3/kb_tools.toml` with the `Connections` footer label (`kb/node.md`, method `dff7f2f`). A record
   is refined in place; a new record supersedes it only when the choice
   itself changes.
 - **The sheets are prescriptions.** `o3/customizations.md` and
@@ -40,7 +40,7 @@ through the `method/` symlink, without a tag.
 
 ## Verdict
 
-Aligned with the canon at the marker (`main` at `cb8a1cc`), with the
+Aligned with the canon at the marker (`main` at `799fd17`), with the
 adaptations above. The view's accent is assigned by `nixos`, the
 coordinator on luna; `ACCENT` in `o3/view/project.py` is its fallback copy.
 
