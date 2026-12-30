@@ -142,7 +142,8 @@ Scored against the [watchlist](../i2/watchlist.md), November 2026:
   disk and of the PCIe links (`nvme_core.default_ps_max_latency_us=0`,
   `pcie_aspm=off`), and has had no error and no hang since (**declared**,
   home configuration repository, commit 1ce69a0 and hardware inventory;
-  the options in use **measured** on `luna`, 2026-12-29). They may raise
+  **measured** on `luna`, 2026-12-30: the options in use, and no PCIe or
+  NVMe error in the kernel log since then, over four boots). They may raise
   the idle power, so its measure states them. With another disk they are
   tried off; if the errors return, the disk is reseated, then replaced in
   the free slot.

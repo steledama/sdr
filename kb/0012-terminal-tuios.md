@@ -191,13 +191,14 @@ them, TUIOS 0.13.3 stays well ahead of herdr.
   0.13.3 is still the latest release (2026-11-16; read on 2026-12-29), so
   the home `nixos` builds TUIOS from a commit of main that has them
   (`nixos` `c91fdab`, 2026-12-13); that build still calls itself 0.13.3.
-  - On `luna` the command is there and `tuios hosts` shows `game-win` as
-    `disconnected` (**measured**, 2026-12-29). The state lives in the
-    daemon's state folder, not in the configuration, so it works with the
-    read-only files Nix installs, and it survives a restart
-    (**declared**, `tuios hosts disconnect --help`).
-  - Still to try: from deck, disconnect and connect svezia, and restart
-    the daemon in between. *[to verify]*
+  - On `luna` the command is there. The state lives in the daemon's state
+    folder, not in the configuration, so it works with the read-only files
+    Nix installs, and it survives a restart: `deck` and `game-win`,
+    disconnected before the daemon restarted on 2026-12-29, are still
+    `disconnected` the day after (**measured**, `hosts-state.json` older
+    than the daemon, `tuios hosts`).
+  - From deck, disconnecting svezia and connecting it again works
+    (**measured** by the custodian, reported on 2026-12-30).
   - Where the plain release runs, the way around is to comment out `addr`
     in the host's `[hosts.NAME]` table and run `tuios config apply` from a
     terminal outside TUIOS (**measured** by the home nixos session).

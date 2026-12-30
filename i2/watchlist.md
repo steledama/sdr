@@ -98,7 +98,8 @@ them.
 ## Laptops
 
 - **CHUWI MiniBook X** (Intel N150, 10.5" convertible)
-  - Daily use as a docked laptop, media player in bed and always-on server
+  - Daily use as a docked laptop and media player in bed, and as the
+    always-on server until the K17 took that role in December 2026
     (**measured**). Bought after Riccardo Palombo's review (see Sources).
   - About $379 with 16 GB (**declared**).
   - Verdict: still the best buy for small and portable.
