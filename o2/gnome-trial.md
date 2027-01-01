@@ -36,10 +36,16 @@ The data left out of the last column are 1015 MiB of Tesseract languages,
 which come with COSMIC's Document Reader, and 645 MiB of MBROLA voices,
 which come with speech-dispatcher in both. On disk GNOME is not the heavier.
 
-**Memory, one side only**: the processes of the COSMIC session take about
-690 MiB of PSS (**measured** on `luna`, 2027-01-01, session open for 45
-minutes, Xwayland included). It is provisional: the comparison needs both
-sessions just after login.
+**Memory, open**. A first figure for COSMIC, about 690 MiB of PSS, is
+discarded: processes were picked by name, which missed the three desktop
+portals and the processes of root, and Chromium was open, which lowers the
+PSS of shared libraries. Picking by name cannot be repeated for GNOME.
+
+**One system with both desktops** evaluates with `cosmic-greeter` and offers
+both sessions, but turns Bluetooth back on (**measured**, evaluation of
+`nixos` 66ae505, not built, 2027-01-01). Two things to settle in GNOME 51,
+read in its code and schemas: it locks the screen only if GDM answers, and
+it suspends after 15 minutes, on mains power too.
 
 **Shortcuts** (**measured**, the schemas of GNOME 51): half screen is
 Super+Left and Super+Right, maximize Super+Up, next application Alt+Tab, next
@@ -56,18 +62,29 @@ change, so this weighs in the verdict.
 
 1. **A few days in COSMIC without tiling** (Super+Y), the custodian noting
    each time it is missed and for which layout.
-2. **GNOME as a separate boot entry on `luna`**, prepared by the home
-   `nixos` and asked of its session on 2027-01-01. COSMIC stays the default,
-   untouched. Each passage is a reboot, with a short stop of the services.
-3. **Memory in both sessions**: after a fresh login with no application
-   open, after the same wait, then with the same applications. Sum of PSS of
-   the session's processes, and the system's available memory.
+2. **GNOME beside COSMIC in the same system**, chosen at login, with
+   `cosmic-greeter` unchanged: proposed by the home `nixos`, which prepares
+   it with the custodian. It replaces the separate boot entry asked for
+   first, which returns only if living together costs nearly as much memory
+   as the difference between the two. On `luna`, a server, GNOME's suspend
+   is off before the first login.
+3. **Memory, on `luna` only**, with one script: COSMIC before GNOME is
+   installed, then COSMIC and GNOME with both installed. Each reading comes
+   after a reboot, since lingering keeps user processes alive, a login and
+   five minutes with no application open; two or three readings per case,
+   same monitor and resolution, GNOME's first login discarded. The script,
+   run as root, sums the PSS of all processes by cgroup, with the fixed
+   services apart, and reads `MemAvailable`, since PSS may not see the
+   memory of the integrated GPU.
 4. **Days of work in GNOME without extensions**, the custodian's notes on
    windows, keys and horizontal workspaces. V-Shell only if they weigh, and
    only after the memory measure.
+5. **`deck` and `game`**, for use and not for measures, once the screen lock
+   is settled: GDM for both desktops is the candidate, if COSMIC still
+   locks under it.
 
 ## Completion criterion
 
 0005 carries the measures and is confirmed, or a new record supersedes it.
 If COSMIC stays, GNOME's alternative says it was tried again and why it was
-dropped, and the boot entry leaves `nixos`.
+dropped, and GNOME leaves `nixos`.
