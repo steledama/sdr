@@ -57,11 +57,12 @@ the login of the same boot gave 830 MiB, with 136 MiB of system services.
 The quick reading does not see those, so GDM is not counted. Chromium had
 been open in the GNOME session and was closed shortly before.
 
-**GNOME alone with GDM** is what runs on `luna` (`nixos` acaa39a): the
-custodian chose a full trial, without COSMIC beside it, on all three hosts.
-The way back is the previous generation, or reverting that commit. `deck`
-and `game` are configured but not built or activated yet (**declared**, the
-`nixos` session, 2027-01-01). GNOME 51 locks the screen only if GDM answers
+**GNOME alone with GDM** is what runs on `luna`, `deck` and `game` (`nixos`
+acaa39a): the custodian chose a full trial, without COSMIC beside it, on all
+three hosts. `luna` changed on 2027-01-01, the other two on 2027-01-02
+(**measured**, GNOME's session and GDM run on all three, no failed unit on
+`deck` and `game`). The way back is the previous generation, or
+reverting that commit. GNOME 51 locks the screen only if GDM answers
 (read in its code): under GDM, Super+L locks it on `luna` (**measured**, the
 custodian's test, 2027-01-01).
 
@@ -141,8 +142,8 @@ end of a serious trial (the custodian, 2027-01-01).
 1. **Days of work in GNOME without extensions**, the custodian's notes on
    windows, keys and horizontal workspaces, and on each time COSMIC's tiling
    is missed and for which layout. V-Shell only if the workspaces weigh.
-2. **`deck` and `game`**, for use and not for measures: built and activated
-   from `nixos` when they can be reached.
+2. **Use on `deck` and `game`** too, the custodian's notes on what differs
+   from `luna`: touch, rotation and battery on `deck`, NVIDIA on `game`.
 3. **Memory again only if it is in doubt**, with
    [session-memory.py](session-memory.py) and its quick reading, browser and
    other applications closed. An indicative figure is enough, since memory is
