@@ -5,10 +5,16 @@ One reading, after a reboot and a login, with no application open:
 
     sudo "$(command -v python3)" o2/session-memory.py <label>
 
-Start it from a TUIOS pane, then close the terminal window at once: TUIOS
-keeps the script running. It waits until five minutes after the login, takes
-three samples ten seconds apart and appends the median to
-~/gnome-trial-memory.jsonl.
+It goes on by itself as a system service, so the terminal is closed at once,
+in any way. It waits until five minutes after the login, takes three samples
+ten seconds apart and appends the median to ~/gnome-trial-memory.jsonl. Its
+messages are in `journalctl -u session-memory`.
+
+    python3 o2/session-memory.py --quick <label>
+
+An indicative reading, taken at once from an open terminal: no root, no
+wait, no reboot. foot and the TUIOS client count as fixed. Without root the
+system services are not seen, so compare «desktop» with «desktop».
 
     python3 o2/session-memory.py --table     the readings so far
     python3 o2/session-memory.py --test      try it now: no root, no wait,
@@ -37,6 +43,7 @@ MIB = 1024  # /proc counts in KiB
 # Always on, whatever the desktop: counted apart.
 FIXED = re.compile(r"^(tuios|rclone-mount|syncthing|amuled|presentazione|pressione-)")
 # An application left open spoils the reading.
+TERMINAL = {"foot", "tuios"}
 APPS = re.compile(r"chrom|firefox|^foot$|nautilus|cosmic-(files|edit|settings|player)$")
 
 
@@ -93,7 +100,7 @@ def group_of(cgroup, session):
     return ("other" if "user.slice" in parts else "system"), unit
 
 
-def sample(session, skip):
+def sample(session, skip, quick=False):
     groups, units = defaultdict(int), defaultdict(int)
     gpu, apps, unreadable = {}, set(), 0
     for proc in Path("/proc").iterdir():
@@ -106,10 +113,12 @@ def sample(session, skip):
         if not pss:
             unreadable += 1
             continue
-        groups[group] += int(pss[1])
-        units[f"{group}  {unit}"] += int(pss[1])
         # A wrapped program is called .name-wrapped, cut at 15 characters.
         name = re.sub(r"^\.|-w(r(a(p(p(ed?)?)?)?)?)?$", "", read(proc / "comm").strip())
+        if quick and name in TERMINAL:
+            group, unit = "fixed", name
+        groups[group] += int(pss[1])
+        units[f"{group}  {unit}"] += int(pss[1])
         if group == "desktop" and APPS.search(name):
             apps.add(name)
         # Graphics memory: one client can hold several descriptors.
@@ -134,6 +143,17 @@ def sample(session, skip):
         "used": (mem["MemTotal"] - mem["MemAvailable"]) / MIB,
         "swap": (mem["SwapTotal"] - mem["SwapFree"]) / MIB,
     }, units, apps, unreadable
+
+
+def detach(user, label):
+    """Go on as a system service, which no closed pane or window stops."""
+    done = subprocess.run([
+        "systemd-run", "--quiet", "--collect", "--unit=session-memory",
+        f"--setenv=SUDO_USER={user}", f"--setenv=PATH={os.environ['PATH']}",
+        sys.executable, "-u", os.path.abspath(__file__), "--detached", label,
+    ])
+    if done.returncode:
+        sys.exit("Not started: is another reading already running?")
 
 
 def table(path):
@@ -162,6 +182,8 @@ def main():
     ap.add_argument("label", nargs="?", help="cosmic-alone, or both-installed")
     ap.add_argument("--table", action="store_true")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--detached", action="store_true", help=argparse.SUPPRESS)
     args = ap.parse_args()
 
     user = os.environ.get("SUDO_USER") or pwd.getpwuid(os.getuid()).pw_name
@@ -169,19 +191,26 @@ def main():
     out = Path(who.pw_dir) / "gnome-trial-memory.jsonl"
     if args.table:
         return table(out)
-    if not args.test and (os.geteuid() != 0 or not args.label):
+    if args.quick and not args.label:
+        ap.error("--quick needs a label")
+    if not (args.test or args.quick) and (os.geteuid() != 0 or not args.label):
         ap.error("a reading needs a label and sudo; to try the script, --test")
 
     session, warnings = seat_session(), []
+    if not (args.test or args.quick or args.detached):
+        detach(user, args.label)
+        ready = max(0, session["login"] + WAIT - time.monotonic()) + SAMPLES * PAUSE
+        return print(f"Started. Close this terminal now; reading done in {ready / 60:.0f} "
+                     "minutes or so, then see --table.")
     boot = read("/proc/sys/kernel/random/boot_id").strip()
-    if not args.test:
+    if args.detached:
         if boot in read(out):
             warnings.append("second reading of this boot")
         left = session["login"] + WAIT - time.monotonic()
         if left < -LATE:
             warnings.append(f"late: {WAIT - left:.0f} s after the login")
         if left > 0:
-            print(f"{session['desktop']}: reading in {left:.0f} s. Close the terminal window now.")
+            print(f"{session['desktop']}: reading in {left:.0f} s.")
             time.sleep(left)
         # The session may have changed during the wait.
         if seat_session()["id"] != session["id"]:
@@ -191,19 +220,19 @@ def main():
     for n in range(1 if args.test else SAMPLES):
         if n:
             time.sleep(PAUSE)
-        samples.append(sample(session, skip))
+        samples.append(sample(session, skip, args.quick))
     mib = {k: round(statistics.median(s[0][k] for s in samples), 1) for k in samples[0][0]}
     _, units, apps, unreadable = samples[-1]
     if apps := set().union(*(s[2] for s in samples)):
         warnings.append("open: " + ", ".join(sorted(apps)))
     if mib["swap"] > 1:
         warnings.append(f"swap in use: {mib['swap']:.0f} MiB")
-    if unreadable:
+    if unreadable and not args.quick:
         warnings.append(f"{unreadable} processes not readable")
 
     result = {
         "when": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        "label": args.label or "test",
+        "label": (args.label or "test") + (", quick" if args.quick else ""),
         "session": session["desktop"],
         "after_login_s": round(time.monotonic() - session["login"]),
         "boot": boot,
@@ -226,7 +255,8 @@ def main():
         return print("Test: nothing written.")
     with out.open("a") as f:
         f.write(json.dumps(result) + "\n")
-    os.chown(out, who.pw_uid, who.pw_gid)
+    if os.geteuid() == 0:
+        os.chown(out, who.pw_uid, who.pw_gid)
     print(f"Added to {out}")
 
 

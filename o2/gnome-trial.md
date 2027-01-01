@@ -36,10 +36,13 @@ The data left out of the last column are 1015 MiB of Tesseract languages,
 which come with COSMIC's Document Reader, and 645 MiB of MBROLA voices,
 which come with speech-dispatcher in both. On disk GNOME is not the heavier.
 
-**Memory, open**. A first figure for COSMIC, about 690 MiB of PSS, is
-discarded: processes were picked by name, which missed the three desktop
-portals and the processes of root, and Chromium was open, which lowers the
-PSS of shared libraries. Picking by name cannot be repeated for GNOME.
+**Memory, COSMIC alone**: the session takes 830 MiB of PSS, portals and
+audio included, the system services 136 MiB (**measured** on `luna`,
+2027-01-01, as root, five minutes after the login, no application open). A
+quick reading 42 minutes later in the same boot, without root and with the
+terminal open but counted apart, gives 832 MiB. One reading of each kind, so
+the spread between boots is not known. GNOME is still to be measured. An
+earlier figure of 690 MiB is discarded: it missed the portals.
 
 **One system with both desktops** evaluates with `cosmic-greeter` and offers
 both sessions, but turns Bluetooth back on (**measured**, evaluation of
@@ -68,15 +71,14 @@ change, so this weighs in the verdict.
    first, which returns only if living together costs nearly as much memory
    as the difference between the two. On `luna`, a server, GNOME's suspend
    is off before the first login.
-3. **Memory, on `luna` only**, with one script,
-   [session-memory.py](session-memory.py): COSMIC before GNOME is
-   installed, then COSMIC and GNOME with both installed. Each reading comes
-   after a reboot, since lingering keeps user processes alive, a login and
-   five minutes with no application open; two or three readings per case,
-   same monitor and resolution, GNOME's first login discarded. The script,
-   run as root, sums the PSS of all processes by cgroup, with the fixed
-   services apart, and reads `MemAvailable`, since PSS may not see the
-   memory of the integrated GPU.
+3. **Memory, on `luna` only**, with
+   [session-memory.py](session-memory.py) and its quick reading, taken by
+   the agent a few minutes after the login, browser and other applications
+   closed. An indicative figure is enough, since memory is not what decides
+   (the custodian, 2027-01-01). GNOME and then COSMIC again, both
+   installed: the second against 830 MiB gives the cost of living together.
+   Going from one to the other is a logout; a reboot only if processes of the
+   other desktop remain. GNOME alone is measured only if that cost is large.
 4. **Days of work in GNOME without extensions**, the custodian's notes on
    windows, keys and horizontal workspaces. V-Shell only if they weigh, and
    only after the memory measure.
