@@ -98,6 +98,18 @@ end of a serious trial (the custodian, 2027-01-01).
   Asked of `nixos` the same day, to be declared for the three hosts: these
   two, Ctrl+Super+Left and Right to change workspace beside the keys of
   today, Super+D to show the desktop, Super+I for the settings.
+  They all work (**measured**, the custodian's test on `luna`, 2027-01-02).
+- **Fewer keys of our own** (2027-01-02): file manager, browser and terminal
+  are in this order in the dash, opened with Super+1, 2 and 3, as Windows
+  does with its taskbar. Super+Enter and Super+B go at once, so that the
+  hand learns the numbers; asked of `nixos` the same day, with the order of
+  the dash for the three hosts. Super+E stays: it works on any Windows,
+  whatever the order of its taskbar.
+- **Super+L also turns the monitor off** (**measured**, the custodian on
+  `luna`, 2027-01-02). So Super+Shift+O and `wlopm`
+  ([0008](../kb/0008-keyboard-shortcuts.md)) are not needed in GNOME: one
+  customization less, and `nixos` was asked the same day to remove `wlopm`.
+  The difference is that coming back asks for the password.
 - **First impression: positive** (2027-01-01). Two advantages, the
   familiarity with Windows and the measures that deny «elephantine», seem to
   outweigh what is lost.
