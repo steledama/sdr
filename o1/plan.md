@@ -6,14 +6,16 @@ cycle: runtime
 
 ## Direction
 
-The records are in place and the setup is in daily use. What is left is
-one measure the records still owe, the K17's, on hold until there is a
-working power meter. New work enters only with a real need.
+The records are in place and the setup is in daily use. The desktop is
+put to the test again: GNOME is tried against COSMIC, on measures. The
+K17's measure stays on hold until there is a working power meter. New work
+enters only with a real need.
 
 ## Tasks
 
 | Cycle   | Obj. | Task                                          | Dep. |
 | ------- | ---- | --------------------------------------------- | ---- |
+| runtime | 1    | GNOME trial                                   | —    |
 | runtime | 1    | Measure the K17 on Linux                      | p1   |
 
 - `p1`: [0009](../kb/0009-home-server-k17.md), the points marked to verify:
