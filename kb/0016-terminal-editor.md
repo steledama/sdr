@@ -258,8 +258,9 @@ editor.
   service that loads the home's variables: in the panes `EDITOR` was
   `nano` and `VISUAL` was missing. Since 2026-12-29 `tuios-web` waits for
   the daemon (`nixos` commit 7c19644), and after the switch every pane
-  has `vim` in both (**measured**, 2026-12-29). A cold boot is still to be
-  checked.
+  has `vim` in both (**measured**, 2026-12-29). It holds after a boot too:
+  the daemon and the panes' shells, started at boot, have `vim` in both
+  (**measured** on `luna`, 2027-01-01).
 - The work configuration follows, or declares where it diverges.
 
 ## Revisit when
