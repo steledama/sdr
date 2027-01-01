@@ -67,7 +67,7 @@ custodian's test, 2027-01-01).
 
 **Shortcuts** (**measured**, the schemas of GNOME 51): half screen is
 Super+Left and Super+Right, maximize Super+Up, next application Alt+Tab, next
-workspace Super+Alt+Left and Right, close Alt+F4. There is no default key
+workspace Super+Alt or Ctrl+Alt with Left and Right, close Alt+F4. There is no default key
 for focus by direction.
 
 **Workspaces** are horizontal in GNOME 51 and no setting of Mutter's was
@@ -75,6 +75,46 @@ found to change it; the shell's code still handles vertical ones, and the
 extension V-Shell, in nixpkgs for 49 to 51, offers them (**declared**, its
 description). 0005 holds vertical workspaces as a choice that must not
 change, so this weighs in the verdict.
+
+## The custodian's notes
+
+Pros and cons are gathered here as they come; the choice is made only at the
+end of a serious trial (the custodian, 2027-01-01).
+
+- **Continuity with Windows is an advantage of GNOME over COSMIC**
+  (2027-01-01). Work, and life in general, often lead back to a Windows
+  machine, and muscle memory that holds on both is worth having:
+  - horizontal workspaces, changed with Ctrl+Alt+Left and Right. Windows lays
+    its desktops out the same way, with Ctrl+Super in place of Ctrl+Alt;
+  - a window closed with Alt+F4, which is Super+Q in COSMIC;
+  - maximize and restore with Super+Up and Down, half screen with Super+Left
+    and Right. In COSMIC Super with the arrows moves the focus.
+
+  On the other side of the scale, 0005 holds vertical workspaces for the
+  scarce height and for keys that match the movement.
+- **Worth going further and giving GNOME the keys of Windows 11**, after
+  trying its virtual desktops on `game` (2027-01-01). Set by hand on `luna`:
+  Super+E opens the file manager, as in Windows, and Super+B the browser.
+  Asked of `nixos` the same day, to be declared for the three hosts: these
+  two, Ctrl+Super+Left and Right to change workspace beside the keys of
+  today, Super+D to show the desktop, Super+I for the settings.
+- **First impression: positive** (2027-01-01). Two advantages, the
+  familiarity with Windows and the measures that deny «elephantine», seem to
+  outweigh what is lost.
+- **The missing tiling weighs less than expected** (2027-01-01). COSMIC's is
+  not in niri's manner, and it was used only to split the 21:9 in two side by
+  side, which GNOME's shortcuts do well. The rest of the work goes through
+  workspaces, and TUIOS has its own tiling, with a layout in niri's manner
+  too.
+- **Against GNOME** (2027-01-01): vertical scrolling of the workspaces is
+  still held better, above all on a 21:9, and Super+Q more comfortable and
+  natural than Alt+F4. Having them in GNOME has a cost to weigh:
+  customization, and muscle memory betrayed on Windows, which turns hostile.
+  Both stay out of the trial: if the choice goes to GNOME, it is for having
+  almost everything by default, few customizations, and at home the muscle
+  memory that standard Windows, met everywhere, asks for.
+- **The dash is not missed**: GNOME shows it only in the overview, also with
+  no window open (2027-01-01).
 
 ## Steps
 
