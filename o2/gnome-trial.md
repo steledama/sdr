@@ -110,6 +110,14 @@ end of a serious trial (the custodian, 2027-01-01).
   ([0008](../kb/0008-keyboard-shortcuts.md)) are not needed in GNOME: one
   customization less, and `nixos` was asked the same day to remove `wlopm`.
   The difference is that coming back asks for the password.
+- **Alt+Tab by window, as in Windows** (2027-01-02): GNOME's Alt+Tab goes by
+  application, so two windows of the browser are one entry, and Super+1 to 9
+  do not go through them either (read in the code of GNOME 51). Asked of
+  `nixos` the same day, for the three hosts: Alt+Tab on the windows, with
+  Super+Tab left on the applications. Alt+Tab works (**measured**, the
+  custodian's test on `luna`, 2027-01-02). Nothing is lost, and one key more
+  behaves the same on both systems. A new window needs no key of ours:
+  Ctrl+N does it in the browser and in the file manager.
 - **First impression: positive** (2027-01-01). Two advantages, the
   familiarity with Windows and the measures that deny «elephantine», seem to
   outweigh what is lost.
