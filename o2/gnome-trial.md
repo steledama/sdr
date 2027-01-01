@@ -68,7 +68,8 @@ change, so this weighs in the verdict.
    first, which returns only if living together costs nearly as much memory
    as the difference between the two. On `luna`, a server, GNOME's suspend
    is off before the first login.
-3. **Memory, on `luna` only**, with one script: COSMIC before GNOME is
+3. **Memory, on `luna` only**, with one script,
+   [session-memory.py](session-memory.py): COSMIC before GNOME is
    installed, then COSMIC and GNOME with both installed. Each reading comes
    after a reboot, since lingering keeps user processes alive, a login and
    five minutes with no application open; two or three readings per case,
