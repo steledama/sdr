@@ -44,7 +44,7 @@ MIB = 1024  # /proc counts in KiB
 FIXED = re.compile(r"^(tuios|rclone-mount|syncthing|amuled|presentazione|pressione-)")
 # An application left open spoils the reading.
 TERMINAL = {"foot", "tuios"}
-APPS = re.compile(r"chrom|firefox|^foot$|nautilus|cosmic-(files|edit|settings|player)$")
+APPS = re.compile(r"chrom|firefox|^foot$|nautilus|^gnome-control|cosmic-(files|edit|settings|player)$")
 
 
 def read(path):
@@ -52,6 +52,15 @@ def read(path):
         return Path(path).read_text(errors="replace")
     except OSError:
         return ""
+
+
+def running_desktop():
+    """The desktop by its compositor: under GDM, loginctl leaves it empty."""
+    names = {read(p).strip().strip(".") for p in Path("/proc").glob("[0-9]*/comm")}
+    for start, desktop in (("gnome-shell", "GNOME"), ("cosmic-comp", "COSMIC")):
+        if any(n.startswith(start) for n in names):
+            return desktop
+    return "?"
 
 
 def seat_session():
@@ -70,7 +79,7 @@ def seat_session():
             return {
                 "id": s["Id"],
                 "uid": int(s["User"]),
-                "desktop": s.get("Desktop") or "?",
+                "desktop": s.get("Desktop") or running_desktop(),
                 "login": int(s["TimestampMonotonic"]) / 1e6,
             }
     sys.exit("No graphical session found: log in to the desktop first.")
@@ -179,7 +188,7 @@ def table(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("label", nargs="?", help="cosmic-alone, or both-installed")
+    ap.add_argument("label", nargs="?", help="cosmic-alone, or gnome-alone")
     ap.add_argument("--table", action="store_true")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--quick", action="store_true")
