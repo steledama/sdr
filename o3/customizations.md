@@ -97,16 +97,16 @@ those of the interface.
 | --- | ---- | ----- | ------ |
 | Widevine: package override and unfree exception | D | NixOS configuration | [0013](../kb/0013-chromium.md) |
 | Allow Chromium sign-in («Consenti l'accesso a Chromium»): off | M | Settings | [0013](../kb/0013-chromium.md) |
-| Offer to save passwords and passkeys («Chiedi di salvare password e passkey»), Sign in automatically («Accedi automaticamente»), Automatically create a passkey («Crea automaticamente una passkey per accedere più velocemente»): off | M | Settings, password manager | [0013](../kb/0013-chromium.md) |
+| Offer to save passwords and passkeys («Chiedi di salvare password e passkey»), Sign in automatically («Accedi automaticamente»): off; the automatic passkeys then disappear from the page | M | Settings, password manager | [0013](../kb/0013-chromium.md) |
 | Save and fill addresses («Salva e compila gli indirizzi»), Save and fill payment methods («Salva e compila i metodi di pagamento»), Allow sites to check if you have payment methods saved («Consenti ai siti di controllare se hai metodi di pagamento salvati»): off | M | Settings, autofill | [0013](../kb/0013-chromium.md) |
-| Improve search suggestions («Migliora i suggerimenti di ricerca»): off | M | Settings | [0013](../kb/0013-chromium.md) |
+| Improve search suggestions («Migliora i suggerimenti di ricerca»): off | M | Settings, Google services («Servizi Google») | [0013](../kb/0013-chromium.md) |
 | Telemetry off, checked; Help improve security on the web for everyone («Contribuisci ad aumentare la sicurezza sul web per tutti gli utenti»): off | M | Settings, privacy | [0013](../kb/0013-chromium.md) |
-| Don't allow sites to send notifications («Non consentire ai siti di inviare notifiche»), with an exception for a site that needs them | M | Settings, site settings | [0013](../kb/0013-chromium.md) |
+| Don't allow sites to send notifications («Non consentire ai siti di inviare notifiche»), with an exception for a site that needs them | M | `chrome://settings/content/notifications` | [0013](../kb/0013-chromium.md) |
 | On startup, Continue where you left off («Continua dal punto in cui avevi interrotto») | M | Settings, on startup | [0013](../kb/0013-chromium.md) |
 | Ask where to save each file before downloading («Chiedi dove salvare il file prima di scaricarlo»): on | M | Settings, downloads | [0013](../kb/0013-chromium.md) |
 | Bookmarks bar always shown («Mostra barra dei preferiti»), without tab groups («Mostra gruppi di schede nella barra dei preferiti») | M | Settings, appearance | [0013](../kb/0013-chromium.md) |
-| Toolbar: Home, Forward, split view, new Incognito window, History and Downloads on, the other buttons off; tab search button shown; Bitwarden, then Floccus pinned | M | Customize your toolbar; Settings, appearance; extensions menu | [0013](../kb/0013-chromium.md) |
-| Colors: grey for the personal profile, blue `#1565c0` for the work one; mode: Device («Dispositivo») | M | Customize panel | [0013](../kb/0013-chromium.md) |
+| Toolbar: Home, Forward and split view on; new Incognito window, History and Downloads on, in this order; the other buttons off; Bitwarden, then Floccus pinned | M | Customize your toolbar; extensions menu | [0013](../kb/0013-chromium.md) |
+| Colors: grey for the personal profile, blue `#8cabe4`, the first color after the grey, for the work one; mode: Device («Dispositivo») | M | Customize panel | [0013](../kb/0013-chromium.md) |
 | Bitwarden extension, signed in to the home or work vault | M | Extension | [0010](../kb/0010-secrets-bitwarden.md) |
 | Floccus syncs the bookmarks through Google Drive; browser sync off | M | Extension | [0014](../kb/0014-bookmarks-floccus.md) |
 

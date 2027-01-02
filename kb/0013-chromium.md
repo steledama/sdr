@@ -91,8 +91,9 @@ is in the [customizations](../o3/customizations.md). Its reasons:
   proves to need them.
 - **Continuity.** The browser opens where it was left, and asks where each
   download goes.
-- **The same toolbar**, so the hand finds the same button everywhere. The
-  bookmarks bar is always shown.
+- **The same toolbar, in the same order**, so the hand finds the same button
+  in the same place everywhere (the custodian, 2027-01-02). The bookmarks bar
+  is always shown.
 - **A color for each profile**, grey for the personal one and blue for the
   work one: a signifier of which identity is in front, before acting in the
   wrong one ([0000](0000-human-centered-design.md)). Light or dark follows
@@ -100,9 +101,12 @@ is in the [customizations](../o3/customizations.md). Its reasons:
 
 The settings were read from the six profiles at home (**measured** by the
 `nixos` session, Chromium 159, 2027-01-02). The names come from the
-interface's own texts, and which name goes with which key is **derived**, to
-be confirmed the first time the list is used. What the profiles may hold by
-default, such as Google as the search engine and the languages, is left out.
+interface's own texts, and the list was corrected the same day, after the
+custodian went through it on those profiles. The switch for the automatic
+passkeys is not in it: Chromium hides it once the offer to save passwords is
+off (**measured** by the `nixos` session, in Chromium's resources). What the
+profiles hold by default is left out, such as Google as the search engine,
+the languages and the tab search button.
 
 ## Alternatives
 
