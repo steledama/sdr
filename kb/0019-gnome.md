@@ -42,7 +42,8 @@ possible** (the custodian, 2027-01-02).
   GNOME lists by itself what is connected, and switches when I choose. The
   rule is gone (`nixos` 031dc57), and after a new login the outputs are all
   there (**measured** on `luna`, the custodian and the `nixos` session,
-  2027-01-02). One HDMI output is active at a time, as before. It is the rule
+  2027-01-02). One limit: a single HDMI output is active at a time, and GNOME
+  changes it when I choose (**derived**, the `nixos` session). It is the rule
   of [0000](0000-human-centered-design.md) at work: the best customization is
   the one that is not needed.
 - **It feels more finished**, in this and in many other details
