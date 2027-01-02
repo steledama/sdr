@@ -213,6 +213,12 @@ from the system path.
 
 ## Consequences
 
+- **GNOME runs at work too**, on `norvegia` in place of COSMIC since
+  2027-01-02, with the home active and foot's dark title bar (**declared**,
+  the work NixOS session; GDM active, no failed unit and the Italian layout
+  **measured** over SSH the same day). It diverges on one point: on battery
+  it suspends after two hours, which the custodian confirmed. What needs the
+  graphical session is still to be tried at the desk.
 - The manual settings of the desktop go to zero: the panel, the PDF reader
   and the default browser were set by hand on each COSMIC host.
 - **The bar is at the top.** GNOME has no setting to move it, only
