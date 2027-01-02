@@ -213,13 +213,20 @@ channel between agents, is what decided.
 Listed beside the strengths, so that none is swept under the rug. With
 them, TUIOS 0.13.3 stays well ahead of herdr.
 
+- **The build in use is older than the latest release.** TUIOS 0.14.0 came out
+  on 2026-12-30 and fixes 23 security problems, three of them high
+  (**declared**, its
+  [release notes](https://github.com/Gaurav-Gosain/tuios/releases/tag/v0.14.0)).
+  At home runs a commit of main from before it, and nixpkgs is still at 0.13.3
+  (**measured**, 2027-01-02). The update belongs to the configurations; the
+  common file and the limits here are reread against 0.14.0 once it runs.
 - **Release 0.13.3 cannot detach a federated host and attach it again.**
   Asked upstream in
   [tuios#2804](https://github.com/Gaurav-Gosain/tuios/issues/2804) and
   solved by [tuios#3093](https://github.com/Gaurav-Gosain/tuios/pull/3093),
   merged on 2026-12-11: `tuios hosts disconnect|connect|mute|unmute NAME`,
   and the same on a right click on the machine in the rail (**declared**).
-  0.13.3 is still the latest release (2026-11-16; read on 2026-12-29), so
+  No release had them until 0.14.0, so
   the home `nixos` builds TUIOS from a commit of main that has them
   (`nixos` `c91fdab`, 2026-12-13); that build still calls itself 0.13.3.
   - On `luna` the command is there. The state lives in the daemon's state

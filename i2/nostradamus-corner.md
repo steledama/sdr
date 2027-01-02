@@ -60,7 +60,8 @@ The two sides, in one line each:
   single stack arrives from someone else, Rex closed, an open one on
   Linux.
 
-So bets 1 and 4 are shared, and bets 2 and 3 split the two sides.
+So bets 1 and 4 are shared, and bets 2 and 3 split the two sides. Bet 3 is
+closed, for the custodian.
 
 ### 1 — «Rex comes to Linux, closed» (OPEN ⏳)
 
@@ -80,16 +81,6 @@ held to drawing the terminal and nothing more.
 **Check**: foot's release notes up to 2027-12-31. Right if none of the
 features above appears.
 
-### 3 — «TUIOS does not become a window» (OPEN ⏳)
-
-**Made on 2026-12-05, by the agent; the custodian bets against it.**
-TUIOS stays a program that runs inside any
-terminal, locally and over SSH, and does not ship its own graphical
-emulator through 2027.
-
-**Check**: TUIOS releases up to 2027-12-31. Wrong if TUIOS ships a
-graphical terminal of its own, even as an option.
-
 ### 4 — «An open single stack on Linux» (OPEN ⏳)
 
 **Made on 2026-12-05, by the agent and the custodian.** By the end of 2027, an open-source app on Linux
@@ -101,4 +92,23 @@ grows one.
 
 ## Closed bets
 
-None yet.
+### 3 — «TUIOS does not become a window» (WRONG ❌, 2027-01-02)
+
+**Made on 2026-12-05, by the agent; the custodian bet against it, and won.**
+TUIOS stays a program that runs inside any
+terminal, locally and over SSH, and does not ship its own graphical
+emulator through 2027.
+
+**Check**: TUIOS releases up to 2027-12-31. Wrong if TUIOS ships a
+graphical terminal of its own, even as an option.
+
+**Outcome**: TUIOS 0.14.0 (2026-12-30) comes with an app for the phone that
+opens any session in «the full terminal», an early alpha with an APK for
+Android (**declared**, the
+[release notes](https://github.com/Gaurav-Gosain/tuios/releases/tag/v0.14.0)).
+By the letter of the check it is a graphical terminal of its own, and the
+custodian ruled so. It lasted less than a month.
+
+**What it taught**: the agent looked for the window on the desk, and it came
+from the phone, where no terminal was there to run inside. On the desk TUIOS
+still runs in foot.
