@@ -68,8 +68,42 @@ At work the server already ran Chromium, headless and without Widevine,
 to render PDFs for the management tools: the desktop browser now uses the
 same engine as the server (**declared**, by the work NixOS session).
 
-Telemetry is checked by hand in the settings of each profile, at home and
-at work.
+### A profile set up the same way everywhere
+
+*Kind:* manual, per profile: Chromium keeps these choices in each profile's
+own settings (see [0008](0008-keyboard-shortcuts.md) for the kinds).
+
+I keep two profiles, personal and work, on `luna`, `deck` and `game`, and
+both are set the same way, so that the browser is one wherever I sit (the
+custodian, 2027-01-02). On the work machines only the check of the telemetry
+is decided so far. The checklist for a new profile is in the
+[customizations](../o3/customizations.md). Its reasons:
+
+- **One place for each thing.** Passwords, passkeys, addresses and cards are
+  not Chromium's job: credentials live in Bitwarden
+  ([0010](0010-secrets-bitwarden.md)), and two managers that offer to save
+  would split them. Bookmarks live in Floccus
+  ([0014](0014-bookmarks-floccus.md)), so Chromium's own sign-in and sync stay
+  off.
+- **Less sent out.** Telemetry and the reports to Safe Browsing are off. So
+  are the search suggestions, which send to the search engine what is typed,
+  and sites cannot ask whether a payment method is saved.
+- **No interruptions.** Sites cannot send notifications, except one that
+  proves to need them.
+- **Continuity.** The browser opens where it was left, and asks where each
+  download goes.
+- **The same toolbar**, so the hand finds the same button everywhere. The
+  bookmarks bar is always shown.
+- **A color for each profile**, grey for the personal one and blue for the
+  work one: a signifier of which identity is in front, before acting in the
+  wrong one ([0000](0000-human-centered-design.md)). Light or dark follows
+  the system.
+
+The settings were read from the six profiles at home (**measured** by the
+`nixos` session, Chromium 159, 2027-01-02). The names come from the
+interface's own texts, and which name goes with which key is **derived**, to
+be confirmed the first time the list is used. What the profiles may hold by
+default, such as Google as the search engine and the languages, is left out.
 
 ## Alternatives
 
@@ -149,3 +183,5 @@ Connections:
 - [0010 — Secrets: Bitwarden](0010-secrets-bitwarden.md)
 - [0014 — Bookmarks: Floccus](0014-bookmarks-floccus.md)
 - [Intermittent browser paste on COSMIC](../i1/cosmic-browser-paste.md)
+- [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
+- [Customizations](../o3/customizations.md)

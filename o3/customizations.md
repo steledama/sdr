@@ -87,18 +87,31 @@ included, so it is not listed.
 | Clipboard over OSC 52, forced: `osc52_force_avail`, `osc52_disable_paste`, `packadd! osc52`, `clipmethod=osc52`, `clipboard=unnamedplus` | D | `vim-common.vim` | [0016](../kb/0016-terminal-editor.md) |
 | `EDITOR` and `VISUAL` are `vim`                              | D    | Home Manager                | [0016](../kb/0016-terminal-editor.md)    |
 
-## Chromium — 3 manual, 1 declared
+## Chromium — 13 manual, 1 declared
 
-| Customization                                                       | Kind | Where                     | Record                                          |
-| ------------------------------------------------------------------- | ---- | ------------------------- | ----------------------------------------------- |
-| Widevine: package override and unfree exception                     | D    | NixOS configuration       | [0013](../kb/0013-chromium.md)                  |
-| Telemetry off, checked                                              | M    | Chromium settings, per profile | [0013](../kb/0013-chromium.md)             |
-| Bitwarden extension, signed in to the home or work vault            | M    | Extension, per profile    | [0010](../kb/0010-secrets-bitwarden.md)         |
-| Floccus syncs the bookmarks through Google Drive; browser sync off  | M    | Extension, per profile    | [0014](../kb/0014-bookmarks-floccus.md)         |
+The manual lines are the checklist for a new profile, personal or work, to go
+through in order on each home host; the Italian names are those of the interface.
 
-Chromium's keys stay at their defaults. Firefox's two manual keys for split
-view and its declared telemetry policy left with Firefox
-([0007](../kb/0007-firefox.md)).
+| Customization | Kind | Where | Record |
+| --- | ---- | ----- | ------ |
+| Widevine: package override and unfree exception | D | NixOS configuration | [0013](../kb/0013-chromium.md) |
+| Allow Chromium sign-in («Consenti l'accesso a Chromium»): off | M | Settings | [0013](../kb/0013-chromium.md) |
+| Offer to save passwords and passkeys («Chiedi di salvare password e passkey»), Sign in automatically («Accedi automaticamente»), Automatically create a passkey («Crea automaticamente una passkey per accedere più velocemente»): off | M | Settings, password manager | [0013](../kb/0013-chromium.md) |
+| Save and fill addresses («Salva e compila gli indirizzi»), Save and fill payment methods («Salva e compila i metodi di pagamento»), Allow sites to check if you have payment methods saved («Consenti ai siti di controllare se hai metodi di pagamento salvati»): off | M | Settings, autofill | [0013](../kb/0013-chromium.md) |
+| Improve search suggestions («Migliora i suggerimenti di ricerca»): off | M | Settings | [0013](../kb/0013-chromium.md) |
+| Telemetry off, checked; Help improve security on the web for everyone («Contribuisci ad aumentare la sicurezza sul web per tutti gli utenti»): off | M | Settings, privacy | [0013](../kb/0013-chromium.md) |
+| Don't allow sites to send notifications («Non consentire ai siti di inviare notifiche»), with an exception for a site that needs them | M | Settings, site settings | [0013](../kb/0013-chromium.md) |
+| On startup, Continue where you left off («Continua dal punto in cui avevi interrotto») | M | Settings, on startup | [0013](../kb/0013-chromium.md) |
+| Ask where to save each file before downloading («Chiedi dove salvare il file prima di scaricarlo»): on | M | Settings, downloads | [0013](../kb/0013-chromium.md) |
+| Bookmarks bar always shown («Mostra barra dei preferiti»), without tab groups («Mostra gruppi di schede nella barra dei preferiti») | M | Settings, appearance | [0013](../kb/0013-chromium.md) |
+| Toolbar: Home, Forward, split view, new Incognito window, History and Downloads on, the other buttons off; tab search button shown; Bitwarden, then Floccus pinned | M | Customize your toolbar; Settings, appearance; extensions menu | [0013](../kb/0013-chromium.md) |
+| Colors: grey for the personal profile, blue `#1565c0` for the work one; mode: Device («Dispositivo») | M | Customize panel | [0013](../kb/0013-chromium.md) |
+| Bitwarden extension, signed in to the home or work vault | M | Extension | [0010](../kb/0010-secrets-bitwarden.md) |
+| Floccus syncs the bookmarks through Google Drive; browser sync off | M | Extension | [0014](../kb/0014-bookmarks-floccus.md) |
+
+Chromium's keys stay at their defaults, with Ctrl+Tab by recent use on trial
+([plan](../o1/plan.md)). Firefox's two manual keys for split view and its
+declared telemetry policy left with Firefox ([0007](../kb/0007-firefox.md)).
 
 ## WireGuard — 1, declared
 
@@ -108,4 +121,4 @@ view and its declared telemetry policy left with Firefox
 
 ## Totals
 
-3 manual, 24 declared.
+13 manual, 24 declared.

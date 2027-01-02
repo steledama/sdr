@@ -27,9 +27,8 @@ enters only with a real need.
   independent of the router; then the kWh of about a week. by: 2027-06
 - `p2`: some days of use, then the custodian's verdict. Chromium's option
   `browser.ctrl_tab_mru` sends Ctrl+Tab to the last tab used instead of the
-  next one. It is on in the custodian's two profiles on `game`, and is to be
-  extended to those on `luna` and `deck` (**declared**, the `nixos` session,
-  2027-01-02). For it: it behaves as Alt+Tab does between windows, in GNOME and
+  next one. It is on in the custodian's two profiles on `luna`, `deck` and
+  `game` (**measured** by the `nixos` session, 2027-01-02). For it: it behaves as Alt+Tab does between windows, in GNOME and
   in Windows. Against it: in TUIOS the same keys walk the workspaces in order,
   so the consistency that [0008](../kb/0008-keyboard-shortcuts.md) and
   [0000](../kb/0000-human-centered-design.md) describe is lost, and it is one
