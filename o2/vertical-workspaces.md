@@ -25,7 +25,7 @@ The custodian chose `game` on 2027-01-02: it has the 21:9
 greatest, and Windows beside it to compare. Asked of `nixos` the same day.
 
 Read in the code of V-Shell 125, which nixpkgs carries and which supports
-GNOME 51 (**measured**, its sources; not yet seen in use):
+GNOME 51 (**measured**, its sources):
 
 - **Installing it is not enough**: its default keeps the workspaces
   horizontal. The direction comes from the position of the thumbnails in the
@@ -41,6 +41,20 @@ GNOME 51 (**measured**, its sources; not yet seen in use):
 GNOME already binds Ctrl+Alt+Up and Down to the workspace above and below,
 and with Shift to sending the window there (**measured**, the active keys on
 `luna`, 2027-01-02).
+
+**In use on `game` since 2027-01-02** (`nixos` 675725a, the package in the
+home, no rebuild). The workspaces are vertical, Ctrl+Super+Up and Down change
+them, the animation moves vertically, and bar, dash, search and notifications
+are as before (**measured**, the custodian). The keys declared by `nixos` are intact, and the session's
+journal shows no error of the extension (**measured**, read over SSH the same
+day). Two limits (**declared**, the `nixos` session, read in the code): parts
+of the overview have no module to turn off, so its look can change beyond the
+direction; and Ctrl+Super+Left and Right, the gesture of Windows, should no
+longer change workspace.
+
+## The custodian's notes
+
+None yet: they are gathered here as they come.
 
 ## Setup
 
@@ -58,13 +72,12 @@ the settings are the user's, set by hand, and only the package is declared.
 
 ## Steps
 
-1. `nixos` prepares `game`, and the custodian checks at the login that the
-   workspaces are vertical and the rest of GNOME is as before.
-2. Some days of work, with the custodian's notes on: how the switch reads on
+1. Some days of work, with the custodian's notes on: how the switch reads on
    the wide screen, the keys, the hand's mistakes when it goes back to
    Windows, and anything the extension breaks or slows down.
-3. The verdict in 0019, by the custodian. If horizontal stays, `nixos`
-   removes the package and resets the keys set for the trial.
+2. The verdict in 0019, by the custodian. If horizontal stays, `nixos`
+   removes the package and resets the keys set for the trial; the procedure is
+   in its `kb/gnome-desktop.md`.
 
 ## Completion criterion
 
