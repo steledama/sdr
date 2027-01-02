@@ -73,11 +73,10 @@ same engine as the server (**declared**, by the work NixOS session).
 *Kind:* manual, per profile: Chromium keeps these choices in each profile's
 own settings (see [0008](0008-keyboard-shortcuts.md) for the kinds).
 
-I keep two profiles, personal and work, on `luna`, `deck` and `game`, and
-both are set the same way, so that the browser is one wherever I sit (the
-custodian, 2027-01-02). On the work machines only the check of the telemetry
-is decided so far. The checklist for a new profile is in the
-[customizations](../o3/customizations.md). Its reasons:
+I keep a personal and a work profile, and every profile is set the same way,
+on the home hosts and on the work machines, so that the browser is one
+wherever I sit (the custodian, 2027-01-02). The checklist for a new profile
+is in the [customizations](../o3/customizations.md). Its reasons:
 
 - **One place for each thing.** Passwords, passkeys, addresses and cards are
   not Chromium's job: credentials live in Bitwarden

@@ -90,7 +90,8 @@ included, so it is not listed.
 ## Chromium — 13 manual, 1 declared
 
 The manual lines are the checklist for a new profile, personal or work, to go
-through in order on each home host; the Italian names are those of the interface.
+through in order on every host, at home and at work; the Italian names are
+those of the interface.
 
 | Customization | Kind | Where | Record |
 | --- | ---- | ----- | ------ |
