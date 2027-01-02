@@ -123,8 +123,12 @@ at work.
   established, and the report does not change the browser choice.
 - **Widevine costs configuration.** On NixOS it needs a package override
   and an unfree exception, where Firefox downloaded it at runtime.
-- **The default browser** changes in the NixOS configuration, which named
-  Firefox ([0004](0004-nixos.md)).
+- **The default browser** is no longer declared, since 2027-01-02: the
+  choice belongs to Settings ([0004](0004-nixos.md)). On GNOME, Chromium
+  already opens HTML and https with no choice saved (**measured** on `luna`
+  and `deck` by the `nixos` session, 2027-01-02). On COSMIC, whose list names
+  another browser, it is chosen once in the Settings of each host
+  ([0005](0005-cosmic.md), Alternatives).
 
 ## Revisit when
 
@@ -139,6 +143,7 @@ Connections:
 - [0007 — Firefox](0007-firefox.md)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
+- [0005 — COSMIC desktop](0005-cosmic.md)
 - [0010 — Secrets: Bitwarden](0010-secrets-bitwarden.md)
 - [0014 — Bookmarks: Floccus](0014-bookmarks-floccus.md)
 - [Intermittent browser paste on COSMIC](../i1/cosmic-browser-paste.md)

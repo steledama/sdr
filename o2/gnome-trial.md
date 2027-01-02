@@ -84,6 +84,15 @@ GNOME's record, if it is written:
 The keys declared today, on the three hosts, are those of the notes below,
 and «Log Out» always shown in the menu (`nixos` 7a9a224).
 
+**Which application opens a file**: nothing is declared, and the choice
+stays in Settings. With no choice saved, PDF opens in Papers, PNG, WebP and
+TIFF in Loupe, HTML and https in Chromium (**measured** by the `nixos`
+session on `luna` and `deck`, 2027-01-02; `game` was off). One limit, accepted
+for now: in TUIOS panes `XDG_CURRENT_DESKTOP` is empty, so GNOME's list is not
+read, and with no choice saved PDF, PNG, JPEG and WebP go to Chromium and TIFF
+to NAPS2 (**measured** on `luna`, same session). A possible remedy is a
+default in the system module, which the user's choice would still override.
+
 **Shortcuts** (**measured**, the schemas of GNOME 51): half screen is
 Super+Left and Super+Right, maximize Super+Up, next application Alt+Tab, next
 workspace Super+Alt or Ctrl+Alt with Left and Right, close Alt+F4. There is no default key

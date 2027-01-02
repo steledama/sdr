@@ -118,9 +118,9 @@ in Alternatives.
 
 ### COSMIC's own applications
 
-*Kind:* default: they come with the desktop. Three adjustments are
-declared: the Media Player's codecs, the file associations, and COSMIC's
-terminal left out.
+*Kind:* default: they come with the desktop. Two adjustments are
+declared: the Media Player's codecs, and COSMIC's terminal left out. One is
+manual: the application that opens PDF files.
 
 COSMIC's own applications are the desk's everyday tools: Files, Text
 Editor, Viewer, Media Player, Document Reader, System Monitor and
@@ -141,13 +141,14 @@ the custodian). A Home Manager launcher, common to the three hosts, comes
 before the system's `cosmic-player` in the path and adds only the plugin's
 path (`nixos` commit 5eac905, `o3/modules/home/gui-apps.nix`).
 
-The second is the file associations. COSMIC's own list opens PDF and TIFF
-files with Evince, which is not installed (**measured** on `luna`,
-`cosmic-mimeapps.list`, 2026-12-30). Home Manager gives PDF to Document
-Reader, and TIFF, WebP and AVIF to Viewer (same file).
-
-The third is COSMIC's terminal, excluded from the system packages since
+The second is COSMIC's terminal, excluded from the system packages since
 the terminal is foot (`o3/modules/system/cosmic.nix`).
+
+The third is by hand. COSMIC's own list opens PDF and TIFF files with
+Evince, which is not installed (**measured** on `luna`,
+`cosmic-mimeapps.list`, 2026-12-30), so Document Reader is chosen for PDF
+once, in the Settings of each host. The file associations were declared
+until 2027-01-02 (see Alternatives).
 
 ### The application library: graphical applications only
 
@@ -265,6 +266,13 @@ suspend timings stay a rule of the `nixos` clients.
   terminal app that started from the library. Dropped for the generic
   rule above: one module instead of one entry per program, and a new
   package needs nothing.
+- **File associations declared in Home Manager** (until 2027-01-02): PDF
+  to Document Reader, TIFF, WebP and AVIF to Viewer, and the web to
+  Chromium, in a `mimeapps.list` imposed with `force`. Dropped (`nixos`
+  commit 8d4a7ce; the work configuration did the same, **declared**, the
+  custodian): the file was read-only, so it took the choice away from
+  Settings, against the fourth rule of [0004](0004-nixos.md), and it
+  corrected a list of COSMIC's that is not in use during the GNOME trial.
 - **`xdg-terminal-exec`** (until 2026-12-25): a system package
   registered to open entries with `Terminal=true` in foot. The launcher
   does not use it, and with the rule above no entry needs a terminal:
@@ -285,7 +293,8 @@ suspend timings stay a rule of the `nixos` clients.
   shortcuts, Super+Enter for foot and Super+Shift+O to turn the screen
   off, moved to the declared side, as defaults that Settings can override
   (see [0008](0008-keyboard-shortcuts.md)). What every host still repeats
-  by hand is the panel on the left with the workspace widget.
+  by hand is the panel on the left with the workspace widget, and the
+  choice of the browser and of the PDF reader.
 
 ## Revisit when
 
@@ -301,6 +310,6 @@ Connections:
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
+- [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
 - [0018 — Applications](0018-applications.md)
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
-- [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)

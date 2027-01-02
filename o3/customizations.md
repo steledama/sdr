@@ -18,7 +18,7 @@ Defaults are not listed, even those a record keeps on purpose, such as
 COSMIC's vertical workspaces ([0005](../kb/0005-cosmic.md)): they cost
 nothing.
 
-## COSMIC — 1 manual, 6 declared
+## COSMIC — 2 manual, 5 declared
 
 | Customization                                                          | Kind | Where                             | Record                                   |
 | ---------------------------------------------------------------------- | ---- | --------------------------------- | ---------------------------------------- |
@@ -27,7 +27,7 @@ nothing.
 | `Super + Shift + O` turns the screen off                               | D    | Home Manager, `share/cosmic`      | [0008](../kb/0008-keyboard-shortcuts.md) |
 | Application library: graphical apps only; terminal entries and entries without their program are hidden, and foot's Client and Server are removed from the system path | D | Home Manager, `~/.local/share/applications` | [0005](../kb/0005-cosmic.md) |
 | Media Player reads AC3 audio and XviD video: a launcher adds `gst-libav` | D | Home Manager, `cosmic-player` | [0005](../kb/0005-cosmic.md) |
-| PDF opens in Document Reader; TIFF, WebP and AVIF in Viewer | D | Home Manager, `mimeapps.list` | [0005](../kb/0005-cosmic.md) |
+| PDF opens in Document Reader | M | COSMIC Settings, default applications | [0005](../kb/0005-cosmic.md) |
 | COSMIC's terminal left out of the system packages | D | NixOS configuration | [0005](../kb/0005-cosmic.md) |
 
 The two shortcuts are COSMIC defaults in the Home Manager profile, next
@@ -83,12 +83,12 @@ included, so it is not listed.
 | Clipboard over OSC 52, forced: `osc52_force_avail`, `osc52_disable_paste`, `packadd! osc52`, `clipmethod=osc52`, `clipboard=unnamedplus` | D | `vim-common.vim` | [0016](../kb/0016-terminal-editor.md) |
 | `EDITOR` and `VISUAL` are `vim`                              | D    | Home Manager                | [0016](../kb/0016-terminal-editor.md)    |
 
-## Chromium — 3 manual, 2 declared
+## Chromium — 4 manual, 1 declared
 
 | Customization                                                       | Kind | Where                     | Record                                          |
 | ------------------------------------------------------------------- | ---- | ------------------------- | ----------------------------------------------- |
 | Widevine: package override and unfree exception                     | D    | NixOS configuration       | [0013](../kb/0013-chromium.md)                  |
-| Chromium as the default browser                                     | D    | NixOS configuration       | [0013](../kb/0013-chromium.md)                  |
+| Chromium as the default browser, on COSMIC; GNOME needs no choice   | M    | COSMIC Settings, default applications | [0013](../kb/0013-chromium.md)                  |
 | Telemetry off, checked                                              | M    | Chromium settings, per profile | [0013](../kb/0013-chromium.md)             |
 | Bitwarden extension, signed in to the home or work vault            | M    | Extension, per profile    | [0010](../kb/0010-secrets-bitwarden.md)         |
 | Floccus syncs the bookmarks through Google Drive; browser sync off  | M    | Extension, per profile    | [0014](../kb/0014-bookmarks-floccus.md)         |
@@ -105,4 +105,4 @@ view and its declared telemetry policy left with Firefox
 
 ## Totals
 
-4 manual, 21 declared.
+6 manual, 19 declared.
