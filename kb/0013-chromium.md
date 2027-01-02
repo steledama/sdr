@@ -180,13 +180,13 @@ the languages and the tab search button.
 
 Connections:
 
-- [0007 — Firefox](0007-firefox.md)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
+- [0010 — Secrets: Bitwarden](0010-secrets-bitwarden.md)
+- [0014 — Bookmarks: Floccus](0014-bookmarks-floccus.md)
+- [0007 — Firefox](0007-firefox.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
 - [0005 — COSMIC desktop](0005-cosmic.md)
 - [0019 — GNOME desktop](0019-gnome.md)
-- [0010 — Secrets: Bitwarden](0010-secrets-bitwarden.md)
-- [0014 — Bookmarks: Floccus](0014-bookmarks-floccus.md)
 - [Intermittent browser paste on COSMIC](../i1/cosmic-browser-paste.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [Customizations](../o3/customizations.md)

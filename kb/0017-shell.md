@@ -124,7 +124,9 @@ first look at the trial on `luna`, as Vim was
 - Typing loses fish's autosuggestions and highlighting; history search
   stays with fzf on `Ctrl + R`. The custodian noticed the missing
   highlighting and stays on bash all the same (**declared**, 2026-12-27).
-- `ngc` leaves no earlier generation to roll back to, of home or system.
+- `ngc` leaves no earlier generation to roll back to, of home or system: the
+  rollback of [0004](0004-nixos.md) holds until it is run. It stays radical
+  (the custodian, 2027-01-02).
 - TUIOS's Alt with the arrows costs less than it did: in fish `Alt + Left`
   and `Alt + Right` walked the directory history, while readline binds
   them to the jump by word, which `Ctrl + Left` and `Ctrl + Right` do too
@@ -148,4 +150,5 @@ Connections:
 - [0016 — Terminal text editor: Vim](0016-terminal-editor.md)
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
 - [0010 — Secrets: Bitwarden](0010-secrets-bitwarden.md)
+- [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
 - [Customizations](../o3/customizations.md)

@@ -56,10 +56,10 @@ paste separate from this report about local text paste.
 ## On recurrence
 
 Before trying the workaround, use dummy text and note the host, date,
-browser and COSMIC versions, native Wayland or XWayland if known, source
-application, destination (address bar or page), keyboard and menu results,
-COSMIC Text Editor paste result, MIME types from `wl-paste --list-types`,
-and whether CRD is active. Do not retain actual clipboard contents.
+browser version, desktop (GNOME or COSMIC) and its version, native Wayland
+or XWayland if known, source application, destination (address bar or page),
+keyboard and menu results, paste result in the desktop's text editor, MIME
+types from `wl-paste --list-types`, and whether CRD is active. Do not retain actual clipboard contents.
 
 If useful, try a separate browser instance with a temporary profile and no
 extensions, leaving the failing instance open. Note whether starting the

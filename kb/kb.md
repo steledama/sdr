@@ -6,7 +6,7 @@ name, and its status is the one in its frontmatter.
 
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md) (accepted)
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md) (accepted)
-- [0002 — Desktop compute: a laptop first, a mini PC only at the two poles](0002-desktop-compute.md) (proposed)
+- [0002 — Desktop compute: a laptop first, a mini PC only at the two poles](0002-desktop-compute.md) (accepted)
 - [0003 — Linux](0003-linux.md) (accepted)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md) (accepted)
 - [0005 — COSMIC desktop](0005-cosmic.md) (superseded by 0019)

@@ -30,10 +30,10 @@ has keys of its own.
 ## Decision
 
 **Keep each program's defaults and customize only a few actions, using the
-same combination wherever the meaning is the same.** Moving from the
-terminal to the browser, the same gestures do the same things. Everything
-else stays standard, so any default documentation still applies. **On the
-desktop, where GNOME and Windows 11 differ, the key of Windows is added or
+same combination wherever the meaning is the same.** One gesture departs from
+it on purpose: Ctrl+Tab means one thing in the browser and another in TUIOS
+(see below). Everything else stays standard, so any default documentation
+still applies. **On the desktop, where GNOME and Windows 11 differ, the key of Windows is added or
 preferred if it costs little**: the hand then finds the same keys on both
 (the custodian, 2027-01-02).
 
@@ -47,7 +47,9 @@ Every shortcut here is one of three kinds, from best to worst:
    any machine, and every documentation page already describes it. Defaults
    are the best kind, and they drive the other choices: a custom shortcut
    copies a default's gesture where it can, and does not take a combination
-   a default already uses. The one exception is Ctrl+Up and Ctrl+Down, below.
+   a default already uses. Three exceptions take a default's keys, each with
+   its reason below: Alt+Tab in GNOME, Ctrl+Tab in Chromium, and Ctrl+Up and
+   Ctrl+Down in TUIOS.
 2. **Declared.** Not a default, but written in the NixOS configuration (see
    [0004](0004-nixos.md)), or in a file of this repository that the
    configuration installs, such as TUIOS's common file
@@ -343,9 +345,9 @@ same.
 
 Connections:
 
+- [0013 — Chromium](0013-chromium.md)
 - [0019 — GNOME desktop](0019-gnome.md)
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
-- [0013 — Chromium](0013-chromium.md)
 - [0016 — Terminal text editor: Vim](0016-terminal-editor.md)
 - [TUIOS common configuration](../o3/tuios-common.toml)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)

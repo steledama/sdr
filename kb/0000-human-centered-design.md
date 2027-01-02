@@ -49,7 +49,8 @@ means these principles:
 - **Constraints.** Good design makes the wrong action hard. A detach that
   keeps the session alive turns an accidental key press into nothing
   ([0008](0008-keyboard-shortcuts.md)). An atomic rollback turns a broken
-  upgrade into one command ([0004](0004-nixos.md)).
+  upgrade into one command, as long as an earlier generation is kept
+  ([0004](0004-nixos.md)).
 - **Knowledge in the head and in the world.** Shortcuts become muscle memory,
   which is knowledge in the head: fast, but fragile when machines differ. So
   they are also put in the world: a one-page [legend](../o3/shortcuts-legend.md)

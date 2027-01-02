@@ -46,7 +46,8 @@ management makes the imperative way antiquated.
   builds the same system on another machine, today or in a year.
 - **Atomic, with rollback.** Every change is a new generation. A failed
   upgrade rolls back with one command or by picking an older entry at boot.
-  Upgrading stops being a risk.
+  Upgrading stops being a risk, as long as an earlier generation is there
+  (see the garbage collection below).
 - **System and user space together.** Home Manager declares the user's
   programs and settings in the same language and the same repository, so
   dotfiles are not a separate problem.
@@ -89,7 +90,12 @@ together with AI agents). What remains is smaller:
 - Precompiled binaries that expect a traditional filesystem layout need
   wrappers or packaging. Most of the time someone already packaged them.
 - The store uses disk space, and old generations need periodic garbage
-  collection.
+  collection. At home it runs every week and deletes what is older than 30
+  days (**declared**, home configuration repository). Beside it, the `ngc`
+  alias ([0017](0017-shell.md)) deletes every past generation at once, of home
+  and system: after it there is nothing to roll back to, until the next
+  change makes a new generation. It stays this radical on purpose (the
+  custodian, 2027-01-02).
 
 ### Applying Home Manager changes
 
@@ -97,8 +103,9 @@ Ordinary Home Manager changes are activated on the target host, using Home
 Manager directly from a clean checkout of a known, published revision. An
 SSH login is still a local activation on the target. The custodian or an
 agent runs the switch, with the same direct command: agents have the
-custodian's express consent to activate homes, at home and at work. Keep the
-previous generation available for rollback. The configuration repository
+custodian's express consent to activate homes, at home and at work. The
+previous generation stays available for rollback until the custodian runs
+`ngc` ([0017](0017-shell.md)). The configuration repository
 owns the procedure, any host-specific prerequisites and the scope of the
 agents' delegation (**declared**: the custodian, 2026-12-28).
 
@@ -168,7 +175,8 @@ rooted. In honesty, these would make me reconsider:
 
 Connections:
 
-- [0003 — Linux](0003-linux.md)
 - [0019 — GNOME desktop](0019-gnome.md)
+- [0017 — Shell: bash](0017-shell.md)
+- [0003 — Linux](0003-linux.md)
 - [0005 — COSMIC desktop](0005-cosmic.md)
 - [0010 — Secrets: Bitwarden](0010-secrets-bitwarden.md)

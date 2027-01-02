@@ -199,8 +199,8 @@ panel on the left as a guideline, the two declared shortcuts (foot on
 Super+Enter, the screen off on Super+Shift+O), the library's rule and the
 three adjustments to COSMIC's applications, COSMIC's settings are free:
 tiling, theme, density, gaps, clock, panel size and applets, keyboard
-layout, wallpaper, and the state that apps write on their own are chosen on each host from Settings. Screen-off and
-suspend timings stay a rule of the `nixos` clients.
+layout, wallpaper, and the state that apps write on their own are chosen on
+each host from Settings. Screen-off and suspend timings stay a rule of the `nixos` clients.
 
 ## Alternatives
 
@@ -313,9 +313,9 @@ suspend timings stay a rule of the `nixos` clients.
 Connections:
 
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
-- [0019 — GNOME desktop](0019-gnome.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
+- [0019 — GNOME desktop](0019-gnome.md)
 - [0018 — Applications](0018-applications.md)
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)

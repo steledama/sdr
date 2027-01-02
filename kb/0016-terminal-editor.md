@@ -229,7 +229,9 @@ editor.
     in micro and Fresh they do not select over several lines;
   - Ctrl+Shift+V, Super+V and the middle button, TUIOS's paste from the
     host clipboard: TUIOS pastes, not foot nor the editor, which is why
-    pasting works the same everywhere.
+    pasting works the same everywhere. Under GNOME the key to use is
+    Ctrl+Shift+V: Super+V is GNOME's, for the notifications, so it should
+    not reach TUIOS (**derived**, GNOME's active keys on `luna`, 2027-01-02).
 
   Ctrl+Q, then ours to detach, was the collision that ended that key: it
   detached the client with micro still open. The reasons are in
@@ -281,11 +283,11 @@ editor.
 Connections:
 
 - [0019 — GNOME desktop](0019-gnome.md)
-- [0005 — COSMIC desktop](0005-cosmic.md)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
+- [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
+- [0005 — COSMIC desktop](0005-cosmic.md)
 - [Vim common configuration](../o3/vim-common.vim)
 - [TUIOS common configuration](../o3/tuios-common.toml)
-- [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
 - [0006 — Terminal: foot with herdr](0006-terminal.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [Customizations](../o3/customizations.md)

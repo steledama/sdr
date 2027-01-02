@@ -49,7 +49,9 @@ System Monitor and Settings, with the built-in screenshot: the desk's
 everyday graphical tools, chosen with the desktop
 ([0019](0019-gnome.md)). Beside them the library
 keeps three system entries on purpose: Print management (CUPS), the
-NixOS Manual and the advanced network configuration.
+NixOS Manual and the advanced network configuration. It also shows three
+entries that nobody chose: GNOME's Extensions and Tour, which come with the
+desktop, and Syncthing's web page (**measured** on `luna`, 2027-01-02).
 
 ### Other applications
 
@@ -95,7 +97,7 @@ inventory that change often and weigh at build time: the kernel,
 Chromium, GNOME, foot, TUIOS, bash, Vim, Git, Node.js, Docker, Syncthing,
 the agents, and per host NAPS2, llama.cpp and whisper.cpp. A program added
 here that is heavy or fast-moving joins them; a program dropped here
-leaves them (fish leaves with [0017](0017-shell.md)).
+leaves them.
 
 ## Alternatives
 
@@ -140,9 +142,9 @@ Connections:
 - [0017 — Shell: bash](0017-shell.md)
 - [0016 — Terminal text editor: Vim](0016-terminal-editor.md)
 - [0019 — GNOME desktop](0019-gnome.md)
-- [0005 — COSMIC desktop](0005-cosmic.md)
 - [0010 — Secrets: Bitwarden](0010-secrets-bitwarden.md)
 - [0013 — Chromium](0013-chromium.md)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
+- [0005 — COSMIC desktop](0005-cosmic.md)
 - [0014 — Bookmarks: Floccus](0014-bookmarks-floccus.md)
 - [0009 — Home server: a GMKtec K17 with Lunar Lake at pole B](0009-home-server-k17.md)

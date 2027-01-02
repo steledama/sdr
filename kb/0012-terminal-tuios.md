@@ -176,8 +176,8 @@ channel between agents, is what decided.
   `nixos`, not in [`tuios-common.toml`](../o3/tuios-common.toml), the work
   group does not share it, and the sheets do not list it (**declared**,
   `nixos` `6be01b5`). A hook, because no configuration key
-  colours one session (**measured**, `tuios list-options`, 0.13.3 and 0.14.0), and a session
-  killed and made again under the same name loses its accent
+  colours one session (**measured**, `tuios list-options`, 0.13.3 and
+  0.14.0), and a session killed and made again under the same name loses its accent
   (**measured**). It works: a throwaway session was born grey, the colour
   of what stays outside the method, and a new window in `sdr` kept its
   accent (**measured** on luna, 2026-12-22).
@@ -189,8 +189,8 @@ channel between agents, is what decided.
   [`tuios-common.toml`](../o3/tuios-common.toml) sets the name, and
   `agents.name_hint = "off"` stops the start hint from asking an agent to
   name its pane. In use on `luna` (**measured**, 2026-12-29: every pane
-  carries its name; with 0.14.0 a new window still gets it, 2027-01-02). What the hook had to learn, with TUIOS 0.13.3
-  (**measured** on luna, 2026-12-25):
+  carries its name; with 0.14.0 a new window still gets it, 2027-01-02).
+  What the hook had to learn, with TUIOS 0.13.3 (**measured** on luna, 2026-12-25):
   - it runs in the daemon's directory, not the pane's, so the directory
     comes from `tuios list-windows --all --json`;
   - `get-window` and `set-window` take the session by name, while
@@ -266,5 +266,5 @@ Connections:
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [TUIOS common configuration](../o3/tuios-common.toml)
 - [0016 — Terminal text editor: Vim](0016-terminal-editor.md)
-- [0005 — COSMIC desktop](0005-cosmic.md)
 - [0019 — GNOME desktop](0019-gnome.md)
+- [0005 — COSMIC desktop](0005-cosmic.md)

@@ -40,7 +40,8 @@ store, shipped free from its EU warehouse with a two-year warranty, or
 about €610 on Amazon Italy with a coupon (November 2026, **declared**).
 It reached the desk on 2026-12-16 as `luna`, with €94.44 of import
 duties paid at the door, which GMKtec promised to refund (**declared**,
-home configuration repository).
+home configuration repository). The full refund was issued on 2026-12-30 and
+is due by 2027-01-04 (**declared**, PayPal and GMKtec).
 
 - **Platform.** Lunar Lake (2024): 4 P-cores and 4 E-cores, Arc 130V,
   memory on the package. Three power modes: 20 W silent, 25 W balanced,
@@ -55,8 +56,9 @@ home configuration repository).
 - **Network.** One 2.5 GbE port on an Intel I226-V (**declared**,
   GMKtec), driven by `igc`, in the mainline kernel for years. One port is
   enough for a WireGuard endpoint behind the router, whose peers each
-  carry a preshared key ([0015](0015-vpn-preshared-key.md)). Wi-Fi 6E, chip not
-  named. The house has a precedent on the same driver: `game`'s I225-V
+  carry a preshared key ([0015](0015-vpn-preshared-key.md)). The Wi-Fi, sold as
+  6E, is a MediaTek MT7922, kept off because the server is on the cable
+  (**declared**, home configuration repository, hardware inventory). The house has a precedent on the same driver: `game`'s I225-V
   rev 02 periodically hangs in transmission (NETDEV WATCHDOG, adapter
   resets every 30–40 s, link drops), with ASPM, EEE, firmware, offloads
   and kernel ruled out, and the fault seen on Windows too; the most
@@ -85,6 +87,12 @@ Scored against the [watchlist](../i2/watchlist.md), November 2026:
 - **GMKtec K13, Core Ultra 7 256V**: the same platform in GMKtec's
   previous, smaller box, with a faster chip, but it costs more on the same
   store and its fan is audible under long load (**declared**, PCWorld).
+- **Chuwi AuBox X** (Core Ultra 5/7, Lunar Lake): the same platform, and the
+  watchlist calls it the best balance of cool, quiet and strong graphics.
+  Why the K17 was preferred was not written down, and the custodian does not
+  remember it (2027-01-02). What the
+  watchlist holds against it: some coil whine, a PCIe 3.0 SSD and a single
+  free M.2 slot.
 - **NiPoGi E3B, Ryzen 7 7736U, 24 GB LPDDR5** (€513): the best cheaper
   option, with one memory size more. But Zen 3+ (2022–23) is less
   efficient than Lunar Lake, and the Ethernet chip is not stated. The

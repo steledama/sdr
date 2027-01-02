@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # 0002 — Desktop compute: a laptop first, a mini PC only at the two poles
@@ -8,12 +8,15 @@ status: proposed
 
 ## Context
 
-My daily machine is a small laptop docked under the monitor (see
-[0001](0001-ultrawide-34-monitor.md)). It is a CHUWI MiniBook X with an Intel
-N150, a 10.5" convertible that I also use as a media player in bed; it
-was also the small always-on server until `luna` took that role
-([0009](0009-home-server-k17.md)). On Linux it is more than enough for writing,
-browsing, terminals and AI coding agents (**measured**). I bought it thanks
+I work at two desks. At work the daily machine is a laptop docked under the
+34" monitor (see [0001](0001-ultrawide-34-monitor.md)). At home it is `luna`,
+the mini PC that is also the always-on server
+([0009](0009-home-server-k17.md)), in daily use as a desktop since December
+2026 (**declared**, the custodian, 2027-01-02). My own laptop is `deck`, a CHUWI MiniBook X with an Intel N150, a
+10.5" convertible that I also use as a media player in bed; it was the daily
+machine at home, and the small server, until `luna` came. On Linux the
+MiniBook is more than enough for writing, browsing, terminals and AI coding
+agents (**measured**). I bought it thanks
 to a review by Riccardo Palombo, an Italian YouTuber whose hardware reviews
 take power limits, noise and Linux seriously:
 [*Economici ma decenti: computer (nuovi) dai 200 ai 350€*](https://www.youtube.com/watch?v=CurHM_pJoWY)
@@ -94,7 +97,11 @@ These are ordered by weight, and each candidate in the
   server (pole B).
 - The watchlist must be kept current, because candidates age within months.
 - Pole B has a concrete use: the always-on home server of
-  [0009](0009-home-server-k17.md).
+  [0009](0009-home-server-k17.md), which is also the desk in daily use at
+  home.
+- **Pole A is a conditional purchase.** The laptop and pole B are in use; the
+  check below decides whether to buy a pole-A box, not whether this record
+  holds, so the record is accepted (the custodian, 2027-01-02).
 - **The gaming tower stays, for now.** I would replace it with a Strix
   Halo box at once: for me a classic gaming tower is outdated, it is big,
   and its NVIDIA card is the weaker choice on Linux. The first reason not
