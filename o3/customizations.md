@@ -35,6 +35,12 @@ The keys and the dash are defaults in a dconf database under the user's own;
 Settings can still override them. COSMIC's two manual and five declared
 lines left with it on 2027-01-02 ([0005](../kb/0005-cosmic.md)).
 
+## foot — 1, declared
+
+| Customization | Kind | Where | Record |
+| --- | ---- | ----- | ------ |
+| Title bar in the terminal's dark background, white buttons: `[csd]` `color=ff242424`, `button-color=ffffffff` | D | Home Manager, `foot.ini` | [0012](../kb/0012-terminal-tuios.md) |
+
 ## TUIOS — 5, all declared
 
 All in the common file [`tuios-common.toml`](tuios-common.toml), which the
@@ -102,4 +108,4 @@ view and its declared telemetry policy left with Firefox
 
 ## Totals
 
-3 manual, 23 declared.
+3 manual, 24 declared.

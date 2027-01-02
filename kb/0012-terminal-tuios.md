@@ -118,6 +118,15 @@ channel between agents, is what decided.
   `~/.config/tuios/config.d/`; `config.toml` stays mutable,
   for trials and host-local settings, and wins. Its keys carry the
   gestures of [0008](0008-keyboard-shortcuts.md).
+- **foot's title bar takes the terminal's background.** GNOME leaves the
+  title bar to the application, and foot draws it in its default foreground
+  color: a white strip on a dark system (**measured** on `luna`,
+  2027-01-02). Two lines in `foot.ini`, section `[csd]`, make it
+  dark: `color=ff242424` and `button-color=ffffffff`. *Kind:* declared, in
+  Home Manager (the custodian, 2027-01-02). Not taken:
+  `hide-when-maximized`, which gives back 26 pixels of height but takes the
+  buttons away, and no bar at all, which leaves nothing to drag by touch on
+  `deck`.
 - **TUIOS's look**, in the same common file. The sidebar is on the left.
   It was chosen to match COSMIC's panel, with navigation on one side at both
   levels ([0005](0005-cosmic.md)); under GNOME ([0019](0019-gnome.md)) that
