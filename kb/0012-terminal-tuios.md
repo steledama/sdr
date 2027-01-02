@@ -112,7 +112,7 @@ channel between agents, is what decided.
   Its declared theme and keys have left the sheets.
 - TUIOS's configuration has a common part, the same at home and at work:
   [`tuios-common.toml`](../o3/tuios-common.toml), only what differs from
-  the defaults of 0.13.3, animations left at the default. The flakes of
+  the defaults of 0.14.0, animations left at the default. The flakes of
   the home nixos and the work nixos take it as an input
   (`flake = false`) and install it read-only in
   `~/.config/tuios/config.d/`; `config.toml` stays mutable,
@@ -158,10 +158,13 @@ channel between agents, is what decided.
   for the same reason ([0016](0016-terminal-editor.md)).
 - **Pane permissions stay open.** No `[agents.permissions]` is set, so
   TUIOS's default `mode = "open"` holds and every pane has `admin`
-  (**measured**, `tuios pane-grants`, deck, 2026-12-11). Talking to another
-  session, or starting an agent there, needs `admin`: no narrower grant
-  covers it in 0.13.3 (**declared**, `tuios --skill grants`), and that
-  channel is what decided for TUIOS. The risk that matters, an agent
+  (**measured**, `tuios pane-grants`, deck, 2026-12-11; `luna` with 0.14.0,
+  2027-01-02). In 0.13.3 talking to another session needed `admin`, and that
+  channel is what decided for TUIOS. In 0.14.0 the `mail` grant is enough to
+  leave mail in any session and list its agents; starting an agent in a
+  session that is not one's own still needs `admin` (**declared**, `tuios
+  --skill grants`). So the reason is weaker, and whether to narrow the grants
+  is open. The risk that matters, an agent
   answering another agent's permission prompt, is closed anyway:
   `respond` is never part of `admin` and comes only from the person. The
   group's rules do the rest: a message carries no authority, nobody types
@@ -172,8 +175,8 @@ channel between agents, is what decided.
   the group»), not a setting of this desk: the hook lives in the home
   `nixos`, not in [`tuios-common.toml`](../o3/tuios-common.toml), the work
   group does not share it, and the sheets do not list it (**declared**,
-  `nixos` `6be01b5`). A hook, because in TUIOS 0.13.3 no configuration key
-  colours one session (**measured**, `tuios list-options`), and a session
+  `nixos` `6be01b5`). A hook, because no configuration key
+  colours one session (**measured**, `tuios list-options`, 0.13.3 and 0.14.0), and a session
   killed and made again under the same name loses its accent
   (**measured**). It works: a throwaway session was born grey, the colour
   of what stays outside the method, and a new window in `sdr` kept its
@@ -186,7 +189,7 @@ channel between agents, is what decided.
   [`tuios-common.toml`](../o3/tuios-common.toml) sets the name, and
   `agents.name_hint = "off"` stops the start hint from asking an agent to
   name its pane. In use on `luna` (**measured**, 2026-12-29: every pane
-  carries its name). What the hook had to learn, with TUIOS 0.13.3
+  carries its name; with 0.14.0 a new window still gets it, 2027-01-02). What the hook had to learn, with TUIOS 0.13.3
   (**measured** on luna, 2026-12-25):
   - it runs in the daemon's directory, not the pane's, so the directory
     comes from `tuios list-windows --all --json`;
@@ -203,6 +206,10 @@ channel between agents, is what decided.
   end (**declared**, `nixos` `7464a16`; **measured** on luna, `tuios
   config origin hooks`). The daemon reads its hooks when it starts, so a
   change reaches a host only after its daemon restarts.
+- **TUIOS in the phone's browser was tried and dropped at home.** `tuios-web`
+  ran on `luna`, for the home LAN and VPN. The custodian found it hard to use
+  from the phone, its log showed no connection since 2026-12-29, and it kept
+  a port open to a shell (**declared**, `nixos` `c5d36ca`, 2027-01-02).
 - The method's node on group communication names TUIOS as its one current
   tool, pointing to this record; herdr has left the canon (method
   v0.14.0).
@@ -211,24 +218,23 @@ channel between agents, is what decided.
 ### Current limits
 
 Listed beside the strengths, so that none is swept under the rug. With
-them, TUIOS 0.13.3 stays well ahead of herdr.
+them, TUIOS stays well ahead of herdr.
 
-- **The build in use is older than the latest release.** TUIOS 0.14.0 came out
-  on 2026-12-30 and fixes 23 security problems, three of them high
-  (**declared**, its
-  [release notes](https://github.com/Gaurav-Gosain/tuios/releases/tag/v0.14.0)).
-  At home runs a commit of main from before it, and nixpkgs is still at 0.13.3
-  (**measured**, 2027-01-02). The update belongs to the configurations; the
-  common file and the limits here are reread against 0.14.0 once it runs.
+- **At home TUIOS comes from the developer's tag, not from nixpkgs.**
+  0.14.0 (2026-12-30) fixes 23 security problems (**declared**, its
+  [release notes](https://github.com/Gaurav-Gosain/tuios/releases/tag/v0.14.0))
+  and nixpkgs was still at 0.13.3, so the home `nixos` builds the tag until
+  nixpkgs has it (`nixos` `cb5371c`). `luna`, `deck` and `game` run 0.14.0
+  (**measured**, 2027-01-02). `svezia` was at 0.13.3 on the same day.
 - **Release 0.13.3 cannot detach a federated host and attach it again.**
   Asked upstream in
   [tuios#2804](https://github.com/Gaurav-Gosain/tuios/issues/2804) and
   solved by [tuios#3093](https://github.com/Gaurav-Gosain/tuios/pull/3093),
   merged on 2026-12-11: `tuios hosts disconnect|connect|mute|unmute NAME`,
   and the same on a right click on the machine in the rail (**declared**).
-  No release had them until 0.14.0, so
-  the home `nixos` builds TUIOS from a commit of main that has them
-  (`nixos` `c91fdab`, 2026-12-13); that build still calls itself 0.13.3.
+  0.14.0 is the first release that has them; before it the home `nixos`
+  built a commit of main (`nixos` `c91fdab`, 2026-12-13). The limit remains
+  where 0.13.3 runs.
   - On `luna` the command is there. The state lives in the daemon's state
     folder, not in the configuration, so it works with the read-only files
     Nix installs, and it survives a restart: `deck` and `game-win`,
@@ -246,8 +252,8 @@ them, TUIOS 0.13.3 stays well ahead of herdr.
 - TUIOS stalls, or its bigger scope starts to cost reliability.
 - Rex ships a Linux client, or opens its source.
 - foot falls behind on a terminal feature I need.
-- TUIOS adds a grant for messages between sessions narrower than `admin`:
-  then `strict` costs the channel nothing.
+- The `mail` grant of 0.14.0 covers the messages between sessions: weigh
+  `strict` again, tried first on one host.
 - TUIOS adds a key that colours a session from the configuration: then
   the hook can give way to it.
 - TUIOS merges a hook list across configuration files, or adds a key

@@ -261,7 +261,8 @@ editor.
   the daemon (`nixos` commit 7c19644), and after the switch every pane
   has `vim` in both (**measured**, 2026-12-29). It holds after a boot too:
   the daemon and the panes' shells, started at boot, have `vim` in both
-  (**measured** on `luna`, 2027-01-01).
+  (**measured** on `luna`, 2027-01-01). `tuios-web` has since left `luna`
+  ([0012](0012-terminal-tuios.md)), and the cause with it.
 - The work configuration follows, or declares where it diverges.
 
 ## Revisit when

@@ -63,7 +63,6 @@ NixOS Manual and the advanced network configuration.
 | md2pdf         | every host     | Markdown to PDF, for the shortcuts legend's release among others   |
 | NAPS2          | `luna`         | the scanner, with OCR                                               |
 | aMule          | `luna`         | peer-to-peer downloads into `~/sync`, a service with a web interface |
-| tuios-web      | `luna`         | TUIOS in the phone's browser, from the home LAN and VPN ([0012](0012-terminal-tuios.md)) |
 | gwscli         | `luna`         | Gmail, Calendar and Drive for the agents' sessions                  |
 | OpenRGB        | `game`         | the lights of the children's tower                                  |
 | Docker         | `game`         | containers                                                          |
