@@ -117,10 +117,10 @@ One criterion for home and work (**declared**: the custodian, 2027-01-02):
    reason.**
 
 Every declared key is one that an update can break, so declaring little is
-also the answer to frequent releases. COSMIC's two custom shortcuts are
-older than the criterion and depart from the second rule: they are defaults
-that Settings can override, but Home Manager installs them (see
-[0005](0005-cosmic.md)).
+also the answer to frequent releases. GNOME follows the criterion: its few
+declared keys are a dconf database in the system module, under the user's own
+(see [0019](0019-gnome.md)). COSMIC's two custom shortcuts, older than the
+criterion, departed from the second rule ([0005](0005-cosmic.md)).
 
 ## Alternatives
 
@@ -150,7 +150,7 @@ that Settings can override, but Home Manager installs them (see
   version control, review, small commits. This repository of decisions is
   part of the same habit.
 - The few things a desktop keeps as its own settings stay outside the
-  declaration (see [0005](0005-cosmic.md)).
+  declaration (see [0019](0019-gnome.md)).
 - The secrets stay outside the declaration too: the configuration names
   them, the vault holds them (see [0010](0010-secrets-bitwarden.md)).
 
@@ -169,5 +169,6 @@ rooted. In honesty, these would make me reconsider:
 Connections:
 
 - [0003 — Linux](0003-linux.md)
+- [0019 — GNOME desktop](0019-gnome.md)
 - [0005 — COSMIC desktop](0005-cosmic.md)
 - [0010 — Secrets: Bitwarden](0010-secrets-bitwarden.md)

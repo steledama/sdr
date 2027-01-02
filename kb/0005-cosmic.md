@@ -1,8 +1,13 @@
 ---
-status: accepted
+status: superseded
 ---
 
 # 0005 — COSMIC desktop
+
+Superseded by [0019](0019-gnome.md): measured, GNOME is the lighter of the
+two, its keys match those of Windows, and the native tiling was hardly used.
+The reasons for vertical workspaces below still hold: 0019 weighs them
+against the consistency with Windows, and keeps the question open.
 
 - **Area:** desktop environment
 
@@ -308,6 +313,7 @@ suspend timings stay a rule of the `nixos` clients.
 Connections:
 
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
+- [0019 — GNOME desktop](0019-gnome.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)

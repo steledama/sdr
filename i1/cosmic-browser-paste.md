@@ -7,7 +7,9 @@ cycle: runtime
 Open report. The work NixOS session reported two episodes on `norvegia`
 (**declared**; work NixOS, `kb/troubleshooting.md`, «Appunti su COSMIC»,
 commit `86c492a`). The custodian has since declared one on `deck`, a home
-host, without details. Record new observations separately by host.
+host, without details. The home hosts moved to GNOME on 2027-01-01 and 02
+([0019](../kb/0019-gnome.md)): a recurrence there would rule out COSMIC as
+the only cause. Record new observations separately by host.
 
 ## Observations on `norvegia`
 

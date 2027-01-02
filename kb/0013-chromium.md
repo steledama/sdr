@@ -120,15 +120,16 @@ at work.
   the clipboard text remained readable outside the browser (**declared**).
   The [open report](../i1/cosmic-browser-paste.md) keeps the observations
   and what to check on recurrence. No common cause or link to CRD has been
-  established, and the report does not change the browser choice.
+  established, and the report does not change the browser choice. Whether it
+  happens under GNOME too is not known yet.
 - **Widevine costs configuration.** On NixOS it needs a package override
   and an unfree exception, where Firefox downloaded it at runtime.
 - **The default browser** is no longer declared, since 2027-01-02: the
   choice belongs to Settings ([0004](0004-nixos.md)). On GNOME, Chromium
-  already opens HTML and https with no choice saved (**measured** on `luna`
-  and `deck` by the `nixos` session, 2027-01-02). On COSMIC, whose list names
-  another browser, it is chosen once in the Settings of each host
-  ([0005](0005-cosmic.md), Alternatives).
+  ([0019](0019-gnome.md)) already opens HTML and https with no choice saved
+  (**measured** on `luna` and `deck` by the `nixos` session, 2027-01-02). On
+  COSMIC, whose list names another browser, it had to be chosen once in the
+  Settings of each host ([0005](0005-cosmic.md), Alternatives).
 
 ## Revisit when
 
@@ -144,6 +145,7 @@ Connections:
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
 - [0005 — COSMIC desktop](0005-cosmic.md)
+- [0019 — GNOME desktop](0019-gnome.md)
 - [0010 — Secrets: Bitwarden](0010-secrets-bitwarden.md)
 - [0014 — Bookmarks: Floccus](0014-bookmarks-floccus.md)
 - [Intermittent browser paste on COSMIC](../i1/cosmic-browser-paste.md)

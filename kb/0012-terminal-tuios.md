@@ -105,9 +105,11 @@ channel between agents, is what decided.
   `~/.config/tuios/config.d/`; `config.toml` stays mutable,
   for trials and host-local settings, and wins. Its keys carry the
   gestures of [0008](0008-keyboard-shortcuts.md).
-- **TUIOS's look**, in the same common file. The sidebar is on the left,
-  the side of COSMIC's panel, so navigation is on one side at both levels
-  ([0005](0005-cosmic.md)); it shows the sessions, the git state of the
+- **TUIOS's look**, in the same common file. The sidebar is on the left.
+  It was chosen to match COSMIC's panel, with navigation on one side at both
+  levels ([0005](0005-cosmic.md)); under GNOME ([0019](0019-gnome.md)) that
+  match is gone, and the sidebar stays where it takes width, not height. It
+  shows the sessions, the git state of the
   active pane's repository and the agents. The active row is a pill,
   because the default thin bar is too easy to miss. The reasons for three
   settings were never written down: no marquee, the window buttons on the
@@ -230,3 +232,4 @@ Connections:
 - [TUIOS common configuration](../o3/tuios-common.toml)
 - [0016 — Terminal text editor: Vim](0016-terminal-editor.md)
 - [0005 — COSMIC desktop](0005-cosmic.md)
+- [0019 — GNOME desktop](0019-gnome.md)

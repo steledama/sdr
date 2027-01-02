@@ -5,9 +5,8 @@ cycle: runtime
 # Customizations
 
 The shopping list: every non-default setting that a record motivates,
-grouped by program. Host-local preferences stay out: COSMIC's beyond the
-lines below (tiling, theme, clock, panel size and applets, keyboard
-layout, wallpaper), and the terminal's font or scrollback. Each line is a cost
+grouped by program. Host-local preferences stay out: GNOME's beyond the
+lines below (theme, clock, keyboard layout, suspend timings, wallpaper), and the terminal's font or scrollback. Each line is a cost
 that every machine pays, so a new customization has to be worth it (see
 [0008](../kb/0008-keyboard-shortcuts.md) for the three kinds).
 
@@ -15,27 +14,26 @@ that every machine pays, so a new customization has to be worth it (see
 - **Declared (D):** a check that the NixOS configuration still matches.
 
 Defaults are not listed, even those a record keeps on purpose, such as
-COSMIC's vertical workspaces ([0005](../kb/0005-cosmic.md)): they cost
-nothing.
+GNOME's half-screen keys ([0008](../kb/0008-keyboard-shortcuts.md)): they
+cost nothing.
 
-## COSMIC — 2 manual, 5 declared
+## GNOME — 9, all declared
 
-| Customization                                                          | Kind | Where                             | Record                                   |
-| ---------------------------------------------------------------------- | ---- | --------------------------------- | ---------------------------------------- |
-| Panel on the left, as a guideline, with the workspace widget           | M    | COSMIC Settings, panel            | [0005](../kb/0005-cosmic.md)             |
-| `Super + Enter` opens foot                                             | D    | Home Manager, `share/cosmic`      | [0008](../kb/0008-keyboard-shortcuts.md) |
-| `Super + Shift + O` turns the screen off                               | D    | Home Manager, `share/cosmic`      | [0008](../kb/0008-keyboard-shortcuts.md) |
-| Application library: graphical apps only; terminal entries and entries without their program are hidden, and foot's Client and Server are removed from the system path | D | Home Manager, `~/.local/share/applications` | [0005](../kb/0005-cosmic.md) |
-| Media Player reads AC3 audio and XviD video: a launcher adds `gst-libav` | D | Home Manager, `cosmic-player` | [0005](../kb/0005-cosmic.md) |
-| PDF opens in Document Reader | M | COSMIC Settings, default applications | [0005](../kb/0005-cosmic.md) |
-| COSMIC's terminal left out of the system packages | D | NixOS configuration | [0005](../kb/0005-cosmic.md) |
+| Customization | Kind | Where | Record |
+| --- | ---- | ----- | ------ |
+| `Ctrl + Super + ← / →` change workspace, beside GNOME's own keys | D | system module, dconf | [0008](../kb/0008-keyboard-shortcuts.md) |
+| `Alt + Tab` goes by window; `Super + Tab` stays on the applications | D | system module, dconf | [0008](../kb/0008-keyboard-shortcuts.md) |
+| `Super + D` shows the desktop | D | system module, dconf | [0008](../kb/0008-keyboard-shortcuts.md) |
+| `Super + E` opens the file manager | D | system module, dconf | [0008](../kb/0008-keyboard-shortcuts.md) |
+| `Super + I` opens the settings | D | system module, dconf | [0008](../kb/0008-keyboard-shortcuts.md) |
+| Order of the dash: file manager, browser, terminal, for `Super + 1`, `2`, `3` | D | system module, dconf | [0008](../kb/0008-keyboard-shortcuts.md) |
+| «Log Out» always shown in the menu | D | system module, dconf | [0019](../kb/0019-gnome.md) |
+| Only the chosen applications of GNOME, without its terminal | D | system module | [0019](../kb/0019-gnome.md) |
+| Application library: graphical apps only; terminal entries and entries without their program are hidden, and foot's Client and Server are removed from the system path | D | Home Manager, `~/.local/share/applications` | [0019](../kb/0019-gnome.md) |
 
-The two shortcuts are COSMIC defaults in the Home Manager profile, next
-to copies of COSMIC's own default files; Settings can still override them.
-The screen-off command needs `wlopm`, declared with them. Tiling, look,
-clock and the panel's fixed places left the sheet on 2026-12-16, with
-their declaration in `nixos` ([0005](../kb/0005-cosmic.md),
-Alternatives).
+The keys and the dash are defaults in a dconf database under the user's own;
+Settings can still override them. COSMIC's two manual and five declared
+lines left with it on 2027-01-02 ([0005](../kb/0005-cosmic.md)).
 
 ## TUIOS — 5, all declared
 
@@ -83,12 +81,11 @@ included, so it is not listed.
 | Clipboard over OSC 52, forced: `osc52_force_avail`, `osc52_disable_paste`, `packadd! osc52`, `clipmethod=osc52`, `clipboard=unnamedplus` | D | `vim-common.vim` | [0016](../kb/0016-terminal-editor.md) |
 | `EDITOR` and `VISUAL` are `vim`                              | D    | Home Manager                | [0016](../kb/0016-terminal-editor.md)    |
 
-## Chromium — 4 manual, 1 declared
+## Chromium — 3 manual, 1 declared
 
 | Customization                                                       | Kind | Where                     | Record                                          |
 | ------------------------------------------------------------------- | ---- | ------------------------- | ----------------------------------------------- |
 | Widevine: package override and unfree exception                     | D    | NixOS configuration       | [0013](../kb/0013-chromium.md)                  |
-| Chromium as the default browser, on COSMIC; GNOME needs no choice   | M    | COSMIC Settings, default applications | [0013](../kb/0013-chromium.md)                  |
 | Telemetry off, checked                                              | M    | Chromium settings, per profile | [0013](../kb/0013-chromium.md)             |
 | Bitwarden extension, signed in to the home or work vault            | M    | Extension, per profile    | [0010](../kb/0010-secrets-bitwarden.md)         |
 | Floccus syncs the bookmarks through Google Drive; browser sync off  | M    | Extension, per profile    | [0014](../kb/0014-bookmarks-floccus.md)         |
@@ -105,4 +102,4 @@ view and its declared telemetry policy left with Firefox
 
 ## Totals
 
-6 manual, 19 declared.
+3 manual, 23 declared.

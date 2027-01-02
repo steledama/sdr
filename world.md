@@ -39,7 +39,7 @@ Register of the World pole, twin of [`goal.md`](goal.md). Contract in
   declare their divergences: `nixos` for the home machines, which also
   coordinates the home group and reads `sdr`, and a separate configuration
   for the work machines, maintained apart.
-- **Upstream projects and vendors** — NixOS, COSMIC, foot, TUIOS, Chromium
+- **Upstream projects and vendors** — NixOS, GNOME, foot, TUIOS, Chromium
   and the hardware makers, whose documentation is the source of the
   **declared** claims.
 

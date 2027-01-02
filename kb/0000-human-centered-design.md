@@ -27,20 +27,24 @@ in Norman's sense.** Power, price and looks come after. In practice that
 means these principles:
 
 - **Mapping.** The relation between a control and its effect should be
-  natural, ideally spatial. The workspaces stack vertically, the widget that
-  shows them is vertical, the arrows that walk them are up and down, and the
-  animation between them moves up and down. Everything points the same way
-  ([0005](0005-cosmic.md), [0008](0008-keyboard-shortcuts.md)).
+  natural, ideally spatial. TUIOS's sidebar stacks the sessions, and the
+  arrows that walk them are up and down
+  ([0008](0008-keyboard-shortcuts.md)). COSMIC did the same with the
+  workspaces: widget, arrows and animation all vertical
+  ([0005](0005-cosmic.md)).
 - **Feedback.** Every action needs an immediate, informative response.
   Animations are not decoration: a workspace sliding in from above tells you
   where you came from and where you are, and builds the spatial model in
-  your head. That is also why animations must be short and travel the
-  shortest path ([0005](0005-cosmic.md)).
+  your head. That is also why animations should be short and travel the
+  shortest path ([0019](0019-gnome.md)).
 - **Consistency and conceptual model.** The same gesture means the same thing
   everywhere: Ctrl+Tab moves to the next tab in the browser and to the
   next workspace, the nearest unit, in the terminal. One conceptual model
   across layers makes the user's model match the system's
-  ([0008](0008-keyboard-shortcuts.md)).
+  ([0008](0008-keyboard-shortcuts.md)). It reaches the machines I do not
+  choose, too: Windows is met everywhere, so a gesture that holds on both
+  systems is worth more than one that holds only at home
+  ([0019](0019-gnome.md)).
 - **Constraints.** Good design makes the wrong action hard. A detach that
   keeps the session alive turns an accidental key press into nothing
   ([0008](0008-keyboard-shortcuts.md)). An atomic rollback turns a broken
@@ -66,8 +70,12 @@ means these principles:
 
 - A choice that wins on power or looks but loses on mapping, feedback or
   consistency loses. A strong chip held back in a box that cannot cool it
-  ([0002](0002-desktop-compute.md)) and horizontal workspaces on a wide
-  screen ([0005](0005-cosmic.md)) are two examples.
+  ([0002](0002-desktop-compute.md)) is an example.
+- The principles can pull against each other, and then the record says so
+  instead of hiding it. On a wide screen mapping and feedback ask for
+  vertical workspaces, consistency with Windows for horizontal ones: today
+  the second weighs more, and the question stays open
+  ([0019](0019-gnome.md)).
 - Records state the human-centered argument explicitly, next to the
   technical one.
 - Screenshots belong in the repository, because a layout is judged by
@@ -90,8 +98,9 @@ means these principles:
 
 Connections:
 
-- [0005 — COSMIC desktop](0005-cosmic.md)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
+- [0019 — GNOME desktop](0019-gnome.md)
+- [0005 — COSMIC desktop](0005-cosmic.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
 - [Shortcuts legend](../o3/shortcuts-legend.md)
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)

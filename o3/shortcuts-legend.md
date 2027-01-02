@@ -8,32 +8,30 @@ The one-page sheet for [0008](../kb/0008-keyboard-shortcuts.md), which
 gives the choices and their reasons.
 
 Rule: **without Shift** forward or do, **with Shift** back or undo.
-**Super** = windows (COSMIC), **Alt** = panes (TUIOS),
+**Super** = desktop (GNOME, with the keys of Windows), **Alt** = panes (TUIOS),
 **Ctrl** = TUIOS workspaces and sessions, **Ctrl+Shift+↑ / ↓** = TUIOS hosts.
 
 Kind: unmarked = default, **(D)** = declared (NixOS, and TUIOS's common file
 [`tuios-common.toml`](tuios-common.toml) that the flakes install), **(M)** = manual, set by hand.
 
-## COSMIC: windows, workspaces, monitors
+## GNOME: windows, workspaces, monitors
 
 | Action                                                          | Shortcut                                       |
 | --------------------------------------------------------------- | ---------------------------------------------- |
-| Move focus between windows                                      | `Super + arrows` (or `h j k l`)                |
-| Move the window                                                 | `Super + Shift + arrows`                       |
-| Workspace above / below (focus at the edge changes workspace)   | `Super + ↑ / ↓`, direct `Super + Ctrl + ↑ / ↓` |
-| Send the window to the workspace above / below                  | `Super + Shift + Ctrl + ↑ / ↓`                 |
-| Go to workspace _n_ / send the window there                     | `Super + 1..9` / `Super + Shift + 1..9`        |
-| Focus the monitor left / right / above / below                  | `Super + Alt + arrows`                         |
-| Send the window to the other monitor                            | `Super + Shift + Alt + arrows`                 |
-| Close the window                                                | `Super + Q`                                    |
-| Maximize / full screen                                          | `Super + M` / `Super + F11`                    |
-| Floating window / tiling on-off                                 | `Super + G` / `Super + Y`                      |
-| Swap windows / change orientation                               | `Super + X` / `Super + O`                      |
-| Resize (grow / shrink)                                          | `Super + R` / `Super + Shift + R`              |
-| Launcher / workspace overview                                   | `Super` / `Super + W`                          |
-| Terminal (foot)                                                 | `Super + Enter` (D)                            |
-| Turn the screen off (wakes on keyboard or mouse)                | `Super + Shift + O` (D)                        |
-| Lock the screen / log out                                       | `Super + Esc` / `Super + Shift + Esc`          |
+| Window on the left / right half                                 | `Super + ← / →`                                |
+| Maximize / restore                                              | `Super + ↑ / ↓`                                |
+| Switch window / application                                     | `Alt + Tab` (D) / `Super + Tab`                |
+| Close the window                                                | `Alt + F4`                                     |
+| Send the window to the other monitor                            | `Super + Shift + arrows`                       |
+| Workspace on the left / right                                   | `Ctrl + Super + ← / →` (D)                     |
+| Send the window to the workspace on the left / right            | `Ctrl + Alt + Shift + ← / →`                   |
+| File manager / browser / terminal (foot)                        | `Super + 1` / `2` / `3` (order of the dash: D) |
+| File manager / settings                                         | `Super + E` / `Super + I` (D)                  |
+| Show the desktop                                                | `Super + D` (D)                                |
+| Overview and search / all applications                          | `Super` / `Super + A`                          |
+| Notifications / quick settings                                  | `Super + V` / `Super + S`                      |
+| Screenshot                                                      | `Print`                                        |
+| Lock and turn the screen off / log out                          | `Super + L` / `Ctrl + Alt + Delete`            |
 
 ## TUIOS (in the terminal)
 
@@ -45,7 +43,7 @@ Kind: unmarked = default, **(D)** = declared (NixOS, and TUIOS's common file
 | Host above / below                                           | `Ctrl + Shift + ↑ / ↓` (D) |
 | Paste the clipboard into the pane                            | `Ctrl + Shift + V` |
 | Workspace _n_ (stays in window mode)                         | `Alt + 1..9` |
-| Window mode (keys drive TUIOS) / back to terminal mode       | `Alt + Esc` or prefix `Esc` / `Enter` or `i` |
+| Window mode (keys drive TUIOS) / back to terminal mode       | Prefix `Esc` / `Enter` or `i` |
 | Prefix, then: split `\` or `-`, new pane `c`, close pane `x`, detach `d`, help `?` | `Ctrl + B`, or `Caps Lock` alone (D) |
 | Prefix, then: workspace list `W`, rename workspace `w r`; prefix again closes the menu | `Ctrl + B`, or `Caps Lock` alone (D) |
 

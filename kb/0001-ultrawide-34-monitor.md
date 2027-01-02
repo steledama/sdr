@@ -30,15 +30,16 @@ I think of it as a *cognitive* monitor rather than a productivity gadget:
   eye moves over the content and never across hardware.
 - **It invites vertical splits.** The extra width fits two or three columns
   comfortably: a browser next to an editor, a terminal next to its
-  documentation, a spreadsheet next to the notes about it. A tiling desktop
-  and a few keyboard shortcuts make those splits instant, and the shortcut
+  documentation, a spreadsheet next to the notes about it. Two keys that
+  place a window on each half make those splits instant, and the shortcut
   workflow grows out of the monitor (see [0008](0008-keyboard-shortcuts.md)).
 - **Wide sheets fit.** A wide spreadsheet shows its columns without
   horizontal scrolling. This was the original, practical reason, but in the
   end it was not the most important one.
-- **Workspaces move vertically.** Switching between them scrolls the short
-  side of the screen, not the long one, so the eye travels little (see
-  [0005](0005-cosmic.md)).
+- **It asks for vertical workspaces.** Switching between them would scroll
+  the short side of the screen, not the long one, so the eye would travel
+  little. Today they are horizontal, for consistency with Windows, and the
+  tension is open (see [0019](0019-gnome.md)).
 - **A secondary surface below.** The laptop's screen, smaller and lower,
   holds work kept apart from the main task: a chat, a terminal on a
   peripheral host. Reaching it takes a slight lowering of the gaze: not
@@ -97,12 +98,14 @@ Pixel density of each option (**derived** from size and resolution):
 ## Consequences
 
 - Panels belong on the side, not on top or bottom: height is the scarce
-  dimension, width is abundant. The desktop's panel stands vertically on
-  the left (see [0005](0005-cosmic.md)).
+  dimension, width is abundant. COSMIC's stood on the left
+  ([0005](0005-cosmic.md)); GNOME's bar is at the top and has no setting to
+  move it, a cost accepted in [0019](0019-gnome.md).
 - One cable from the laptop. The laptop stays portable and becomes a desktop
   when docked, so there is no second machine to keep in sync.
-- The desktop environment must handle tiling and splits well. This
-  constrains the desktop choice (see [0005](0005-cosmic.md)).
+- The desktop environment must handle splits well. This constrains the
+  desktop choice: halves are enough in practice (see
+  [0019](0019-gnome.md)).
 - Some full-screen content, such as 16:9 video and certain games, shows black
   bars at the sides.
 - Text is coarser than on a high-density panel, so fonts and hinting
@@ -127,7 +130,8 @@ Pixel density of each option (**derived** from size and resolution):
 
 Connections:
 
-- [0005 — COSMIC desktop](0005-cosmic.md)
+- [0019 — GNOME desktop](0019-gnome.md)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
+- [0005 — COSMIC desktop](0005-cosmic.md)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [0009 — Home server: a GMKtec K17 with Lunar Lake at pole B](0009-home-server-k17.md)

@@ -7,15 +7,15 @@ cycle: runtime
 ## Direction
 
 The records are in place and the setup is in daily use. The desktop is
-put to the test again: GNOME is tried against COSMIC, on measures. The
-K17's measure stays on hold until there is a working power meter. New work
+GNOME ([0019](../kb/0019-gnome.md)); the direction of its workspaces stays
+an open tension, to be judged in use. The K17's measure stays on hold until there is a working power meter. New work
 enters only with a real need.
 
 ## Tasks
 
 | Cycle   | Obj. | Task                                          | Dep. |
 | ------- | ---- | --------------------------------------------- | ---- |
-| runtime | 1    | GNOME trial                                   | —    |
+| runtime | 1    | [Vertical workspaces in GNOME](../o2/vertical-workspaces.md) | — |
 | runtime | 1    | Measure the K17 on Linux                      | p1   |
 
 - `p1`: [0009](../kb/0009-home-server-k17.md), the points marked to verify:

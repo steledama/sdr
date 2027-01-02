@@ -26,8 +26,9 @@ The criteria, in order:
 
 1. **Copy and paste that flows** in the environment the other records
    fix: foot with TUIOS ([0012](0012-terminal-tuios.md)), sessions
-   reached over SSH and over TUIOS links, OSC 52, COSMIC on Wayland
-   ([0005](0005-cosmic.md)).
+   reached over SSH and over TUIOS links, OSC 52, a desktop on
+   Wayland: COSMIC at the time of the trial ([0005](0005-cosmic.md)), GNOME
+   today ([0019](0019-gnome.md)).
 2. **Regular development**, measured.
 3. A modal editor stays possible, not excluded up front.
 
@@ -198,7 +199,7 @@ editor.
 ## Consequences
 
 - **Vim has no entry in the application library.** Vim and GVim are
-  hidden by the rule of [0005](0005-cosmic.md), graphical applications
+  hidden by the rule of [0019](0019-gnome.md), graphical applications
   only: Vim opens in a TUIOS pane, and GVim does not exist in a build
   without a GUI.
 - **What the trial taught** (`luna`, 2026-12-24, reached from deck over
@@ -278,6 +279,7 @@ editor.
 
 Connections:
 
+- [0019 — GNOME desktop](0019-gnome.md)
 - [0005 — COSMIC desktop](0005-cosmic.md)
 - [0008 — Keyboard shortcuts](0008-keyboard-shortcuts.md)
 - [Vim common configuration](../o3/vim-common.vim)

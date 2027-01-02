@@ -15,21 +15,27 @@ record below it shapes the keys:
 
 - the ultrawide monitor invites vertical splits
   ([0001](0001-ultrawide-34-monitor.md));
-- COSMIC tiles windows and stacks workspaces ([0005](0005-cosmic.md));
+- GNOME places windows in halves and lines the workspaces up in a row, with
+  the keys of Windows for most of it ([0019](0019-gnome.md));
 - the multiplexer holds panes, workspaces, sessions and hosts in the
   terminal: TUIOS ([0012](0012-terminal-tuios.md)), after herdr;
 - the browser is Chromium ([0013](0013-chromium.md)), which keeps its
   defaults: it binds keys only to extension commands, not to its own.
 
-Daily work moves between three environments: COSMIC, foot with TUIOS, and
+Daily work moves between three environments: GNOME, foot with TUIOS, and
 Chromium. Shortcuts are what turns those separate choices into one workflow.
+And work, like life in general, often leads back to a Windows machine, which
+has keys of its own.
 
 ## Decision
 
 **Keep each program's defaults and customize only a few actions, using the
 same combination wherever the meaning is the same.** Moving from the
 terminal to the browser, the same gestures do the same things. Everything
-else stays standard, so any default documentation still applies.
+else stays standard, so any default documentation still applies. **On the
+desktop, where GNOME and Windows 11 differ, the key of Windows is added or
+preferred if it costs little**: the hand then finds the same keys on both
+(the custodian, 2027-01-02).
 
 The single page to print is the [shortcuts legend](../o3/shortcuts-legend.md).
 
@@ -50,7 +56,7 @@ Every shortcut here is one of three kinds, from best to worst:
    machine gets it with the rest of the system. This is one of the great
    advantages of a declarative environment.
 3. **Manual.** It cannot be declared, because the program keeps it in its
-   own settings (COSMIC's panels). It has to be
+   own settings. Since GNOME no shortcut is of this kind. It has to be
    set by hand on each machine or profile. Thanks to this repository it is
    at least documented and versioned, so setting it is a checklist, not a
    memory exercise.
@@ -59,11 +65,13 @@ Each choice below says its kind, and the legend marks it.
 
 ### One modifier per layer
 
-**Super** acts on windows (COSMIC), **Alt** on panes (TUIOS's default),
+**Super** acts on the desktop (GNOME), **Alt** on panes (TUIOS's default),
 and **Ctrl** on TUIOS's workspaces and sessions, with **Ctrl+Shift** on the
 vertical arrows for its hosts. The layers stay apart because each family
-is free in the other programs: COSMIC uses Super, and neither foot nor
-COSMIC binds Alt or Ctrl with the arrows. Alt with the arrows is TUIOS's
+is free in the other programs: neither foot nor GNOME binds Alt or Ctrl
+alone with the arrows (**measured**, GNOME's active keys on `luna`,
+2027-01-02). GNOME, like Windows, also takes a few keys with Alt: Alt+Tab,
+Alt+F4, and Alt+Esc, which meets TUIOS (see below). Alt with the arrows is TUIOS's
 own default, and in the pane it takes nothing the shell cannot do
 otherwise: bash's readline binds Alt+Left and Alt+Right to the jump by
 word, and Ctrl+Left and Ctrl+Right do the same (**measured** on `luna`,
@@ -139,40 +147,89 @@ as easy to press. Rejected before it:
 - Ctrl+Left and Ctrl+Right alone, which jump by word in the shell, the
   editor and AI agents.
 
-### Up and down: workspaces, sessions, hosts
+### The desktop: the keys of Windows
 
-*Kind:* default in COSMIC, declared in TUIOS.
+*Kind:* default, except those marked declared.
 
-The vertical arrows move through workspaces. In COSMIC, Super+Up and
-Super+Down move the focus between windows and, at the edge, continue to the
-workspace above or below. Super+Ctrl+Up and Super+Ctrl+Down go there
-directly. In TUIOS the same gesture, Ctrl+Up and Ctrl+Down, walks the
-sessions, the stack its sidebar shows on the left; in herdr it walked the
-workspaces. Ctrl+Shift+Up and Ctrl+Shift+Down, new with TUIOS, walk the
-hosts, the machines a TUIOS link reaches.
+| Action                              | GNOME                            | Kind     | Windows 11       |
+| ----------------------------------- | -------------------------------- | -------- | ---------------- |
+| Window on the left / right half     | Super+Left / Right               | default  | the same         |
+| Maximize / restore                  | Super+Up / Down                  | default  | the same         |
+| Window to the other monitor         | Super+Shift+arrows               | default  | the same, left and right |
+| Close the window                    | Alt+F4                           | default  | the same         |
+| Lock the screen                     | Super+L                          | default  | the same         |
+| Switch window                       | Alt+Tab                          | declared | the same         |
+| Workspace on the left / right       | Ctrl+Super+Left / Right          | declared | the same         |
+| Show the desktop                    | Super+D                          | declared | the same         |
+| File manager                        | Super+E                          | declared | the same         |
+| Settings                            | Super+I                          | declared | the same         |
+| The first applications of the bar   | Super+1, 2, 3                    | default, on a declared order | the same gesture |
 
-Two defaults of TUIOS meet these keys (**measured** on `luna`, `tuios
+The declared ones work (**measured**, the custodian's test on `luna`,
+2027-01-02).
+
+- **Alt+Tab goes by window.** GNOME's default goes by application, so two
+  windows of the browser are one entry. Super+Tab stays on the applications.
+- **Super+1, 2 and 3** open the file manager, the browser and the terminal,
+  in the order declared for the dash. Super+E stays beside Super+1, because it
+  works on any Windows, whatever the order of its bar.
+- **Ctrl+Super+arrows** are added beside GNOME's own keys for the
+  workspaces, Super+Alt and Ctrl+Alt with the arrows, which stay.
+- **A new window** needs no key of ours: Ctrl+N does it in the browser and in
+  the file manager.
+
+*Dropped* with the move to GNOME, each one a custom key less:
+
+- **Super+Enter for foot** ([COSMIC](0005-cosmic.md), 2026-12-16 to
+  2027-01-01, and for a day in GNOME) and **Super+B for the browser** (one
+  day): the numbers open both. They went at once, so that the hand learns the numbers.
+- **Super+Shift+O to turn the screen off**, with `wlopm` (until 2027-01-02):
+  Super+L locks and also turns the monitor off (**measured** on `luna`). The
+  difference is that coming back asks for the password.
+- **Super+Shift+P for the power dialog**, tried on COSMIC and dropped there:
+  the dialog only offered shutting down (**measured**), and a custom key is
+  one more thing to keep on every machine.
+
+### Workspaces left and right, sessions and hosts up and down
+
+*Kind:* default in GNOME with one declared pair, declared in TUIOS.
+
+In GNOME the workspaces are a row, and Ctrl+Super+Left and Right walk it;
+with Shift, Ctrl+Alt+Shift+Left and Right take the window along. In TUIOS
+Ctrl+Up and Ctrl+Down walk the sessions, the stack its sidebar shows on the
+left; in herdr the same gesture walked the workspaces. Ctrl+Shift+Up and
+Ctrl+Shift+Down, new with TUIOS, walk the hosts, the machines a TUIOS link
+reaches.
+
+**The two levels no longer share a direction**, and it is a loss. Until
+2027-01-01 COSMIC's workspaces were a vertical stack too, so the up and down
+arrows meant the same at both levels, and left and right were kept for
+windows and panes. This record had rejected horizontal workspaces for those
+reasons, and for the longer animation on a wide screen. The reasons still
+hold. For now the same gesture on Linux and on Windows weighs more, and
+TUIOS keeps the vertical arrows because its sidebar is vertical. The tension
+is stated in [0019](0019-gnome.md), and a
+[trial](../o2/vertical-workspaces.md) will judge vertical workspaces in
+GNOME.
+
+Two defaults of TUIOS meet its declared keys (**measured** on `luna`, `tuios
 keybinds explain`, 2026-12-30). In window mode Ctrl+Up and Ctrl+Down also
 swap the pane up and down: the swap stays on `K` and `J`. And the sessions
 already have default keys, Alt+Shift+P and Alt+Shift+N. The custom pair is
 kept (the custodian, 2026-12-30) because it follows the stack the sidebar
-shows, while the letters say nothing about direction. The gesture
-can be read on the screen: COSMIC's panel stands vertically on the left
-edge with the workspace widget, so the stack the arrows walk
-is visible in the same direction.
+shows, while the letters say nothing about direction.
 
-*Rejected:* horizontal workspaces. They would compete with the left and
-right arrows already used for windows and panes, break the mapping with the
-vertical widget, and make every switch animation longer on a wide screen
-(see [0005](0005-cosmic.md)).
-
-### Leaving: Super+Q closes, the prefix then `d` detaches
+### Leaving: Alt+F4 closes, the prefix then `d` detaches
 
 *Kind:* default.
 
-In COSMIC, Super+Q closes the window. In TUIOS, the prefix then `d`
+In GNOME, as in Windows, Alt+F4 closes the window. In TUIOS, the prefix then `d`
 detaches the client, TUIOS's default: the session stays alive in the
 daemon and comes back with `tuios`.
+
+*Dropped:* Super+Q to close the window, COSMIC's default until 2027-01-01. It
+is more comfortable and natural than Alt+F4, and I miss it. In GNOME it would
+be a custom key, and a habit that Windows betrays.
 
 *Dropped:* Ctrl+Q to detach, declared in TUIOS from the move to it until
 2026-12-24. The reasoning was that Ctrl+Q is free in the shell, the
@@ -204,6 +261,12 @@ leaves TUIOS in window mode, so typing in the pane starts with Enter or
 `i`. Plain Esc acts on TUIOS only in window mode: in terminal mode it
 belongs to the program, which the editor needs.
 
+Under GNOME, window mode is entered with the prefix then `Esc`. Alt+Esc is
+also GNOME's default to go through the windows (**measured**, the active keys
+on `luna`, 2027-01-02), as it is in Windows, so the desktop takes it before
+the terminal sees it (**derived**, to be tried). TUIOS's other default is
+enough, and nothing is changed.
+
 Ctrl+Shift+V pastes the host's clipboard into the pane, whatever program
 runs in it: TUIOS does it, not foot nor the program
 ([0016](0016-terminal-editor.md)).
@@ -224,7 +287,7 @@ documentation page already describes it.
 Caps Lock makes it a single key: pressed alone it sends Ctrl+B, held with
 another key it acts as Ctrl. keyd does it, declared in NixOS
 (`overload(control, C-b)`), and since it works below the keyboard layout it
-holds in COSMIC, in the terminal and on the console. It applies to every
+holds in the desktop, in the terminal and on the console. It applies to every
 machine, at home and at work, not only to deck where it was first tried:
 the same key everywhere is what keeps the gesture in the hands. The cost
 goes with it: Caps Lock as a caps lock is gone, on every machine and for
@@ -240,53 +303,16 @@ same.
 - The key left of 1, which is a dead key on a US international layout and
   would reach the multiplexer only on the second press.
 
-### Two desktop additions
-
-*Kind:* declared, custom shortcuts that Home Manager installs as COSMIC
-defaults, with the screen-off tool they call. Until 2026-12-25 they were
-manual, set by hand in COSMIC's settings on every host.
-
-The two keys sit in the shortcuts' `custom` file in the Home Manager
-profile's `share/cosmic`, which comes before the system's one in the data
-directories; copies of COSMIC's `defaults` and `system_actions` files sit
-next to it, or the folder would hide the base shortcuts
-([0005](0005-cosmic.md), Alternatives). It is not a read-only file in
-`~/.config`: Settings stay free and the user file they write wins
-(**declared**, `nixos` commit c2ef2ea, from the `nixos` session).
-
-Super+Enter opens foot, the terminal ([0012](0012-terminal-tuios.md)),
-since 2026-12-16. It replaces the default
-Super+T, which opened foot only while foot was chosen as the default
-terminal; the custodian found the custom shortcut more practical. Today
-COSMIC's "Terminal" system action names `cosmic-term`, which is not
-installed, so Super+T opens nothing (**measured** on `luna`, 2026-12-25;
-[0005](0005-cosmic.md), Alternatives).
-
-Super+Shift+O turns the screen off. It fires after one second, because the
-compositor wakes the screens on the first input, key release included, and
-the screen turns back on from the keyboard or the mouse.
-
-One other addition was tried and dropped, because each custom key is one
-more thing to keep on every machine and minimalism weighs more than a small
-gain:
-
-- **Super+Shift+P for the power dialog.** COSMIC binds its power action
-  (`cosmic-osd shutdown`) only to the physical power button, and the
-  settings app does not offer it in its list, so the key had to be written
-  by hand in the `custom` shortcuts file. It works, but the dialog it opens
-  only offers shutting down, without restart or suspend (**measured**). The
-  panel's power applet remains the place for those choices.
-
 ## Consequences
 
-- The custom keys live in three places. TUIOS's are declared in its
+- The custom keys live in three places, all declared. TUIOS's are declared in its
   common file, [`tuios-common.toml`](../o3/tuios-common.toml), which the
   flakes of the home nixos and the work nixos take as an input and
   install read-only in `~/.config/tuios/config.d/`, while `config.toml` stays
   mutable and
   wins. Caps Lock as the prefix (keyd) is declared in the NixOS
-  configuration. COSMIC's two are declared in Home Manager as defaults
-  that Settings can override ([0005](0005-cosmic.md)). The browser has none:
+  configuration. GNOME's are defaults in the system module that installs
+  it, and Settings can override them ([0019](0019-gnome.md)). The browser has none:
   Chromium
   keeps its defaults ([0013](0013-chromium.md)).
 - A configuration that follows this record should declare every declared
@@ -307,19 +333,22 @@ gain:
   browser means new free combinations and new collisions.
 - Chromium lets keys be bound to its own commands: the split view could
   then get a key again.
-- COSMIC changes the layout of its shortcut files, or makes a declared
-  folder stop hiding the system's one.
+- The [trial of vertical workspaces](../o2/vertical-workspaces.md) ends: if
+  they win, the keys of the workspaces change.
+- GNOME or Windows changes one of the keys they share.
 
 Connections:
 
-- [0005 — COSMIC desktop](0005-cosmic.md)
+- [0019 — GNOME desktop](0019-gnome.md)
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
 - [0013 — Chromium](0013-chromium.md)
 - [0016 — Terminal text editor: Vim](0016-terminal-editor.md)
 - [TUIOS common configuration](../o3/tuios-common.toml)
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
+- [0005 — COSMIC desktop](0005-cosmic.md)
 - [0007 — Firefox](0007-firefox.md)
+- [Vertical workspaces in GNOME](../o2/vertical-workspaces.md)
 - [Shortcuts legend](../o3/shortcuts-legend.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
 - [0017 — Shell: bash](0017-shell.md)

@@ -33,7 +33,7 @@ be installed.
 
 | Program                          | Role                               | Record                                  |
 | -------------------------------- | ---------------------------------- | --------------------------------------- |
-| COSMIC                           | desktop                            | [0005](0005-cosmic.md)                  |
+| GNOME                            | desktop                            | [0019](0019-gnome.md)                   |
 | foot                             | terminal emulator                  | [0012](0012-terminal-tuios.md)          |
 | TUIOS                            | multiplexer                        | [0012](0012-terminal-tuios.md)          |
 | bash                             | shell                              | [0017](0017-shell.md)                   |
@@ -42,11 +42,12 @@ be installed.
 | Bitwarden (extension and `bw`)   | secrets                            | [0010](0010-secrets-bitwarden.md)       |
 | Floccus                          | bookmarks, a browser extension     | [0014](0014-bookmarks-floccus.md)       |
 
-### COSMIC's own applications
+### GNOME's own applications
 
-Files, Text Editor, Viewer, Media Player, Document Reader, System
-Monitor, Screenshot and Settings: the desk's everyday graphical tools,
-chosen with the desktop ([0005](0005-cosmic.md)). Beside them the library
+Files, Text Editor, Loupe (images), Showtime (video), Papers (PDF),
+System Monitor and Settings, with the built-in screenshot: the desk's
+everyday graphical tools, chosen with the desktop
+([0019](0019-gnome.md)). Beside them the library
 keeps three system entries on purpose: Print management (CUPS), the
 NixOS Manual and the advanced network configuration.
 
@@ -58,7 +59,7 @@ NixOS Manual and the advanced network configuration.
 | rclone         | every host     | mounts Google Drive, streamed over FUSE                             |
 | Claude Code, Codex, Pi | every host | the coding agents that do most of the work in the terminal; a line, not a record, for now |
 | lftp           | every host     | FTP, SFTP and FTPS, used rarely                                     |
-| btop           | every host     | a resource monitor that works over SSH, where COSMIC's is not      |
+| btop           | every host     | a resource monitor that works over SSH, where GNOME's is not       |
 | md2pdf         | every host     | Markdown to PDF, for the shortcuts legend's release among others   |
 | NAPS2          | `luna`         | the scanner, with OCR                                               |
 | aMule          | `luna`         | peer-to-peer downloads into `~/sync`, a service with a web interface |
@@ -75,7 +76,7 @@ NixOS Manual and the advanced network configuration.
   the agents.
 - **Terminal utilities:** fzf, zoxide, direnv, jq, ripgrep, tree, bc,
   zip, imagemagick, ffmpeg, poppler-utils, qpdf, openssl, fastfetch, wev,
-  wl-clipboard, wlopm, and nano, the rescue editor from the NixOS base
+  wl-clipboard, and nano, the rescue editor from the NixOS base
   ([0016](0016-terminal-editor.md)).
 - **Services behind other choices:** keyd, which makes Caps Lock the
   prefix ([0008](0008-keyboard-shortcuts.md)), and socat, which carries the
@@ -92,7 +93,7 @@ NixOS Manual and the advanced network configuration.
 The version scripts of the home `nixos` (`system-versions.sh`,
 `home-versions.sh`), which decide updates, follow the programs of this
 inventory that change often and weigh at build time: the kernel,
-Chromium, COSMIC, foot, TUIOS, bash, Vim, Git, Node.js, Docker, Syncthing,
+Chromium, GNOME, foot, TUIOS, bash, Vim, Git, Node.js, Docker, Syncthing,
 the agents, and per host NAPS2, llama.cpp and whisper.cpp. A program added
 here that is heavy or fast-moving joins them; a program dropped here
 leaves them (fish leaves with [0017](0017-shell.md)).
@@ -101,6 +102,10 @@ leaves them (fish leaves with [0017](0017-shell.md)).
 
 Dropped from the desk, so that they are not reinstalled by habit:
 
+- **COSMIC's applications** (until 2027-01-01): they left with the desktop
+  ([0005](0005-cosmic.md)), replaced one for one by GNOME's.
+- **wlopm** (until 2027-01-02): it turned the screen off on COSMIC; in GNOME
+  Super+L does it ([0008](0008-keyboard-shortcuts.md)).
 - **AbiWord, Gnumeric, Inkscape** (until 2026-12-25): a word processor,
   a spreadsheet and a vector editor, not used for a long time
   (**declared**, the custodian; `nixos` commit b780e37).
@@ -135,6 +140,7 @@ Connections:
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
 - [0017 — Shell: bash](0017-shell.md)
 - [0016 — Terminal text editor: Vim](0016-terminal-editor.md)
+- [0019 — GNOME desktop](0019-gnome.md)
 - [0005 — COSMIC desktop](0005-cosmic.md)
 - [0010 — Secrets: Bitwarden](0010-secrets-bitwarden.md)
 - [0013 — Chromium](0013-chromium.md)

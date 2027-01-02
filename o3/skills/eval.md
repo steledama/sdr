@@ -20,7 +20,7 @@ is read when the custodian brings it.
 - **Hardware market** — candidates the custodian brings, scored against the
   criteria of record 0002 in [the watchlist](../../i2/watchlist.md).
   Feedback: the candidate's source page, read as data.
-- **Upstream releases** — COSMIC, TUIOS, and Rex
+- **Upstream releases** — GNOME, TUIOS, and Rex
   ([i1](../../i1/rex.md)) for a Linux client, seen in a session. Feedback: the release notes.
 
 ## Examples of provenance
@@ -28,6 +28,6 @@ is read when the custodian brings it.
 The markers are defined in the README, «How to read a record»; in this domain:
 
 - **measured**: a setting or a figure tested on this desk's machines,
-  such as battery life or a shortcut that works under COSMIC;
+  such as battery life or a shortcut that works under GNOME;
 - **declared**: what a vendor, a reviewer or upstream release notes state;
 - **derived**: computed from the two above, never a keystone.
