@@ -65,21 +65,20 @@ Each choice below says its kind, and the legend marks it.
 
 ### One modifier per layer
 
-**Super** acts on the desktop (GNOME), **Alt** on panes (TUIOS's default),
-and **Ctrl** on TUIOS's workspaces and sessions, with **Ctrl+Shift** on the
-vertical arrows for its hosts. The layers stay apart because each family
-is free in the other programs: neither foot nor GNOME binds Alt or Ctrl
-alone with the arrows (**measured**, GNOME's active keys on `luna`,
-2027-01-02). GNOME, like Windows, also takes a few keys with Alt: Alt+Tab,
-Alt+F4, and Alt+Esc, which meets TUIOS (see below). Alt with the arrows is TUIOS's
-own default, and in the pane it takes nothing the shell cannot do
-otherwise: bash's readline binds Alt+Left and Alt+Right to the jump by
-word, and Ctrl+Left and Ctrl+Right do the same (**measured** on `luna`,
-bash 5.3, 2026-12-29; [0017](0017-shell.md)).
-Until 2026-12-25 the shell was fish, where they walked the directory
-history, a default's cost then accepted. Vim, the editor
-([0016](0016-terminal-editor.md)), uses none of these families; an editor
-without modes would, which is one reason it was dropped.
+**Super** acts on the desktop (GNOME), **Alt** on panes (TUIOS's default), and
+**Ctrl** on TUIOS's workspaces and sessions, with **Ctrl+Shift** on the
+vertical arrows for its hosts. The layers stay apart because each family is
+free in the other programs: neither foot nor GNOME binds Alt or Ctrl alone
+with the arrows (**measured**, GNOME's active keys on `luna`, 2027-01-02).
+GNOME, like Windows, also takes a few keys with Alt: Alt+Tab, Alt+F4, and
+Alt+Esc, which meets TUIOS (see below). Alt with the arrows is TUIOS's own
+default, and in the pane it takes nothing the shell cannot do otherwise:
+bash's readline binds Alt+Left and Alt+Right to the jump by word, and
+Ctrl+Left and Ctrl+Right do the same (**measured** on `luna`, bash 5.3,
+2026-12-29; [0017](0017-shell.md)). Until 2026-12-25 the shell was fish, where
+they walked the directory history, a default's cost then accepted. Vim, the
+editor ([0016](0016-terminal-editor.md)), uses none of these families; an
+editor without modes would, which is one reason it was dropped.
 
 *Rejected:* a single modifier for everything. It would collide with the
 desktop or with the shell, and the hand would no longer tell which layer it
@@ -262,10 +261,9 @@ leaves TUIOS in window mode, so typing in the pane starts with Enter or
 belongs to the program, which the editor needs.
 
 Under GNOME, window mode is entered with the prefix then `Esc`. Alt+Esc is
-also GNOME's default to go through the windows (**measured**, the active keys
-on `luna`, 2027-01-02), as it is in Windows, so the desktop takes it before
-the terminal sees it (**derived**, to be tried). TUIOS's other default is
-enough, and nothing is changed.
+also GNOME's default to go through the windows, as it is in Windows, and the
+desktop takes it: it does not reach TUIOS (**measured**, the custodian's
+test, 2027-01-02). TUIOS's other default is enough, and nothing is changed.
 
 Ctrl+Shift+V pastes the host's clipboard into the pane, whatever program
 runs in it: TUIOS does it, not foot nor the program
