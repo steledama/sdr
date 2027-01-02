@@ -20,23 +20,51 @@ habit that Windows betrays?
 
 ## Current state
 
-- V-Shell is in nixpkgs for GNOME 49 to 51 (**declared**).
-- GNOME already binds Ctrl+Alt+Up and Down to the workspace above and below,
-  and with Shift to sending the window there (**measured**, the active keys
-  on `luna`, 2027-01-02). Whether they work as they are with V-Shell is to be
-  tried.
+The custodian chose `game` on 2027-01-02: it has the 21:9
+([0001](../kb/0001-ultrawide-34-monitor.md)), where the difference is
+greatest, and Windows beside it to compare. Asked of `nixos` the same day.
+
+Read in the code of V-Shell 125, which nixpkgs carries and which supports
+GNOME 51 (**measured**, its sources; not yet seen in use):
+
+- **Installing it is not enough**: its default keeps the workspaces
+  horizontal. The direction comes from the position of the thumbnails in the
+  overview, `ws-thumbnails-position`: 0 is left and vertical, 6, the default,
+  is bottom and horizontal.
+- **It writes in the user's own keys.** With `enable-page-shortcuts`, on by
+  default, it saves the whole lists of the workspace keys in the user's
+  dconf, where they hide the defaults `nixos` declares, also after the
+  extension is gone. It is turned off for the trial.
+- **It changes much more than the direction**: dash, search, application
+  grid, notifications, panel. Each part is a module that can be turned off.
+
+GNOME already binds Ctrl+Alt+Up and Down to the workspace above and below,
+and with Shift to sending the window there (**measured**, the active keys on
+`luna`, 2027-01-02).
+
+## Setup
+
+Only on `game`, and undone without a trace. By the third rule of
+[0004](../kb/0004-nixos.md) a preference is tried first and declared later, so
+the settings are the user's, set by hand, and only the package is declared.
+
+- `ws-thumbnails-position` 0: vertical, with the thumbnails on the left, the
+  side of TUIOS's sidebar.
+- `enable-page-shortcuts` off.
+- Modules on: workspace, workspace animation, workspace switcher popup, swipe
+  tracker. All the others off, unless one proves necessary.
+- Ctrl+Super+Up and Down beside GNOME's Ctrl+Alt+Up and Down, so that the
+  gesture is the one of today, turned.
 
 ## Steps
 
-1. V-Shell on one host, which the custodian chooses. The difference is
-   greatest on the 21:9, which is on `norvegia` at work and on `game` at home
-   ([0001](../kb/0001-ultrawide-34-monitor.md)); `game` has Windows beside it
-   to compare. Of the extension, only the direction of the workspaces is
-   used.
+1. `nixos` prepares `game`, and the custodian checks at the login that the
+   workspaces are vertical and the rest of GNOME is as before.
 2. Some days of work, with the custodian's notes on: how the switch reads on
    the wide screen, the keys, the hand's mistakes when it goes back to
    Windows, and anything the extension breaks or slows down.
-3. The verdict in 0019, by the custodian.
+3. The verdict in 0019, by the custodian. If horizontal stays, `nixos`
+   removes the package and resets the keys set for the trial.
 
 ## Completion criterion
 
