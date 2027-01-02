@@ -36,6 +36,17 @@ possible** (the custodian, 2027-01-02).
   ([0012](0012-terminal-tuios.md)).
 - **Almost everything by default.** No extension, no setting to redo by hand
   on each machine, and few declared keys.
+- **It takes customizations away.** On `luna` the two HDMI monitors share one
+  sound card, and COSMIC listed only the active one: since 2026-12-26 a
+  declared audio rule had kept both outputs in the list, also when unplugged.
+  GNOME lists by itself what is connected, and switches when I choose. The
+  rule is gone (`nixos` 031dc57), and after a new login the outputs are all
+  there (**measured** on `luna`, the custodian and the `nixos` session,
+  2027-01-02). One HDMI output is active at a time, as before. It is the rule
+  of [0000](0000-human-centered-design.md) at work: the best customization is
+  the one that is not needed.
+- **It feels more finished**, in this and in many other details
+  (**declared**, the custodian, 2027-01-02).
 - **A designed experience, taken as it is.** GNOME is thought out as a whole,
   with few options on purpose, where KDE makes a value of configurability.
   It is *opinionated*, and its opinions put first the two things this
