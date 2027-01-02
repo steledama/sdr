@@ -91,6 +91,8 @@ is in the [customizations](../o3/customizations.md). Its reasons:
   proves to need them.
 - **Continuity.** The browser opens where it was left, and asks where each
   download goes.
+- **Ctrl+Tab goes back to the last tab used**, the gesture of Alt+Tab, for
+  the reasons in [0008](0008-keyboard-shortcuts.md).
 - **The same toolbar, in the same order**, so the hand finds the same button
   in the same place everywhere (the custodian, 2027-01-02). The bookmarks bar
   is always shown.

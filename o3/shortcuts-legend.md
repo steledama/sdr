@@ -51,5 +51,5 @@ Kind: unmarked = default, **(D)** = declared (NixOS, and TUIOS's common file
 
 | Action                                                       | Shortcut                                            |
 | ------------------------------------------------------------ | --------------------------------------------------- |
-| Next / previous tab                                          | `Ctrl + Tab` / `Ctrl + Shift + Tab`                 |
+| Last tab used / tabs in order                                | `Ctrl + Tab` (M) / `Ctrl + PageDown`, `Ctrl + PageUp` |
 | New tab / close tab                                          | `Ctrl + T` / `Ctrl + W`                             |

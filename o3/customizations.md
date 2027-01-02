@@ -87,7 +87,7 @@ included, so it is not listed.
 | Clipboard over OSC 52, forced: `osc52_force_avail`, `osc52_disable_paste`, `packadd! osc52`, `clipmethod=osc52`, `clipboard=unnamedplus` | D | `vim-common.vim` | [0016](../kb/0016-terminal-editor.md) |
 | `EDITOR` and `VISUAL` are `vim`                              | D    | Home Manager                | [0016](../kb/0016-terminal-editor.md)    |
 
-## Chromium — 13 manual, 1 declared
+## Chromium — 14 manual, 1 declared
 
 The manual lines are the checklist for a new profile, personal or work, to go
 through in order on every host, at home and at work; the Italian names are
@@ -107,11 +107,11 @@ those of the interface.
 | Bookmarks bar always shown («Mostra barra dei preferiti»), without tab groups («Mostra gruppi di schede nella barra dei preferiti») | M | Settings, appearance | [0013](../kb/0013-chromium.md) |
 | Toolbar: Home, Forward and split view on; new Incognito window, History and Downloads on, in this order; the other buttons off; Bitwarden, then Floccus pinned | M | Customize your toolbar; extensions menu | [0013](../kb/0013-chromium.md) |
 | Colors: grey for the personal profile, blue `#8cabe4`, the first color after the grey, for the work one; mode: Device («Dispositivo») | M | Customize panel | [0013](../kb/0013-chromium.md) |
+| `Ctrl + Tab` goes to the last tab used: Switch between two most recently used tabs with Ctrl+Tab («Passa tra le due schede utilizzate più di recente con Ctrl+Tab»), on | M | Settings, appearance | [0008](../kb/0008-keyboard-shortcuts.md) |
 | Bitwarden extension, signed in to the home or work vault | M | Extension | [0010](../kb/0010-secrets-bitwarden.md) |
 | Floccus syncs the bookmarks through Google Drive; browser sync off | M | Extension | [0014](../kb/0014-bookmarks-floccus.md) |
 
-Chromium's keys stay at their defaults, with Ctrl+Tab by recent use on trial
-([plan](../o1/plan.md)). Firefox's two manual keys for split view and its
+Chromium's other keys stay at their defaults. Firefox's two manual keys for split view and its
 declared telemetry policy left with Firefox ([0007](../kb/0007-firefox.md)).
 
 ## WireGuard — 1, declared
@@ -122,4 +122,4 @@ declared telemetry policy left with Firefox ([0007](../kb/0007-firefox.md)).
 
 ## Totals
 
-13 manual, 24 declared.
+14 manual, 24 declared.

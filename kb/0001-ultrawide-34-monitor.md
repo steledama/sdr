@@ -38,8 +38,8 @@ I think of it as a *cognitive* monitor rather than a productivity gadget:
   end it was not the most important one.
 - **It asks for vertical workspaces.** Switching between them would scroll
   the short side of the screen, not the long one, so the eye would travel
-  little. Today they are horizontal, for consistency with Windows, and the
-  tension is open (see [0019](0019-gnome.md)).
+  little. They are horizontal all the same: the vertical ones were tried on
+  this monitor and cost too much customization (see [0019](0019-gnome.md)).
 - **A secondary surface below.** The laptop's screen, smaller and lower,
   holds work kept apart from the main task: a chat, a terminal on a
   peripheral host. Reaching it takes a slight lowering of the gaze: not

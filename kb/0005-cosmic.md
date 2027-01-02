@@ -6,8 +6,8 @@ status: superseded
 
 Superseded by [0019](0019-gnome.md): measured, GNOME is the lighter of the
 two, its keys match those of Windows, and the native tiling was hardly used.
-The reasons for vertical workspaces below still hold: 0019 weighs them
-against the consistency with Windows, and keeps the question open.
+The reasons for vertical workspaces below still hold: 0019 tried them in
+GNOME and dropped them for the customization they cost.
 
 - **Area:** desktop environment
 

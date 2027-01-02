@@ -38,6 +38,8 @@ possible** (the custodian, 2027-01-02).
   on each machine, and few declared keys.
 - **A designed experience, taken as it is.** GNOME is thought out as a whole,
   with few options on purpose, where KDE makes a value of configurability.
+  It is *opinionated*, and its opinions put first the two things this
+  repository puts first, usability and minimalism ([goal](../goal.md)).
   That suits me, and it is one of the reasons I choose it. To customize it
   heavily is to betray its design: it can be done, but knowingly (the
   custodian, 2027-01-02).
@@ -72,7 +74,7 @@ is not counted. The figure is indicative, and memory is not what decides.
 The script that took it is in the history of this repository
 (`o2/session-memory.py`, until commit 807d139).
 
-### An open tension: the direction of the workspaces
+### Horizontal workspaces, at a known cost
 
 *Kind:* none: horizontal workspaces are GNOME's default.
 
@@ -105,13 +107,25 @@ directions here, and this record does not pretend otherwise.
   overview all move left and right. What 0005 called a nightmare was a
   vertical widget with a horizontal movement.
 
-**For now consistency with Windows weighs more**, and the workspaces stay
-horizontal. It is a provisional balance, not a verdict: the extension
-V-Shell, in nixpkgs for GNOME 49 to 51, offers vertical workspaces
-(**declared**, its description), and a
-[trial](../o2/vertical-workspaces.md) is planned to judge them in use. Its
-outcome can change the direction of the workspaces, not the choice of GNOME,
-so it does not hold this record back.
+**Horizontal stays** (the custodian, 2027-01-02). Vertical workspaces were
+tried the same day on `game`, on the 21:9, with the extension V-Shell 125. It
+worked: keys and animation were vertical, and bar, dash, search and
+notifications as before (**measured**, the custodian). It was dropped for its
+cost:
+
+- **The workspace dots in GNOME's bar stay horizontal**, always in view. The
+  widget says left and right while the screen moves up and down: the broken
+  mapping that 0005 warned against, now the other way round. Turning them too
+  would be one more customization.
+- **Each fix calls for the next.** To change the direction alone the
+  extension needed thirteen modules turned off, one option turned off to keep it
+  from writing in the user's keys, and two keys added, on every host and to be
+  checked at every GNOME release.
+- **Windows stays horizontal** whatever is done here.
+
+The reasons for vertical workspaces above still hold, and what is lost with
+them is real. It is accepted: a somewhat worse mapping costs less than a
+customization that grows and has to be kept and repeated on every machine.
 
 ### How its defaults are declared
 
@@ -171,8 +185,8 @@ from the system path.
   used, and its keys are its own: Super with the arrows moves the focus,
   where Windows and GNOME place the window.
 - **Vertical workspaces and Super+Q in GNOME from the start:** left out of
-  the trial, to judge GNOME close to its defaults. The workspaces get a trial
-  of their own (see above). Super+Q stays out
+  the trial, to judge GNOME close to its defaults. The workspaces had a trial
+  of their own and were dropped (see above). Super+Q stays out
   ([0008](0008-keyboard-shortcuts.md)).
 - **Declaring the defaults from the home**, which would save the `sudo`
   (dropped on 2027-01-02). Home Manager's `dconf.settings` writes the
@@ -199,13 +213,13 @@ from the system path.
 - **There is no notification area.** A program that lives there has no place
   to show itself: on `game` OpenRGB's window no longer starts at the login
   (**declared**, the `nixos` session, 2027-01-02).
-- An extension is a dependency that a GNOME release can break. V-Shell, if
-  it is kept, brings that cost in.
+- No extension is in use: each one is a dependency that a GNOME release can
+  break.
 
 ## Revisit when
 
-- The [trial of vertical workspaces](../o2/vertical-workspaces.md) ends: the
-  tension above is settled here, either way.
+- GNOME offers vertical workspaces by itself, dots included: the reasons for
+  them are above.
 - Daily use on `deck` (touch, rotation, battery) or on `game` (NVIDIA) shows
   a problem: GNOME runs on both (**measured**, 2027-01-02, session and GDM up
   and no failed unit). The only note on their use so far is that GDM shows
@@ -221,5 +235,4 @@ Connections:
 - [0000 — Human-centered design as the criterion](0000-human-centered-design.md)
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
 - [0012 — Terminal: foot with TUIOS](0012-terminal-tuios.md)
-- [Vertical workspaces in GNOME](../o2/vertical-workspaces.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)

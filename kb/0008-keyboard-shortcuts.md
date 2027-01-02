@@ -56,7 +56,7 @@ Every shortcut here is one of three kinds, from best to worst:
    machine gets it with the rest of the system. This is one of the great
    advantages of a declarative environment.
 3. **Manual.** It cannot be declared, because the program keeps it in its
-   own settings. Since GNOME no shortcut is of this kind. It has to be
+   own settings. Only Chromium's Ctrl+Tab is of this kind. It has to be
    set by hand on each machine or profile. Thanks to this repository it is
    at least documented and versioned, so setting it is a checklist, not a
    memory exercise.
@@ -93,14 +93,23 @@ One exception, on the vertical arrows: there the arrow already gives the
 direction, so Shift climbs a level instead, from TUIOS's sessions
 (Ctrl+Up and Ctrl+Down) to its hosts (Ctrl+Shift+Up and Ctrl+Shift+Down).
 
-### Tabs and workspaces: Ctrl+Tab and Ctrl+Shift+Tab
+### Ctrl+Tab: the last tab in the browser, the next workspace in TUIOS
 
-*Kind:* default in Chromium, declared in TUIOS.
+*Kind:* manual in Chromium, declared in TUIOS.
 
-The combination is native in the browser and added in TUIOS on top of its
-defaults. TUIOS has no tabs: its nearest unit
-is the workspace, so Ctrl+Tab moves to the next workspace that has panes.
-In herdr the same keys moved between tabs.
+In Chromium Ctrl+Tab goes to the last tab used, not to the next one (the
+custodian, 2027-01-02, after a trial on the home hosts): in my flow I go back
+and forth between two tabs far more often than I walk them in order. It is an
+option of Chromium's, "Switch between two most recently used tabs with
+Ctrl+Tab", set in each profile ([0013](0013-chromium.md)). It is the gesture
+of Alt+Tab between windows, in GNOME and in Windows. The tabs in order are on
+Chromium's defaults, Ctrl+PageDown and Ctrl+PageUp.
+
+In TUIOS the keys are added on top of its defaults, and Ctrl+Tab moves to the
+next workspace that has panes, in order; with Shift, to the previous one.
+
+Until 2027-01-02 the two meant the same, the next unit in order, and that
+consistency is the price. It is paid because the gesture gained is used more.
 
 *Rejected:* COSMIC's terminal, which captures Ctrl+Tab. This is why the
 terminal is foot ([0012](0012-terminal-tuios.md)).
@@ -205,11 +214,10 @@ reaches.
 arrows meant the same at both levels, and left and right were kept for
 windows and panes. This record had rejected horizontal workspaces for those
 reasons, and for the longer animation on a wide screen. The reasons still
-hold. For now the same gesture on Linux and on Windows weighs more, and
-TUIOS keeps the vertical arrows because its sidebar is vertical. The tension
-is stated in [0019](0019-gnome.md), and a
-[trial](../o2/vertical-workspaces.md) will judge vertical workspaces in
-GNOME.
+hold, but the same gesture on Linux and on Windows weighs more, and
+TUIOS keeps the vertical arrows because its sidebar is vertical. Vertical
+workspaces were tried in GNOME and dropped for the customization they cost
+([0019](0019-gnome.md)).
 
 Two defaults of TUIOS meet its declared keys (**measured** on `luna`, `tuios
 keybinds explain`, 2026-12-30). In window mode Ctrl+Up and Ctrl+Down also
@@ -303,16 +311,16 @@ same.
 
 ## Consequences
 
-- The custom keys live in three places, all declared. TUIOS's are declared in its
+- The declared keys live in three places. TUIOS's are declared in its
   common file, [`tuios-common.toml`](../o3/tuios-common.toml), which the
   flakes of the home nixos and the work nixos take as an input and
   install read-only in `~/.config/tuios/config.d/`, while `config.toml` stays
   mutable and
   wins. Caps Lock as the prefix (keyd) is declared in the NixOS
   configuration. GNOME's are defaults in the system module that installs
-  it, and Settings can override them ([0019](0019-gnome.md)). The browser has none:
-  Chromium
-  keeps its defaults ([0013](0013-chromium.md)).
+  it, and Settings can override them ([0019](0019-gnome.md)). The browser
+  declares none: its one custom key, Ctrl+Tab, is set by hand in each profile
+  ([0013](0013-chromium.md)).
 - A configuration that follows this record should declare every declared
   key exactly as written here, and list its manual keys as a checklist.
   Divergences are what this repository exists to catch: a different prefix
@@ -331,8 +339,6 @@ same.
   browser means new free combinations and new collisions.
 - Chromium lets keys be bound to its own commands: the split view could
   then get a key again.
-- The [trial of vertical workspaces](../o2/vertical-workspaces.md) ends: if
-  they win, the keys of the workspaces change.
 - GNOME or Windows changes one of the keys they share.
 
 Connections:
@@ -346,7 +352,6 @@ Connections:
 - [0001 — A 34" 21:9 monitor at 2560×1080](0001-ultrawide-34-monitor.md)
 - [0005 — COSMIC desktop](0005-cosmic.md)
 - [0007 — Firefox](0007-firefox.md)
-- [Vertical workspaces in GNOME](../o2/vertical-workspaces.md)
 - [Shortcuts legend](../o3/shortcuts-legend.md)
 - [0004 — NixOS, with flakes and Home Manager](0004-nixos.md)
 - [0017 — Shell: bash](0017-shell.md)

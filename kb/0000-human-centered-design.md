@@ -38,8 +38,9 @@ means these principles:
   your head. That is also why animations should be short and travel the
   shortest path ([0019](0019-gnome.md)).
 - **Consistency and conceptual model.** The same gesture means the same thing
-  everywhere: Ctrl+Tab moves to the next tab in the browser and to the
-  next workspace, the nearest unit, in the terminal. One conceptual model
+  everywhere: Super+Left and Super+Right place a window on a half, on Linux
+  and on Windows, and Ctrl+Tab in the browser goes back to the last tab as
+  Alt+Tab goes back to the last window. One conceptual model
   across layers makes the user's model match the system's
   ([0008](0008-keyboard-shortcuts.md)). It reaches the machines I do not
   choose, too: Windows is met everywhere, so a gesture that holds on both
@@ -66,6 +67,24 @@ means these principles:
   21:9 monitor as a "cognitive monitor" ([0001](0001-ultrawide-34-monitor.md))
   is this idea applied to hardware.
 
+### When usability and minimalism pull apart
+
+Minimalism is the other objective ([goal](../goal.md)): a small setup, close
+to its defaults. Most of the time the two agree, because a default is already
+documented, already the same everywhere, and nothing to remember. When they do
+not, **a customization is kept if it gives back more than it costs to set, to
+repeat on every machine and to maintain; in doubt, the default wins** (the
+custodian, 2027-01-02). Usability stays the first criterion, but a small gain
+does not justify a cost that grows.
+
+Two cases decided on the same day show both outcomes:
+
+- **Dropped: vertical workspaces in GNOME.** A better mapping, but an
+  extension to bend, whose every fix called for another, on every host
+  ([0019](0019-gnome.md)).
+- **Kept: Ctrl+Tab to the last tab used in Chromium.** One switch for each
+  profile, and a gain at every use ([0008](0008-keyboard-shortcuts.md)).
+
 ## Consequences
 
 - A choice that wins on power or looks but loses on mapping, feedback or
@@ -73,9 +92,9 @@ means these principles:
   ([0002](0002-desktop-compute.md)) is an example.
 - The principles can pull against each other, and then the record says so
   instead of hiding it. On a wide screen mapping and feedback ask for
-  vertical workspaces, consistency with Windows for horizontal ones: today
-  the second weighs more, and the question stays open
-  ([0019](0019-gnome.md)).
+  vertical workspaces, consistency with Windows for horizontal ones. The
+  vertical ones were tried and dropped, because the customization they asked
+  for cost more than the better mapping gave ([0019](0019-gnome.md)).
 - Records state the human-centered argument explicitly, next to the
   technical one.
 - Screenshots belong in the repository, because a layout is judged by

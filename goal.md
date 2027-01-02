@@ -39,6 +39,18 @@ declare where they diverge, so that muscle memory holds across machines.
   (see [World](world.md)). Measurement gap: `sdr` does not read them; the
   home coordinator `nixos` does.
 
+### 4. Minimalism
+
+The setup stays small: defaults first, one tool for each job, and every
+customization earns its place. Each one is a cost, to set, to repeat on every
+machine and to maintain, so it is kept only if it gives back more than it
+costs. When this objective and usability pull apart, the rule is in
+[0000](kb/0000-human-centered-design.md).
+
+- **Signals**: the totals of the [customizations](o3/customizations.md),
+  manual and declared, and their history in git. Measurement gap: the totals
+  count the lines, not what each one costs or gives back.
+
 ## Development goal
 
 A public repository in English with low reading friction: a reader on
