@@ -85,6 +85,19 @@ channel between agents, is what decided.
   on 2026-12-05), and the sessions already live in TUIOS's daemon, so
   the gain is small. The cost is a declared user service, and a server
   crash closes every window at once (**derived**).
+- **GNOME's terminals, Console and Ptyxis:** considered on 2027-01-02, once
+  the desktop became GNOME ([0019](0019-gnome.md)), from their sources and
+  not in use. Both draw with VTE, which recognizes OSC 52 and ignores it
+  (**measured**, read in the code of VTE 0.84.1), and the copy from a remote
+  program to the local clipboard rests on OSC 52: Vim
+  ([0016](0016-terminal-editor.md)) and Pi, below. Console 51 also keeps
+  Ctrl+Tab for its tabs (**measured**, its shortcuts dialog), the defect that
+  ruled out COSMIC's. Ptyxis 50.1 leaves Ctrl+Tab free, but its tabs and
+  profiles repeat what TUIOS does. Size is no argument: 5 and 6 MB more on
+  `luna` (**measured**). foot is a different application, not a change to the
+  shell, so it does not go against GNOME's design; the cost is a look less
+  integrated. Not verified: whether TUIOS writes the local clipboard by
+  itself, which would make OSC 52 weigh less.
 - **tmux, Zellij, WezTerm, Alacritty, Ghostty, COSMIC Terminal:** dropped
   in [0006](0006-terminal.md), with the reasons there.
 

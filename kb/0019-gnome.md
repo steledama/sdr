@@ -135,12 +135,13 @@ the custodian).
 
 *Kind:* declared: a chosen few instead of the whole set.
 
-Files, Text Editor, Loupe (images), Showtime (video), Papers (PDF) and
-System Monitor, with Settings and the built-in screenshot: one for each job
-COSMIC's applications did. GNOME's terminal is left out with the rest,
-because the terminal is foot ([0012](0012-terminal-tuios.md)). Showtime
-comes with `gst-libav` (**measured**, its references in the store,
-2027-01-02), the plugin that had to be added to COSMIC's player.
+Files, Text Editor, Loupe (images), Showtime (video), Papers (PDF) and System
+Monitor, with Settings and the built-in screenshot: one for each job COSMIC's
+applications did. GNOME's terminal is left out: it ignores OSC 52 and keeps
+Ctrl+Tab for itself, so the terminal stays foot
+([0012](0012-terminal-tuios.md), Alternatives). Showtime comes with
+`gst-libav` (**measured**, its references in the store, 2027-01-02), the
+plugin that had to be added to COSMIC's player.
 
 Nothing is declared about which application opens a file. With no choice
 saved, PDF opens in Papers, PNG, WebP and TIFF in Loupe, HTML and https in
