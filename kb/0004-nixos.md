@@ -102,6 +102,26 @@ previous generation available for rollback. The configuration repository
 owns the procedure, any host-specific prerequisites and the scope of the
 agents' delegation (**declared**: the custodian, 2026-12-28).
 
+### Where the desktop's defaults live
+
+One criterion for home and work (**declared**: the custodian, 2027-01-02):
+
+1. **The level follows the privilege and who activates.** What needs root
+   belongs to the system, the rest to the home.
+2. **The desktop's defaults sit in the system module that installs it.** The
+   user's choices stay in the user's home, and they win.
+3. **Only what is stable and common to the hosts is declared.** A preference
+   is tried in Settings first, where it needs no rebuild, and declared later
+   together with the others.
+4. **A value is imposed, taken away from Settings, only with a written
+   reason.**
+
+Every declared key is one that an update can break, so declaring little is
+also the answer to frequent releases. COSMIC's two custom shortcuts are
+older than the criterion and depart from the second rule: they are defaults
+that Settings can override, but Home Manager installs them (see
+[0005](0005-cosmic.md)).
+
 ## Alternatives
 
 - **A custom Home Manager activation wrapper.** The work configuration
@@ -135,6 +155,9 @@ agents' delegation (**declared**: the custodian, 2026-12-28).
   them, the vault holds them (see [0010](0010-secrets-bitwarden.md)).
 
 ## Revisit when
+
+The criterion for the desktop's defaults is reconsidered if the changes
+become frequent, or if several users of one host want different defaults.
 
 Changing my mind here is hard to imagine, because these reasons are deeply
 rooted. In honesty, these would make me reconsider:

@@ -66,6 +66,24 @@ reverting that commit. GNOME 51 locks the screen only if GDM answers
 (read in its code): under GDM, Super+L locks it on `luna` (**measured**, the
 custodian's test, 2027-01-01).
 
+**How its defaults are declared**: in the system module that installs it, as
+a dconf database under the user's own, so Settings stays free and wins. It
+follows the criterion of [0004](../kb/0004-nixos.md). Two ways from the home
+would save the `sudo`, and were dropped on 2027-01-02; they belong in
+GNOME's record, if it is written:
+
+- **Home Manager's `dconf.settings`** writes the declared keys again at every
+  activation and erases the choice made in Settings (**declared**, read in
+  the module by the work session).
+- **A dconf profile installed from the home** works only under a name of its
+  own and with `DCONF_PROFILE`, since the system's `user` profile comes first
+  and GDM's module creates it anyway; GDM's entries would have to be copied
+  (**declared**, tried by the `nixos` session on `luna` in isolation, not in
+  a real session). Too much to save a rebuild now and then.
+
+The keys declared today, on the three hosts, are those of the notes below,
+and «Log Out» always shown in the menu (`nixos` 7a9a224).
+
 **Shortcuts** (**measured**, the schemas of GNOME 51): half screen is
 Super+Left and Super+Right, maximize Super+Up, next application Alt+Tab, next
 workspace Super+Alt or Ctrl+Alt with Left and Right, close Alt+F4. There is no default key
@@ -119,6 +137,8 @@ end of a serious trial (the custodian, 2027-01-01).
   custodian's test on `luna`, 2027-01-02). Nothing is lost, and one key more
   behaves the same on both systems. A new window needs no key of ours:
   Ctrl+N does it in the browser and in the file manager.
+- **Very likely the final choice, at home and at work** (2027-01-02): an
+  intention of the custodian's, not yet the verdict of the trial.
 - **First impression: positive** (2027-01-01). Two advantages, the
   familiarity with Windows and the measures that deny «elephantine», seem to
   outweigh what is lost.
