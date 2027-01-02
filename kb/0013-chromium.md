@@ -16,8 +16,8 @@ integration and an engine that is not the dominant one. Its cost was
 memory.
 
 A new fact broke the balance. I use Chrome Remote Desktop (CRD) every day
-to reach the work PC, from the office and from home, and in Firefox the
-clipboard between the two machines does not work:
+to reach the Windows machines at work, from the office and from home, and in
+Firefox the clipboard between the two machines does not work:
 
 - CRD keeps the clipboards in sync through the Async Clipboard API, which
   needs the `clipboard-read` permission. Chromium grants it once per site;
