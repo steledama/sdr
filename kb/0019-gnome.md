@@ -195,6 +195,9 @@ from the system path.
   and is not missed (the custodian).
 - There is no default key to move the focus by direction: Alt+Tab goes
   through the windows instead.
+- **There is no notification area.** A program that lives there has no place
+  to show itself: on `game` OpenRGB's window no longer starts at the login
+  (**declared**, the `nixos` session, 2027-01-02).
 - An extension is a dependency that a GNOME release can break. V-Shell, if
   it is kept, brings that cost in.
 
@@ -204,7 +207,8 @@ from the system path.
   tension above is settled here, either way.
 - Daily use on `deck` (touch, rotation, battery) or on `game` (NVIDIA) shows
   a problem: GNOME runs on both (**measured**, 2027-01-02, session and GDM up
-  and no failed unit), but no note on their use has been gathered yet.
+  and no failed unit). The only note on their use so far is that GDM shows
+  `deck`'s panel upright (**measured**, the custodian).
 - Tiling is missed in real work, for a layout that two halves do not cover.
 - Windows leaves my days: the main reason for the horizontal workspaces, and
   for several keys, leaves with it.

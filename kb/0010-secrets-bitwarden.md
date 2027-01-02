@@ -207,9 +207,9 @@ works at once.
 - The vault is not the desktop's keyring. GNOME's own is
   `gnome-keyring`, the secret service for the secrets that applications
   store on their own (Chromium's encryption key, for one), and the login
-  unlocks it: the password typed in GDM reaches PAM (**declared**, home
-  `nixos`, `gnome.nix`). It was the same keyring under COSMIC. Seahorse
-  ("Passwords and Keys"), its graphical manager, left the home on
+  unlocks it: the password typed in GDM reaches PAM (**measured** by the
+  `nixos` session in the journal of `luna`, `deck` and `game`,
+  2027-01-02). It was the same keyring under COSMIC. Seahorse ("Passwords and Keys"), its graphical manager, left the home on
   2026-12-25 (`nixos` commit e15f339): the keyring works without it, and
   the rare look inside it is `nix run nixpkgs#seahorse`. If it is needed
   often, it comes back.
